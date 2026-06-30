@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Чекап сосудов: когда и какие обследования проходить — RenovaVia">
+    <meta property="og:description" content="Чекап сосудов: когда и какие обследования проходить">
+    <meta property="og:url" content="https://renovavia.ru/blog-checkup-vessels.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Чекап сосудов: когда и какие обследования проходить — RenovaVia">
+    <meta name="twitter:description" content="Чекап сосудов: когда и какие обследования проходить">
+    <link rel="canonical" href="https://renovavia.ru/blog-checkup-vessels.html">
+    <title>Чекап сосудов: когда и какие обследования проходить — RenovaVia</title>
+    <meta name="description" content="Чекап сосудов: когда и какие обследования проходить">
+    <meta name="keywords" content="чекап сосудов, узи сосудов, кт-кальцинат, магнитный резонанс, экг, эхокардиография, сосуды, обследование, RenovaVia">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "6 ключевых обследований для здоровых сосудов",
+          "datePublished": "2026-05-27",
+          "author": {"@type": "Organization", "name": "RenovaVia"},
+          "publisher": {"@type": "Organization", "name": "RenovaVia", "url": "https://renovavia.ru"},
+          "url": "https://renovavia.ru/blog-checkup-vessels.html",
+          "description": "6 ключевых обследований для здоровых сосудов: УЗИ, КТ-кальцинат, МРТ, ЭхоКГ, ЭКГ и дополнительные анализы. Когда, как часто и кому."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://renovavia.ru/blog.html"},
+            {"@type": "ListItem", "position": 3, "name": "Чекап сосудов", "item": "https://renovavia.ru/blog-checkup-vessels.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Врачам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Реабилитация</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+<li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеоконсульт</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёрам</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Цены</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Зарегистрироваться</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / Тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация по хлебным крошкам"><ol><li><a href="index.html">Главная</a></li><li><a href="blog.html">Блог</a></li><li><span>Чекап сосудов</span></li></ol></nav>
+        <h1>6 ключевых обследований для здоровых сосудов</h1>
+        <p>Многие серьёзные заболевания можно предотвратить, если выявить проблемы сосудов на ранней стадии. Разбираемся, что проверять, как часто и кому.</p>
+        <time class="article-date" datetime="2026-05-27">27 мая 2026</time><span class='article-reading-time'> &middot; 5 мин</span>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:780px">
+        <div class="article-body">
+
+            <p>Инфаркты и инсульты — лидеры причин смертности. Атеросклероз, гипертония, тромбоз развиваются годами бессимптомно. Регулярный чекап помогает выявить угрозу вовремя и предотвратить катастрофу.</p>
+
+            <p>Не все обследования нужны каждому. Зависит от возраста, факторов риска и истории болезней. Разбираем шесть самых важных.</p>
+
+            <h2 id="uzi">1. УЗИ сосудов (дуплексное сканирование)</h2>
+
+            <p><strong>Что показывает:</strong> состояние сонных артерий, сосудов головы, ног и брюшной полости, наличие бляшек и сужений.</p>
+
+            <p><strong>Кому нужно делать:</strong> всем старше 40 лет и при любых факторах риска. Особенно курящим, при сахарном диабете, повышенном холестерине, гипертонии, избыточном весе и малоподвижности.</p>
+
+            <p><strong>Как часто:</strong> раз в 1–2 года при нормальных результатах. При выявлении изменений чаще — для контроля прогрессирования бляшек.</p>
+
+            <div class="info-box">
+                <p>УЗИ сосудов — скрининг первой линии. Безопасное, быстрое и доступное обследование. Начните с него.</p>
+            </div>
+
+            <h2 id="kt-kalcij">2. КТ-кальциевый индекс коронарных артерий</h2>
+
+            <p><strong>Что показывает:</strong> количество кальция в коронарных артериях и степень атеросклеротического поражения. Чем выше индекс, тем выше риск сердечно-сосудистых событий.</p>
+
+            <p><strong>Кому нужно делать:</strong> мужчинам от 40 лет, женщинам от 45 лет. Особенно при промежуточном рискe по шкале SCORE и отсутствии явных симптомов ишемии.</p>
+
+            <p><strong>Как часто:</strong> раз в 3–5 лет при нулевом или низком индексе. При высоком индексе чаще — по рекомендации кардиолога.</p>
+
+            <h2 id="mrt-kt">3. МРТ или КТ головного мозга и шейного отдела</h2>
+
+            <p><strong>Что показывает:</strong> опухоли (включая бессимптомные менингиомы), сосудистые мальформации, аневризмы, признаки перенесённых микроинсультов.</p>
+
+            <p><strong>Кому нужно делать:</strong> при наличии неврологических симптомов, частых головных болей неясного генеза, после перенесённого инсульта, при семейной истории аневризм, сильном головокружении и шуме в ушах.</p>
+
+            <p><strong>Как часто:</strong> только по назначению врача. При нормальных результатах повторять без показаний не нужно.</p>
+
+            <h2 id="ehokg">4. Эхокардиография (УЗИ сердца)</h2>
+
+            <p><strong>Что показывает:</strong> состояние клапанного аппарата сердца, сократительную функцию, размеры камер сердца. Позволяет выявить пороки, которые могут привести к сердечной недостаточности.</p>
+
+            <p><strong>Кому нужно делать:</strong> при любых жалобах на сердце, одышке при нагрузке, шумы в сердце, повышенном артериальном давлении, ревматических атаках в анамнезе и после 45 лет.</p>
+
+            <p><strong>Как часто:</strong> раз в 1–2 года при стабильных показателях. Раз в год при выявленных пороках или после 50 лет.</p>
+
+            <h2 id="ekg">5. ЭКГ и суточное холтеровское мониторирование</h2>
+
+            <p><strong>Что показывает:</strong> нарушения ритма, ишемию, перенесённые инфаркты. Холтер фиксирует эпизоды в течение 24–72 часов, включая бессимптомные параксизмы. Помогает выявить скрытую фибрилляцию предсердий и желудочковые аритмии.</p>
+
+            <p><strong>Кому нужно делать:</strong> при ощущении перебоев в сердце, эпизодах головокружения, обмороках, сильной одышке, при гипертонии и диабете.</p>
+
+            <p><strong>Как часто:</strong> стандартное ЭКГ раз в 1–2 года. Холтер — только по показаниям, когда есть симптомы, но ЭКГ в покое нормальное.</p>
+
+            <h2 id="dopolnitelno">6. Дополнительные анализы</h2>
+
+            <p>Дополнительно к инструментальным обследованиям сдаётся ряд анализов для оценки метаболических факторов риска:</p>
+
+            <p><strong>Липидограмма</strong> — общий холестерин, ЛПНП, ЛПВП и триглицериды. Повышенный ЛПНП — главный фактор атеросклероза, который может протекать бессимптомно.</p>
+
+            <p><strong>Коагулограмма</strong> — показатели свёртываемости крови. Важно для выявления склонности к тромбообразованию, особенно при наследственной тромбофилии.</p>
+
+            <div class="info-box warning" style="margin-top:24px">
+                <h4>На заметку</h4>
+                <p>Не занимайтесь самодиагностикой и самолечением. Минимальный набор: <strong>УЗИ сосудов + липидограмма</strong> (сдавать хотя бы раз в год после 40 лет). Остальные обследования назначает врач, исходя из ваших индивидуальных факторов риска.</p>
+            </div>
+
+            <h2>Сводная таблица</h2>
+
+            <table style="width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px">
+                <thead>
+                    <tr style="background:var(--card-bg,#f5f5f5)">
+                        <th style="padding:10px 12px;text-align:left;border-bottom:2px solid var(--border,#ddd)">Обследование</th>
+                        <th style="padding:10px 12px;text-align:left;border-bottom:2px solid var(--border,#ddd)">Возраст</th>
+                        <th style="padding:10px 12px;text-align:left;border-bottom:2px solid var(--border,#ddd)">Как часто</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">УЗИ сосудов</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">с 40+</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">раз в 1–2 года</td></tr>
+                    <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">КТ-кальцинат</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">м 40+, ж 45+</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">раз в 3–5 лет</td></tr>
+                    <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">МРТ/КТ головы</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">по показаниям</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">по назначению</td></tr>
+                    <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">ЭхоКГ</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">при жалобах, 45+</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">раз в 1–2 года</td></tr>
+                    <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">ЭКГ + холтер</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">при симптомах</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">раз в 1–2 года</td></tr>
+                    <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">Липидограмма</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">при факторах риска</td><td style="padding:8px 12px;border-bottom:1px solid var(--border,#ddd)">по назначению</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box" style="margin-top:24px">
+                <p>Комбинируйте инструментальные обследования с лабораторными анализами для наиболее полной картины. Своевременная диагностика — ключ к эффективной профилактике.</p>
+            </div>
+
+            <h2>Источники и ссылки</h2>
+
+            <ul style="font-size:.88rem;line-height:1.7;color:var(--muted,#666)">
+                <li>AHA/ACC Guideline on the Assessment of Cardiovascular Risk. Goff DC et al., <em>Circulation</em>, 2014; 129(25 Suppl 2): S49–S73.</li>
+                <li>2019 ESC/EAS Guidelines for the Management of Dyslipidaemias. Mach F et al., <em>European Heart Journal</em>, 2020; 41(1): 111–188.</li>
+                <li>Coronary Artery Calcium Scoring: A Systematic Review. Detrano R et al., <em>New England Journal of Medicine</em>, 2008; 358(13): 1391–1403.</li>
+                <li>USPSTF Recommendation: Screening for Abdominal Aortic Aneurysm. <em>JAMA</em>, 2019; 322(22): 2219–2230.</li>
+                <li>Appropriate Use Criteria for Echocardiography. Douglas PS et al., <em>JACC</em>, 2020; 76(7): 827–860.</li>
+                <li>Clinical Applications of Ambulatory ECG Monitoring. Crawford MH et al., <em>Circulation</em>, 1999; 99(9): 1254–1261.</li>
+                <li>Клинические рекомендации кардиологии. Минздрав РФ, 2022 (обновлены 2024). cr.minzdrav.gov.ru</li>
+                <li>WHO Package of Interventions for Rehabilitation: Module 3 — Neurological Conditions. 2024. ISBN 9789240091359.</li>
+            </ul>
+
+        </div>
+        <div style="margin-top:32px">
+            <a href="blog.html">&larr; Все статьи в блоге</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:780px">
+        <h3>Связанные статьи</h3>
+        <ul>
+            <li><a href="blog-insult-chto-delat.html">Инсульт: что делать в первые часы</a></li>
+            <li><a href="blog-nutrition.html">Правильное питание после инсульта</a></li>
+            <li><a href="action-plan-current.html">План действий при инсульте</a></li>
+        </ul>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Платформа для тех, кто хочет жить активно, кто перенёс инсульт или борется с сосудистыми заболеваниями. Восстановление и поддержка на каждом этапе.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Пользователям</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="volunteer.html">Волонтёрам</a></li>
+                    <li><a href="doctors.html">Врачам</a></li><li><a href="rehab-centers.html">Реабилитация</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html">Видеоконсульт</a></li><li><a href="services.html">Услуги</a></li><li><a href="blog.html">Блог</a></li><li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html">О нас</a></li><li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Исследования</h4>
+                <ul>
+                    <li><a href="research.html#who">Рекомендации ВОЗ</a></li>
+                    <li><a href="research.html#aha">Рекомендации AHA</a></li>
+                    <li><a href="research.html#cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 ООО «Ренова Виа», ИНН 5029299978. Все права защищены.</span>
+            <span>Материал на сайте носит информационный характер. Не является медицинской рекомендацией.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, голос, авто скролл (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">Голос</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автопрокрутка для тех, кому трудно листать">Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об использовании файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для улучшения работы сайта и персонализации опыта. Необходимые cookie обеспечивают базовую функциональность. Аналитические cookie помогают понять, как вы используете сайт. Вы можете выбрать, какие cookie разрешить. <a href="privacy.html#cookies">Подробнее о политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, безопасность, язык. Нельзя отключить.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, клики, поведение на сайте. Помогают улучшить сайт.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Персонализация: тема, шрифт, размер. Запоминают ваши настройки.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions" style="margin-top:14px">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

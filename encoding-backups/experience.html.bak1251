@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Опыт восстановления">
+    <meta property="og:description" content="Живой опыт восстановления после инсульта: 4 года шаг за шагом. Практические упражнения, советы, челленджи от человека который проходит этот путь.">
+    <meta property="og:url" content="https://renovavia.ru/experience.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Опыт восстановления">
+    <meta name="twitter:description" content="Живой опыт восстановления после инсульта: 4 года шаг за шагом. Практические упражнения, советы, челленджи от человека который проходит этот путь.">
+    <link rel="canonical" href="https://renovavia.ru/experience.html">
+    <title>Опыт реабилитации — RenovaVia</title>
+    <meta name="description" content="Опыт реабилитации после инсульта: истории пациентов и врачей на RenovaVia.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "Опыт восстановления — RenovaVia",
+          "url": "https://renovavia.ru/experience.html",
+          "description": "Живой опыт восстановления после инсульта: 4 года шаг за шагом. Практические упражнения, советы, челленджи.",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Опыт восстановления", "item": "https://renovavia.ru/experience.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Опыт восстановления</span></li></ol></nav>
+        <h1>Живой опыт восстановления</h1>
+        <p>4 года после ишемического инсульта. Не теория — практика. Упражнения, ошибки, советы от человека который проходит этот путь каждый день.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:860px;">
+
+        <div class="card" style="margin-bottom:32px;border-left:4px solid var(--teal)">
+            <h3>Об авторе</h3>
+            <p>Булат — молодой человек из Молдовы, перенёсший ишемический инсульт. 4 года пошагового восстановления: от больничной палаты до активной жизни. Его канал на YouTube — один из немногих где показывают реальную реабилитацию без прикрас.</p>
+            <p>На RenovaVia — не дневник, а <strong>практика</strong>: конкретные упражнения, челленджи, советы по этапам восстановления.</p>
+            <span class="tag">4 года восстановления · Ишемический инсульт · Молдова</span>
+        </div>
+
+        <div class="section-label" style="margin-top:40px">Этап 1</div>
+        <h2 class="section-title">Первые недели (день 1–30)</h2>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Сжимание мячика — первое упражнение для руки</h3>
+            <p>Если рука не слушается — начинаем с простого. Сжимай эспандер или мячик 10 раз, 3 подхода в день. Не рви — плавно. Это запускает нейропластичность.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Задание:</strong> 10 сжатий ? 3 подхода. Считай вслух — это дополнительная тренировка речи.
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Перекладывание предметов — мелкая моторика</h3>
+            <p>Возьми 5 мелких предметов (пуговицы, монеты). Перекладывай из одной коробки в другую больной рукой. Сначала медленно — скорость придёт.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Задание:</strong> 5 предметов ? 3 перекладывания. Упал — подними больной рукой, не здоровой.
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;border-left:3px solid var(--red)">
+            <h3>&#9888;&#65039; Ошибка которую я допустил</h3>
+            <p>В первые недели я ждал что рука сама начнёт работать. Не ждёт. Мозгу нужна команда — движение. Даже если не получается — пытайся. Сама попытка = сигнал мозгу.</p>
+        </div>
+
+        <div class="section-label" style="margin-top:40px">Этап 2</div>
+        <h2 class="section-title">Месяцы 2–6</h2>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Ходьба с опорой — возвращаем ноги</h3>
+            <p>Начинай с ходьбы вдоль стены. 10 шагов туда, 10 обратно. Когда станет легко — убирай руку от стены по одной стороне. Потом обе.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Задание:</strong> 10 шагов ? 3 раза в день. Следи за пяткой — она должна касаться пола первой.
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Артикуляционная гимнастика — возвращаем речь</h3>
+            <p>Губы: трубочка — улыбка — трубочка — улыбка. 10 раз. Язык: высунуть — спрятать — высунуть — спрятать. 10 раз. Читать вслух по 5 минут — даже если непонятно.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Челлендж:</strong> 7 дней — читай вслух по 5 минут каждое утро. Запиши результат в дневник.
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;border-left:3px solid var(--red)">
+            <h3>&#9888;&#65039; Ошибка которую я допустил</h3>
+            <p>Я фокусировался только на руке и забыл про речь. Рука вернулась быстрее потому что я ею занимался. Речь — это тоже мышца, её надо тренировать. Не откладывай.</p>
+        </div>
+
+        <div class="section-label" style="margin-top:40px">Этап 3</div>
+        <h2 class="section-title">Месяцы 6–12</h2>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Равновесие — стой на одной ноге</h3>
+            <p>Держись за спинку стула. Подними здоровую ногу. Стой 10 секунд. Потом поменяй. Когда станет легко — отпусти руку на 3 секунды.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Задание:</strong> 10 секунд ? 3 подхода на каждую ногу. Рядом должен быть стул или стена.
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Бытовые навыки — одевание</h3>
+            <p>Одевайся сам. Даже если 15 минут вместо 2. Каждая пуговица = тренировка. Сначала больной рукой защипни, здоровой продень. Потом наоборот.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Челлендж:</strong> 7 дней — одевайся полностью сам. Засекай время — каждый день должно быть быстрее.
+            </div>
+        </div>
+
+        <div class="section-label" style="margin-top:40px">Этап 4</div>
+        <h2 class="section-title">Год 2+</h2>
+
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-icon">&#9654;&#65039;</div>
+            <h3>Лестница — финальный тест ходьбы</h3>
+            <p>Подъём по лестнице: больная нога — ступенька, здоровая подтягивается. Спуск: здоровая — ступенька, больная подтягивается. Держись за перила.</p>
+            <div style="background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.88rem">
+                <strong>Задание:</strong> 3 этажа вверх и вниз. Без спешки. Без перил — только когда уверенно стоишь.
+            </div>
+        </div>
+
+        <div class="section-label" style="margin-top:40px">Этап 5</div>
+        <h2 class="section-title">Год 1–2 (сейчас)</h2>
+
+        <div class="card" style="margin-bottom:20px;border-left:3px solid var(--teal)">
+            <h3>Что я делаю сейчас</h3>
+            <p>Через 4 года я не остановился. Каждый день — тренировка. Не потому что надо, а потому что вижу прогресс. Мозг продолжает восстанавливаться, если давать ему работу. Мой совет: не ставь конечную цель — ставь цель на сегодня.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;border-left:3px solid var(--gold)">
+            <h3>&#127942; Мини-челлендж: 7 дней осознанности</h3>
+            <p>Каждое утро записывай 1 вещь которую сделал больной рукой/ногой вчера лучше чем позавчера. Через 7 дней посмотри на список — ты увидишь прогресс.</p>
+        </div>
+
+        <div style="text-align:center;padding:40px 0">
+            <p style="color:var(--muted);margin-bottom:16px">Больше упражнений и челленджей — на платформе</p>
+            <a href="patients.html" class="btn btn-primary">Записаться на ранний доступ</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="doctors.html">Специалистам</a></li><li><a href="rehab-centers.html">Центры</a></li>
+<li><a href="equipment.html">Оборудование</a></li><li><a href="services.html">Услуги</a></li><li><a href="blog.html">Блог</a></li><li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html">Проект</a></li><li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions" style="margin-top:14px">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

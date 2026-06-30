@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Карта центров реабилитации после инсульта в России">
+    <meta property="og:description" content="Интерактивная карта реабилитационных центров для пациентов после инсульта. Фильтры по городу, типу, услугам. Найдите центр рядом с вами.">
+    <meta property="og:url" content="https://renovavia.ru/rehab-centers.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Карта центров реабилитации после инсульта в России">
+    <meta name="twitter:description" content="Интерактивная карта реабилитационных центров для пациентов после инсульта. Фильтры по городу, типу, услугам.">
+    <link rel="canonical" href="https://renovavia.ru/rehab-centers.html">
+    <title>Центры реабилитации — RenovaVia</title>
+    <meta name="description" content="Реабилитационные центры после инсульта на карте России. Фильтр по специализациям и рейтингу.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "Карта центров реабилитации после инсульта",
+          "description": "Интерактивная карта реабилитационных центров для пациентов после инсульта в России.",
+          "url": "https://renovavia.ru/rehab-centers.html",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"},
+          "publisher": {"@type": "Organization", "name": "RenovaVia", "url": "https://renovavia.ru"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Центры реабилитации", "item": "https://renovavia.ru/rehab-centers.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        #rehabMap { height: 480px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 32px; z-index: 1; }
+        @media(max-width:768px) { #rehabMap { height: 320px; } }
+        .rehab-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .rehab-filter-btn { padding: 6px 16px; border-radius: 100px; border: 1px solid var(--border); background: var(--white); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); color: var(--text); }
+        .rehab-filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+        .rehab-filter-btn.active { background: var(--teal); color: var(--white); border-color: var(--teal); }
+        .rehab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
+        .rehab-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: var(--transition); }
+        .rehab-card:hover { box-shadow: var(--shadow-hover); }
+        .rehab-card h3 { font-family: 'PT Serif', serif; font-size: 1rem; margin-bottom: 8px; color: var(--navy); }
+        .rehab-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .rehab-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 100px; letter-spacing: 0.5px; }
+        .rehab-tag.city { background: var(--teal-soft); color: var(--teal); }
+        .rehab-tag.type { background: #e8eaf6; color: #3f51b5; }
+        .rehab-tag.free { background: #e8f5e9; color: #2e7d32; }
+        .rehab-tag.paid { background: var(--warning-bg); color: #b8860b; }
+        .rehab-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+        .rehab-card .rehab-services { font-size: 0.82rem; color: var(--text); margin-top: 6px; }
+        .rehab-card .rehab-link { display: inline-block; margin-top: 8px; font-size: 0.85rem; font-weight: 600; color: var(--teal); }
+        .rehab-card .rehab-link:hover { color: var(--teal-light); }
+        .rehab-count { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+        .rehab-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; font-size: 0.8rem; color: var(--muted); }
+        .rehab-legend span { display: flex; align-items: center; gap: 4px; }
+        .rehab-legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .rehab-cta { background: var(--teal-soft); border-radius: var(--radius); padding: 24px; text-align: center; margin-top: 40px; }
+        .rehab-cta h3 { font-family: 'PT Serif', serif; color: var(--navy); margin-bottom: 8px; }
+        .rehab-cta p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+        #rehabPopup { display:none; position:fixed; background:white; padding:16px; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.18); z-index:1000; max-width:300px }
+    </style>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab" class="active">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Центры реабилитации</span></li></ol></nav>
+        <h1>Центры реабилитации после инсульта</h1>
+        <p>Интерактивная карта реабилитационных центров России. Найдите центр рядом с вами — фильтруйте по городу, типу и услугам.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+
+        <div id="rehabMap" style="position:relative">
+            <div id="rehabPopup" style="display:none;position:absolute;background:white;padding:16px;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.18);z-index:1000;max-width:300px"></div>
+        </div>
+
+        <div class="rehab-legend">
+            <span><span class="rehab-legend-dot" style="background:#1b998b"></span> Федеральный центр</span>
+            <span><span class="rehab-legend-dot" style="background:#2ec4b6"></span> Региональный центр</span>
+            <span><span class="rehab-legend-dot" style="background:#e9c46a"></span> Частный центр</span>
+            <span><span class="rehab-legend-dot" style="background:#e76f51"></span> Санаторий</span>
+        </div>
+
+        <div class="rehab-filters" role="group" aria-label="Фильтры центров">
+            <button class="rehab-filter-btn active" data-filter="all">Все</button>
+            <button class="rehab-filter-btn" data-filter="moscow">Москва</button>
+            <button class="rehab-filter-btn" data-filter="spb">Санкт-Петербург</button>
+            <button class="rehab-filter-btn" data-filter="central">Центральный ФО</button>
+            <button class="rehab-filter-btn" data-filter="volga">Поволжье</button>
+            <button class="rehab-filter-btn" data-filter="ural">Урал</button>
+            <button class="rehab-filter-btn" data-filter="siberia">Сибирь</button>
+            <button class="rehab-filter-btn" data-filter="south">Юг</button>
+            <button class="rehab-filter-btn" data-filter="free">ОМС (бесплатно)</button>
+        </div>
+
+        <div class="rehab-count" id="rehabCount">Показано: <strong>0</strong> центров</div>
+
+        <div class="rehab-list" id="rehabList"></div>
+
+        <div class="rehab-cta">
+            <h3>Вашего центра нет на карте?</h3>
+            <p>Реабилитационный центр, санаторий или клиника — добавьте себя бесплатно. Пациенты найдут вас через RenovaVia.</p>
+            <a href="contacts.html" class="btn btn-primary">Написать нам</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info"><h4>Необходимые</h4><p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p></div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info"><h4>Аналитические</h4><p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p></div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info"><h4>Функциональные</h4><p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p></div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    var mapEl = document.getElementById('rehabMap');
+
+    var centers = [
+        {name:"ФГБНУ «Научный центр неврологии»",city:"Москва",lat:55.7912,lng:37.6214,type:"federal",region:"moscow",free:true,services:"Нейрореабилитация, робототехника (LOKOMAT), Ботокс при спастике, ЭМГ-мониторинг",phone:"+7 (495) 623-52-30",addr:"Волоколамское ш., 80"},
+        {name:"НИИ цереброваскулярной патологии и инсульта",city:"Москва",lat:55.7522,lng:37.6156,type:"federal",region:"moscow",free:true,services:"Острый период инсульта, тромболизис, ранняя реабилитация",phone:"+7 (495) 632-41-10",addr:"Волоколамское ш., 80"},
+        {name:"ГКБ им. С.П. Боткина — отделение нейрореабилитации",city:"Москва",lat:55.7817,lng:37.5928,type:"regional",region:"moscow",free:true,services:"Нейрореабилитация, физиотерапия, логопедия, эрготерапия",phone:"+7 (495) 946-82-46",addr:"2-й Боткинский пр., 5"},
+        {name:"ФГБУ «ЛРЦ» Минздрава России",city:"Москва",lat:55.7601,lng:37.6186,type:"federal",region:"moscow",free:true,services:"Реабилитация после инсульта, мультидисциплинарная бригада, робототехника",phone:"+7 (495) 688-00-00",addr:"Ивановская ул., 3"},
+        {name:"Центр патологии речи и нейрореабилитации",city:"Москва",lat:55.7275,lng:37.6531,type:"regional",region:"moscow",free:true,services:"Афазия, дизартрия, логопедическая реабилитация, нейропсихология",phone:"+7 (495) 916-90-35",addr:"Госпитальный Вал, 5"},
+        {name:"МНИОИ им. П.А. Герцена — отделение реабилитации",city:"Москва",lat:55.7746,lng:37.6049,type:"regional",region:"moscow",free:false,services:"Реабилитация онкологических и неврологических пациентов, физиотерапия",phone:"+7 (495) 657-87-00",addr:"2-й Боткинский пр., 3"},
+        {name:"Клиника реабилитации «Три сестры»",city:"Москва",lat:55.6942,lng:37.5438,type:"private",region:"moscow",free:false,services:"Нейрореабилитация 24/7, робототехника, ВР-терапия, мультидисциплинарная бригада",phone:"+7 (495) 795-00-39",addr:"Каширское ш., 56"},
+        {name:"Центр «Гранд Меджик»",city:"Москва",lat:55.6521,lng:37.5683,type:"private",region:"moscow",free:false,services:"Неврологическая реабилитация, ЛФК, массаж, физиотерапия",phone:"+7 (495) 728-70-39",addr:"Каширское ш., 38"},
+        {name:"НИИ скорой помощи им. И.И. Джанелидзе",city:"Санкт-Петербург",lat:59.9159,lng:30.3171,type:"federal",region:"spb",free:true,services:"Острый инсульт, ранняя реабилитация, нейрохирургия",phone:"+7 (812) 554-44-10",addr:"Бухарестская ул., 3"},
+        {name:"НИИ неврологии им. Бехтеревой",city:"Санкт-Петербург",lat:59.9340,lng:30.2964,type:"federal",region:"spb",free:true,services:"Нейрореабилитация, когнитивная тренировка, логопедия, физиотерапия",phone:"+7 (812) 567-79-49",addr:"Бехтерева ул., 9"},
+        {name:"Клиника высоких медицинских технологий им. Н.И. Пирогова",city:"Санкт-Петербург",lat:59.9337,lng:30.3298,type:"regional",region:"spb",free:true,services:"Реабилитация после инсульта, эрготерапия, роботизированная ходьба",phone:"+7 (812) 676-25-25",addr:"Васильевский остров, 5-я линия, 46"},
+        {name:"Реабилитационный центр «Огонёк»",city:"Санкт-Петербург",lat:59.8910,lng:30.4476,type:"private",region:"spb",free:false,services:"Детская и взрослая нейрореабилитация, Бобат-терапия, Войта-терапия",phone:"+7 (812) 677-22-30",addr:"Дальневосточный пр., 37"},
+        {name:"НМИЦ неврологии — филиал Нижний Новгород",city:"Нижний Новгород",lat:56.3269,lng:44.0056,type:"federal",region:"volga",free:true,services:"Реабилитация после инсульта, физиотерапия, ЛФК, логопедия",phone:"+7 (831) 465-71-70",addr:"ул. Родионова, 190"},
+        {name:"Республиканский центр реабилитации",city:"Казань",lat:55.7896,lng:49.1221,type:"regional",region:"volga",free:true,services:"Нейрореабилитация, эрготерапия, мультидисциплинарная бригада",phone:"+7 (843) 237-30-40",addr:"Оренбургский тракт, 132"},
+        {name:"Уральский НМИЦ профилактической медицины",city:"Екатеринбург",lat:56.8380,lng:60.5974,type:"federal",region:"ural",free:true,services:"Неврологическая реабилитация, кардиореабилитация, физиотерапия",phone:"+7 (343) 239-31-08",addr:"ул. Ленина, 82"},
+        {name:"Клиника «УГМК-Здоровье»",city:"Екатеринбург",lat:56.8237,lng:60.5979,type:"private",region:"ural",free:false,services:"Нейрореабилитация, робототехника, логопедия, физиотерапия",phone:"+7 (343) 283-00-00",addr:"ул. Гурзуфская, 6"},
+        {name:"НМИЦ им. ак. Е.Н. Мешалкина",city:"Новосибирск",lat:55.0322,lng:82.9213,type:"federal",region:"siberia",free:true,services:"Нейрохирургия, сосудистая патология, ранняя реабилитация",phone:"+7 (383) 332-46-02",addr:"ул. Речки Миккельборо, 1"},
+        {name:"Краевая клиническая больница — отделение реабилитации",city:"Красноярск",lat:56.0184,lng:92.8564,type:"regional",region:"siberia",free:true,services:"Нейрореабилитация, ЛФК, физиотерапия, логопедия",phone:"+7 (391) 227-67-00",addr:"ул. Партизана Железняка, 3а"},
+        {name:"НИИ краевой патологии",city:"Владивосток",lat:43.1332,lng:131.9307,type:"regional",region:"siberia",free:true,services:"Неврологическая реабилитация, физиотерапия",phone:"+7 (423) 245-11-36",addr:"ул. Алеутская, 50"},
+        {name:"НИИ нейрохирургии им. Н.Н. Бурденко",city:"Ростов-на-Дону",lat:47.2313,lng:39.7182,type:"regional",region:"south",free:true,services:"Нейрохирургия, нейрореабилитация, физиотерапия",phone:"+7 (863) 227-53-61",addr:"ул. 14-я линия, 55"},
+        {name:"Клиника «Солнечная»",city:"Краснодар",lat:45.0355,lng:38.9753,type:"private",region:"south",free:false,services:"Нейрореабилитация, массаж, ЛФК, логопедия, бассейн",phone:"+7 (861) 255-00-11",addr:"ул. Солнечная, 14"},
+        {name:"Санаторий «Валуево»",city:"Москва",lat:55.5301,lng:37.4756,type:"sanatorium",region:"moscow",free:false,services:"Неврологический санаторий, физиотерапия, массаж, бассейн, грязи",phone:"+7 (495) 849-90-00",addr:"пос. Зосимова Пустынь, 1"},
+        {name:"Санаторий «Старая Русса»",city:"Старая Русса",lat:57.9935,lng:31.3618,type:"sanatorium",region:"spb",free:false,services:"Неврологический санаторий, минеральные ванны, грязи, массаж",phone:"+7 (81652) 5-27-40",addr:"ул. Минеральная, 22"},
+        {name:"Клиника «К+31» — отделение реабилитации",city:"Москва",lat:55.7131,lng:37.5610,type:"private",region:"moscow",free:false,services:"Нейрореабилитация, робототехника, ВР-терапия, логопедия",phone:"+7 (495) 123-31-31",addr:"ул. Лобачевского, 112"},
+        {name:"Областной реабилитационный центр",city:"Тула",lat:54.1961,lng:37.6180,type:"regional",region:"central",free:true,services:"Нейрореабилитация, ЛФК, физиотерапия, логопедия",phone:"+7 (4872) 47-20-40",addr:"ул. Новомосковская, 1"},
+        {name:"Центр реабилитации «Преодоление»",city:"Воронеж",lat:51.6696,lng:39.1873,type:"regional",region:"central",free:true,services:"Нейрореабилитация, эрготерапия, ЛФК, массаж",phone:"+7 (473) 255-22-33",addr:"ул. Ленина, 54"},
+        {name:"Областной реабилитационный центр",city:"Ярославль",lat:57.6297,lng:39.8734,type:"regional",region:"central",free:true,services:"Реабилитация после инсульта, ЛФК, физиотерапия",phone:"+7 (4852) 44-08-55",addr:"ул. Комсомольская, 19"},
+        {name:"Реабилитационный центр «Три сестры» — филиал",city:"Подольск",lat:55.4241,lng:37.5521,type:"private",region:"moscow",free:false,services:"Нейрореабилитация 24/7, робототехника, мультидисциплинарная бригада",phone:"+7 (4967) 63-00-39",addr:"ул. Кирова, 57"}
+    ];
+
+    var colors = {federal:'#1b998b',regional:'#2ec4b6',private:'#e9c46a',sanatorium:'#e76f51'};
+    var typeLabels = {federal:'Федеральный',regional:'Региональный',private:'Частный',sanatorium:'Санаторий'};
+    var myMap, allYMarkers = [];
+
+    function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+    function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+    function initMap() {
+        ymaps.ready(function(){
+            try {
+            myMap = new ymaps.Map('rehabMap', {
+                center: [55.75, 45.0],
+                zoom: 4,
+                controls: ['zoomControl', 'searchControl']
+            });
+
+            centers.forEach(function(c){
+                var color = colors[c.type] || '#1b998b';
+                var freeTag = c.free ? '<span style="color:#2e7d32;font-weight:600">ОМС (бесплатно)</span>' : '<span style="color:#b8860b;font-weight:600">Платно</span>';
+                var content = '<div style="font-family:PT Sans,sans-serif;max-width:260px">' +
+                    '<h4 style="margin:0 0 4px;font-size:0.95rem;color:#0f1b2d">'+esc(c.name)+'</h4>' +
+                    '<p style="margin:2px 0;font-size:0.82rem;color:#6b7c8d">'+esc(c.addr)+'</p>' +
+                    '<p style="margin:2px 0;font-size:0.82rem">'+esc(c.city)+' · '+esc(typeLabels[c.type])+' · '+freeTag+'</p>' +
+                    '<p style="margin:2px 0;font-size:0.78rem;color:#6b7c8d">'+esc(c.services)+'</p>' +
+                    '<a href="tel:'+escAttr(c.phone)+'" style="color:#1b998b;font-weight:600;font-size:0.85rem">'+esc(c.phone)+'</a></div>';
+
+                var placemark = new ymaps.Placemark([c.lat, c.lng], {
+                    balloonContent: content,
+                    iconCaption: c.city
+                }, {
+                    preset: 'islands#circleDotIcon',
+                    iconColor: color
+                });
+                placemark._centerData = c;
+                myMap.geoObjects.add(placemark);
+                allYMarkers.push(placemark);
+            });
+
+            filterCenters('all');
+            } catch(e) {
+                if (mapEl) mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.95rem;text-align:center;padding:20px">Ошибка загрузки карты. Обновите страницу или напишите нам в Telegram: @renovavia</div>';
+            }
+        });
+    }
+
+    function renderList(filtered){
+        var list = document.getElementById('rehabList');
+        var count = document.getElementById('rehabCount');
+        list.innerHTML = '';
+        filtered.forEach(function(c){
+            var freeClass = c.free ? 'free' : 'paid';
+            var freeText = c.free ? 'ОМС' : 'Платно';
+            var card = document.createElement('div');
+            card.className = 'rehab-card';
+            card.setAttribute('data-region', c.region);
+            card.setAttribute('data-type', c.type);
+            card.innerHTML = '<h3>'+esc(c.name)+'</h3>'+
+                '<div class="rehab-card-meta">'+
+                '<span class="rehab-tag city">'+esc(c.city)+'</span>'+
+                '<span class="rehab-tag type">'+esc(typeLabels[c.type])+'</span>'+
+                '<span class="rehab-tag '+freeClass+'">'+freeText+'</span>'+
+                '</div>'+
+                '<p>'+esc(c.addr)+'</p>'+
+                '<p>'+esc(c.phone)+'</p>'+
+                '<div class="rehab-services">'+esc(c.services)+'</div>';
+            card.addEventListener('click', function(){
+                if (!myMap) return;
+                myMap.setCenter([c.lat, c.lng], 13);
+                allYMarkers.forEach(function(m){
+                    if(m._centerData.name === c.name) m.balloon.open();
+                });
+            });
+            list.appendChild(card);
+        });
+        count.innerHTML = 'Показано: <strong>'+filtered.length+'</strong> центров из '+centers.length;
+    }
+
+    function filterCenters(f){
+        var filtered = [];
+        centers.forEach(function(c){
+            var show = false;
+            if(f==='all') show=true;
+            else if(f==='free') show=c.free;
+            else if(f==='moscow') show=c.region==='moscow';
+            else if(f==='spb') show=c.region==='spb';
+            else if(f==='central') show=c.region==='central';
+            else if(f==='volga') show=c.region==='volga';
+            else if(f==='ural') show=c.region==='ural';
+            else if(f==='siberia') show=c.region==='siberia';
+            else if(f==='south') show=c.region==='south';
+            else show=true;
+            if(show) filtered.push(c);
+        });
+        renderList(filtered);
+    }
+
+    document.querySelectorAll('.rehab-filter-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+            document.querySelectorAll('.rehab-filter-btn').forEach(function(b){ b.classList.remove('active'); });
+            btn.classList.add('active');
+            filterCenters(btn.getAttribute('data-filter'));
+        });
+    });
+
+    var s = document.createElement('script');
+    s.src = 'https://api-maps.yandex.ru/2.1/?apikey=4e1f522e-5ecb-4a4c-9dba-6ead10c71b3b&lang=ru_RU';
+    s.onload = function() {
+        ymaps.ready(function() {
+            try { initMap(); } catch(e) {
+                if (mapEl) mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#6b7c8d;font-size:0.95rem;text-align:center;padding:20px">Ошибка загрузки карты.</div>';
+            }
+        });
+    };
+    s.onerror = function() {
+        if (mapEl) mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#6b7c8d;font-size:0.95rem;text-align:center;padding:20px">Карта временно недоступна.</div>';
+    };
+    document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

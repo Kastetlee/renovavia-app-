@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Канал — RenovaVia">
+    <meta property="og:description" content="Канал RenovaVia перенесён в блог.">
+    <meta property="og:url" content="https://renovavia.ru/blog.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Канал — RenovaVia">
+    <meta name="twitter:description" content="Канал RenovaVia перенесён в блог.">
+    <link rel="canonical" href="https://renovavia.ru/blog.html">
+    <title>Канал — RenovaVia</title>
+    <meta name="description" content="Канал RenovaVia: советы врачей, упражнения, истории восстановления после инсульта. Доказательная медицина.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Канал</span></li></ol></nav>
+        <h1>Канал RenovaVia</h1>
+        <p>Советы врачей, упражнения, истории восстановления. Доказательная медицина — каждый день.</p>
+        <div style="margin-top:16px">
+            <a href="https://t.me/RenovaVia" target="_blank" rel="noopener" class="btn btn-primary">Подписаться в Telegram</a>
+        </div>
+    </div>
+</header>
+
+<div class="container" style="max-width:780px;margin-top:24px">
+    <div style="background:var(--teal-soft,#e8f4f3);border-left:4px solid var(--teal,#1b998b);padding:16px 20px;border-radius:8px;margin-bottom:24px">
+        <strong>Архив</strong> — новые публикации перенесены в <a href="blog.html">Блог</a>. Этот канал — архив ранних Telegram-постов.
+    </div>
+</div>
+
+<section class="section">
+    <div class="container" style="max-width:780px;">
+
+        <article class="card" style="margin-bottom:32px">
+            <div class="section-label">02 мая 2026</div>
+            <h2>?? RenovaVia — путь к восстановлению</h2>
+            <p>Добро пожаловать в канал первой в России доказательной цифровой платформы реабилитации после инсульта.</p>
+            <p><strong>Что здесь будет:</strong></p>
+            <ul>
+                <li>Упражнения на основе протоколов ВОЗ и AHA</li>
+                <li>Советы от врачей-неврологов</li>
+                <li>Истории восстановления пациентов</li>
+                <li>Чек-листы и гайды для родственников</li>
+                <li>Новости платформы и ранний доступ</li>
+            </ul>
+            <p>Каждый шаг — нейронная победа. ??</p>
+            <p><a href="index.html">renovavia.ru</a></p>
+        </article>
+
+        <article class="card" style="margin-bottom:32px">
+            <div class="section-label">02 мая 2026</div>
+            <h2>? Почему 70% пациентов не получают реабилитацию?</h2>
+            <p>После инсульта:</p>
+            <ul>
+                <li>В стационаре — в среднем 10-14 дней</li>
+                <li>Реабилитолог на 200 пациентов</li>
+                <li>В регионах — ещё хуже</li>
+                <li>После выписки — пациент один</li>
+            </ul>
+            <p><strong>Результат:</strong> 50% выживших становятся инвалидами. Не потому что нельзя восстановиться — потому что нет доступа к реабилитации.</p>
+            <p>RenovaVia меняет это. Цифровая платформа = реабилитолог в кармане 24/7.</p>
+        </article>
+
+        <article class="card" style="margin-bottom:32px">
+            <div class="section-label">02 мая 2026</div>
+            <h2>?? Мы не придумываем — мы опираемся на науку</h2>
+            <p>Все упражнения RenovaVia основаны на:</p>
+            <ul>
+                <li><strong>ВОЗ</strong> — Протоколы реабилитации (2024)</li>
+                <li><strong>AHA/ASA</strong> — Руководства по инсульту (2016/2024)</li>
+                <li><strong>Cochrane</strong> — Систематические обзоры реабилитации</li>
+                <li><strong>Нейропластичность</strong> — Dobkin, 2004; Langhorne, 2011</li>
+            </ul>
+            <p>Никакой лженауки. Только методы с доказанной эффективностью.</p>
+        </article>
+
+        <article class="card" style="margin-bottom:32px">
+            <div class="section-label">02 мая 2026</div>
+            <h2>?? Вы — ключевой фактор восстановления</h2>
+            <p>Если ваш близкий перенёс инсульт, вот 5 вещей которые вы можете сделать СЕЙЧАС:</p>
+            <ol>
+                <li><strong>Узнайте тип инсульта</strong> у врача (ишемический / геморрагический)</li>
+                <li><strong>Попросите шкалу NIHSS</strong> при выписке</li>
+                <li><strong>Начинайте реабилитацию как можно раньше</strong> — это рекомендация ВОЗ</li>
+                <li><strong>Разговаривайте</strong> — даже если пациент не отвечает, он слышит</li>
+                <li><strong>Не делайте ВСЁ за пациента</strong> — позвольте ему пробовать</li>
+            </ol>
+            <p>Подробнее — на странице <a href="patients.html">Пациентам</a></p>
+        </article>
+
+        <article class="card" style="margin-bottom:32px">
+            <div class="section-label">02 мая 2026</div>
+            <h2>?? Ранний доступ к платформе — открыт!</h2>
+            <p>Платформа RenovaVia запускается. Оставьте email — и вы первыми получите:</p>
+            <ul>
+                <li>?? Бесплатный чек-лист «Первые 7 дней после инсульта»</li>
+                <li>?? Доступ к упражнениям при запуске</li>
+                <li>?? Возможность влиять на функционал</li>
+            </ul>
+            <p><a href="patients.html">Записаться на ранний доступ ></a></p>
+        </article>
+
+        <div style="text-align:center;padding:40px 0">
+            <p style="color:var(--muted);margin-bottom:16px">Больше контента — в Telegram</p>
+            <a href="https://t.me/RenovaVia" target="_blank" rel="noopener" class="btn btn-primary">Подписаться @RenovaVia</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="doctors.html">Врачам</a></li><li><a href="rehab-centers.html">Центры</a></li>
+<li><a href="equipment.html">Оборудование</a></li><li><a href="services.html">Услуги</a></li><li><a href="blog.html">Блог</a></li><li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html">Проект</a></li><li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

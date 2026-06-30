@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Сброс пароля — RenovaVia</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li>
+            <li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li>
+            <li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация по страницам"><ol><li><a href="index.html">Главная</a></li><li><span>Сброс пароля</span></li></ol></nav>
+        <h1>Сброс пароля</h1>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:440px">
+
+        <div id="resetStep1">
+            <p style="color:var(--text-muted,#6b7c8d);margin-bottom:20px">Введите email, на который отправим код для сброса пароля.</p>
+            <div class="form-group">
+                <label for="resetEmail">Электронная почта</label>
+                <input type="email" id="resetEmail" class="form-input" placeholder="ivan@example.com" autocomplete="email" required>
+            </div>
+            <div id="resetError" class="form-error" style="display:none;margin-bottom:12px"></div>
+            <button type="button" class="btn btn-primary" id="resetBtn" style="width:100%">Отправить код</button>
+            <div style="text-align:center;margin-top:16px;font-size:14px"><a href="login.html" style="color:var(--teal,#1b998b)">Вернуться ко входу</a></div>
+        </div>
+
+        <div id="resetStep2" style="display:none">
+            <div style="text-align:center">
+                <div style="font-size:48px;margin-bottom:12px">&#9993;</div>
+                <h2 style="color:var(--teal,#1b998b);font-size:22px;margin-bottom:12px">Письмо отправлено</h2>
+                <p style="color:var(--text-muted,#6b7c8d);line-height:1.6">Проверьте почту и перейдите по ссылке для сброса пароля. Ссылка действительна 1 час.</p>
+                <div style="margin-top:20px"><a href="login.html" class="btn btn-outline">Вернуться ко входу</a></div>
+            </div>
+        </div>
+
+        <div id="resetStep3" style="display:none">
+            <p style="color:var(--text-muted,#6b7c8d);margin-bottom:20px">Введите новый пароль.</p>
+            <div class="form-group">
+                <label for="newPassword">Новый пароль</label>
+                <input type="password" id="newPassword" class="form-input" placeholder="Минимум 8 символов" minlength="8" required>
+            </div>
+            <div class="form-group">
+                <label for="newPassword2">Подтвердите пароль</label>
+                <input type="password" id="newPassword2" class="form-input" placeholder="Подтвердите пароль" minlength="8" required>
+            </div>
+            <div id="resetError2" class="form-error" style="display:none;margin-bottom:12px"></div>
+            <button type="button" class="btn btn-primary" id="resetConfirmBtn" style="width:100%">Сбросить пароль</button>
+        </div>
+
+        <div id="resetStep4" style="display:none">
+            <div style="text-align:center">
+                <div style="font-size:48px;margin-bottom:12px">&#10003;</div>
+                <h2 style="color:var(--teal,#1b998b);font-size:22px;margin-bottom:12px">Пароль изменён</h2>
+                <p style="color:var(--text-muted,#6b7c8d)">Вы можете войти с новым паролем.</p>
+                <a href="login.html" class="btn btn-primary" style="display:inline-block;margin-top:20px">Войти</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html"><div class="logo-icon">RV</div>RenovaVia</a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var token = params.get('token');
+
+    if (token) {
+        document.getElementById('resetStep1').style.display = 'none';
+        document.getElementById('resetStep3').style.display = 'block';
+    }
+
+    var btn = document.getElementById('resetBtn');
+    if (btn) {
+        btn.addEventListener('click', function() {
+            var email = document.getElementById('resetEmail').value.trim();
+            if (!email) return;
+            btn.disabled = true;
+            btn.textContent = 'Отправка...';
+            fetch('https://api.renovavia.ru/auth.php?action=reset-request', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'email=' + encodeURIComponent(email)
+            }).catch(function() {
+                return fetch('/auth.php?action=reset-request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'email=' + encodeURIComponent(email)
+                });
+            }).then(function(r) { return r.json(); }).then(function(data) {
+                btn.disabled = false;
+                btn.textContent = 'Отправить';
+                if (data.ok) {
+                    document.getElementById('resetStep1').style.display = 'none';
+                    document.getElementById('resetStep2').style.display = 'block';
+                } else {
+                    var err = document.getElementById('resetError');
+                    err.textContent = data.error || 'Ошибка';
+                    err.style.display = 'block';
+                }
+            }).catch(function() {
+                btn.disabled = false;
+                btn.textContent = 'Отправить';
+            });
+        });
+    }
+
+    var confirmBtn = document.getElementById('resetConfirmBtn');
+    if (confirmBtn) {
+        confirmBtn.addEventListener('click', function() {
+            var p1 = document.getElementById('newPassword').value;
+            var p2 = document.getElementById('newPassword2').value;
+            if (p1.length < 8) {
+                var err = document.getElementById('resetError2');
+                err.textContent = 'Пароль минимум 8 символов';
+                err.style.display = 'block';
+                return;
+            }
+            if (p1 !== p2) {
+                var err = document.getElementById('resetError2');
+                err.textContent = 'Пароли не совпадают';
+                err.style.display = 'block';
+                return;
+            }
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = 'Сохранение...';
+            fetch('https://api.renovavia.ru/auth.php?action=reset-confirm', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'token=' + encodeURIComponent(token) + '&password=' + encodeURIComponent(p1)
+            }).catch(function() {
+                return fetch('/auth.php?action=reset-confirm', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'token=' + encodeURIComponent(token) + '&password=' + encodeURIComponent(p1)
+                });
+            }).then(function(r) { return r.json(); }).then(function(data) {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Сбросить пароль';
+                if (data.ok) {
+                    document.getElementById('resetStep3').style.display = 'none';
+                    document.getElementById('resetStep4').style.display = 'block';
+                } else {
+                    var err = document.getElementById('resetError2');
+                    err.textContent = data.error || 'Ошибка';
+                    err.style.display = 'block';
+                }
+            }).catch(function() {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Сбросить пароль';
+            });
+        });
+    }
+})();
+</script>
+</body>
+</html>

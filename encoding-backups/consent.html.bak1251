@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Согласие на обработку персональных данных">
+    <meta property="og:description" content="Форма согласия на обработку персональных данных и данных о состоянии здоровья (специальная категория, ст. 10 152-ФЗ) на платформе RenovaVia.">
+    <meta property="og:url" content="https://renovavia.ru/consent.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Согласие на обработку персональных данных">
+    <meta name="twitter:description" content="Форма согласия на обработку персональных данных и данных о состоянии здоровья (специальная категория, ст. 10 152-ФЗ) на платформе RenovaVia.">
+    <link rel="canonical" href="https://renovavia.ru/consent.html">
+    <title>Согласие на обработку — RenovaVia</title>
+    <meta name="description" content="Согласие на обработку персональных данных и данных о состоянии здоровья по 152-ФЗ.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+        {"@type": "ListItem", "position": 2, "name": "Согласие на обработку ПДн", "item": "https://renovavia.ru/consent.html"}
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Согласие на обработку персональных данных</span></li></ol></nav>
+        <h1>Согласие на обработку персональных данных</h1>
+        <p>Форма согласия в соответствии с Федеральным законом №152-ФЗ «О персональных данных». Ознакомьтесь перед регистрацией.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:860px;">
+        <div class="legal-text">
+
+            <p class="legal-updated">Дата последнего обновления: 08.05.2026</p>
+
+            <h2>Часть I. Согласие на обработку персональных данных</h2>
+
+            <p>Я, субъект персональных данных, заполнивший(ая) регистрационную форму на платформе RenovaVia (веб-сайт renovavia.ru, далее — «Платформа»), настоящим freely, своей волей и в своём интересе даю согласие Оператору персональных данных — ООО «РеноваВиа» (далее — «Оператор») — на обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 №152-ФЗ «О персональных данных».</p>
+
+            <h3>1. Перечень персональных данных, на обработку которых даётся согласие</h3>
+            <p>1.1. Базовые персональные данные:</p>
+            <ul>
+                <li>Имя и фамилия;</li>
+                <li>Адрес электронной почты;</li>
+                <li>Номер телефона;</li>
+                <li>Роль на Платформе (пациент, родственник, врач, клиника, здоровый пользователь);</li>
+                <li>Содержание обращений и сообщений через формы Платформы;</li>
+                <li>Данные учётной записи (логин, хеш пароля).</li>
+            </ul>
+            <p>1.2. Технические данные, собираемые автоматически:</p>
+            <ul>
+                <li>IP-адрес;</li>
+                <li>Тип и версия браузера, операционная система, тип устройства;</li>
+                <li>Страницы посещения, время и длительность визита;</li>
+                <li>Источник перехода (реферер).</li>
+            </ul>
+
+            <h3>2. Цели обработки</h3>
+            <p>Мои персональные данные обрабатываются в следующих целях:</p>
+            <ol>
+                <li>Регистрация и авторизация на Платформе;</li>
+                <li>Предоставление доступа к функционалу: программы реабилитации, дневник прогресса, каталог оборудования, поиск центров;</li>
+                <li>Обработка обращений через формы обратной связи;</li>
+                <li>Направление информационных и сервисных уведомлений (с моим отдельным согласием);</li>
+                <li>Улучшение качества Платформы и пользовательского опыта;</li>
+                <li>Статистический анализ обезличенных данных;</li>
+                <li>Исполнение требований законодательства РФ.</li>
+            </ol>
+
+            <h3>3. Правовые основания</h3>
+            <p>3.1. Обработка базовых персональных данных — на основании моего согласия (ст. 6, п. 1, пп. 1, 152-ФЗ).</p>
+            <p>3.2. Обработка технических данных — на основании законного интереса Оператора (ст. 6, п. 1, пп. 5, 152-ФЗ): обеспечение работоспособности сайта и улучшение сервиса.</p>
+
+            <h3>4. Действия с персональными данными</h3>
+            <p>Оператор вправе совершать следующие действия с моими персональными данными: сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение — с использованием средств автоматизации и/или без таковых, если это не запрещено законом.</p>
+
+            <h3>5. Передача данных третьим лицам</h3>
+            <p>5.1. Мои персональные данные могут передаваться следующим категориям лиц:</p>
+            <ul>
+                <li>Хостинг-провайдер (серверы в РФ) — для хранения и обеспечения работоспособности;</li>
+                <li>Яндекс.Метрика — для аналитики посещаемости (обезличенные данные);</li>
+                <li>Платёжные системы — для обработки платежей (при наличии подписок, с отдельного согласия);</li>
+                <li>Уполномоченные органы — по законному требованию (суд, правоохранительные органы, Роскомнадзор).</li>
+            </ul>
+            <p>5.2. Передача персональных данных иным третьим лицам осуществляется только с моего отдельного явного согласия.</p>
+
+            <h3>6. Сроки обработки и хранения</h3>
+            <p>6.1. Согласие действует с момента регистрации на Платформе и до момента отзыва согласия или удаления аккаунта.</p>
+            <p>6.2. Базовые персональные данные хранятся до отзыва согласия или удаления аккаунта.</p>
+            <p>6.3. Данные форм обратной связи — 3 (три) года с момента обращения.</p>
+            <p>6.4. Технические данные (логи) — 6 (шесть) месяцев.</p>
+            <p>6.5. Аналитические данные (обезличенные) — бессрочно.</p>
+            <p>6.6. Все данные хранятся на серверах, расположенных на территории Российской Федерации (ст. 18, 152-ФЗ).</p>
+
+            <div class="info-box" style="margin:24px 0">
+                <h4>Местонахождение данных</h4>
+                <p>Персональные данные пользователей Платформы RenovaVia хранятся и обрабатываются исключительно на территории Российской Федерации. Оператор не осуществляет трансграничную передачу персональных данных. Хостинг-провайдер: ООО «ТаймВэб» (Timeweb Cloud), серверы расположены в г. Санкт-Петербург, РФ. Трансграничная передача не осуществляется. При использовании CDN (Cloudflare) для ускорения доставки статического контента передаются только обезличенные технические данные (запросы к статическим файлам CSS/JS/изображения), не относящиеся к персональным данным субъектов.</p>
+            </div>
+
+            <h3>7. Права субъекта персональных данных</h3>
+            <p>В соответствии с 152-ФЗ я имею право:</p>
+            <ol>
+                <li><strong>Право на доступ</strong> — запросить информацию об обработке моих данных, целях и сроках (ст. 14, 152-ФЗ);</li>
+                <li><strong>Право на исправление</strong> — потребовать внесения изменений, если данные неполные, устаревшие или неточные;</li>
+                <li><strong>Право на удаление</strong> — потребовать удаления при отсутствии законных оснований для обработки;</li>
+                <li><strong>Право на отзыв согласия</strong> — в любой момент отозвать согласие, направив запрос на <a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a>;</li>
+                <li><strong>Право на обжалование</strong> — обжаловать действия Оператора в Роскомнадзор (rkn.gov.ru).</li>
+            </ol>
+            <p>Срок рассмотрения запроса — 30 (тридцать) календарных дней (ст. 14, ч. 5, 152-ФЗ).</p>
+
+            <h3>8. Отзыв согласия</h3>
+            <p>8.1. Я вправе отозвать настоящее согласие в любой момент, направив письменное уведомление на адрес электронной почты <a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a> или через функционал «Удалить аккаунт» в настройках профиля.</p>
+            <p>8.2. При отзыве согласия Оператор прекращает обработку персональных данных и удаляет их в срок не позднее 30 (тридцати) рабочих дней с момента получения уведомления.</p>
+            <p>8.3. Отзыв согласия не влияет на законность обработки данных, произведённой до момента отзыва.</p>
+            <p>8.4. После отзыва согласия доступ к Платформе прекращается.</p>
+
+            <div style="border-top:3px solid var(--teal);margin:36px 0;padding-top:36px"></div>
+
+            <h2 id="part2">Часть II. Согласие на обработку данных о состоянии здоровья<br><small>(специальная категория персональных данных, ст. 10, 152-ФЗ)</small></h2>
+
+            <p>Настоящее согласие предоставляется дополнительно к Части I и касается обработки данных, относящихся к специальной категории персональных данных — данных о состоянии здоровья (ст. 10, Федеральный закон №152-ФЗ).</p>
+
+            <h3>1. Перечень данных о состоянии здоровья</h3>
+            <p>Я даю согласие на обработку следующих данных о моём состоянии здоровья:</p>
+            <ul>
+                <li>Тип инсульта (ишемический, геморрагический, микроинсульт);</li>
+                <li>Дата инсульта;</li>
+                <li>Самооценка самочувствия (шкала 1–10);</li>
+                <li>Результаты выполнения реабилитационных упражнений;</li>
+                <li>Динамика восстановления (прогресс);</li>
+                <li>Шкалы оценки: NIHSS, модифицированная шкала Ранкина, индекс Бартел (при заполнении);</li>
+                <li>Иная информация о состоянии здоровья, предоставленная мной добровольно через функционал Платформы.</li>
+            </ul>
+
+            <h3>2. Цели обработки данных о состоянии здоровья</h3>
+            <p>Данные о состоянии здоровья обрабатываются исключительно в следующих целях:</p>
+            <ol>
+                <li>Формирование индивидуальной программы реабилитации;</li>
+                <li>Отслеживание динамики восстановления и ведение дневника прогресса;</li>
+                <li>Предоставление агрегированной (обезличенной) статистики лечащему врачу — при моём отдельном согласии;</li>
+                <li>Улучшение алгоритмов рекомендаций Платформы на основе обезличенных данных;</li>
+                <li>Научные исследования в области реабилитации после инсульта — исключительно в обезличенном виде.</li>
+            </ol>
+
+            <h3>3. Особенности обработки данных специальной категории</h3>
+            <p>3.1. Обработка данных о состоянии здоровья осуществляется на основании моего явного, информированного и conscious согласия (ст. 10, ч. 3, 152-ФЗ).</p>
+            <p>3.2. Согласие на обработку данных о состоянии здоровья не является условием доступа к базовому функционалу Платформы (поиск центров, каталог оборудования, информационные статьи). Данная категория данных обрабатывается только при использовании функционала, специально предназначенного для пациентов.</p>
+            <p>3.3. Я понимаю, что предоставление данных о состоянии здоровья — добровольное. Я могу использовать Платформу без заполнения медицинских данных, при этом часть функционала (дневник прогресса, индивидуальные программы) будет недоступна.</p>
+
+            <h3>4. Доступ к данным о состоянии здоровья</h3>
+            <p>4.1. Доступ к моим данным о состоянии здоровья имеют:</p>
+            <ul>
+                <li>Я — через функционал профиля на Платформе;</li>
+                <li>Мой лечащий врач — только при моём явном согласии (выбор врача, подтверждение доступа);</li>
+                <li>Авторизованные сотрудники Оператора — для технического обеспечения и поддержки.</li>
+            </ul>
+            <p>4.2. Данные о состоянии здоровья <strong>не передаются</strong> третьим лицам без моего отдельного явного согласия, за исключением случаев, предусмотренных законодательством РФ.</p>
+
+            <h3>5. Хранение данных о состоянии здоровья</h3>
+            <p>5.1. Данные о состоянии здоровья хранятся на серверах, расположенных на территории Российской Федерации (ст. 18, 152-ФЗ).</p>
+            <p>5.2. Данные хранятся в зашифрованном виде (AES-256).</p>
+            <p>5.3. Передача данных между браузером и сервером осуществляется по протоколу TLS 1.3.</p>
+            <p>5.4. Срок хранения данных о состоянии здоровья — до отзыва согласия или удаления аккаунта.</p>
+            <p>5.5. При удалении аккаунта данные о состоянии здоровья уничтожаются без возможности восстановления в срок не позднее 30 (тридцати) рабочих дней.</p>
+
+            <h3>6. Обезличивание данных о состоянии здоровья</h3>
+            <p>6.1. Оператор вправе использовать обезличенные данные о состоянии здоровья для:</p>
+            <ul>
+                <li>Статистического анализа эффективности программ реабилитации;</li>
+                <li>Улучшения алгоритмов рекомендаций;</li>
+                <li>Публикации агрегированных результатов исследований — без возможности идентификации субъектов данных.</li>
+            </ul>
+            <p>6.2. Обезличивание производится в соответствии с требованиями постановления Правительства РФ от 21.12.2011 №1082.</p>
+
+            <h3>7. Отзыв согласия на обработку данных о состоянии здоровья</h3>
+            <p>7.1. Я вправе отозвать согласие на обработку данных о состоянии здоровья отдельно от согласия на обработку базовых персональных данных.</p>
+            <p>7.2. Для отзыва направьте запрос на <a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a> или используйте функционал «Удалить медицинские данные» в настройках профиля.</p>
+            <p>7.3. При отзыве согласия на обработку данных о состоянии здоровья:</p>
+            <ul>
+                <li>Данные о состоянии здоровья удаляются в срок не позднее 30 рабочих дней;</li>
+                <li>Базовые персональные данные продолжают обрабатываться на основании Части I;</li>
+                <li>Функционал, связанный с медицинскими данными, становится недоступен;</li>
+                <li>Доступ к остальному функционалу Платформы сохраняется.</li>
+            </ul>
+
+            <div style="border-top:3px solid var(--teal);margin:36px 0;padding-top:36px"></div>
+
+            <h2>Часть III. Информация о хранении персональных данных</h2>
+            <p>В соответствии со ст. 18, 19 Федерального закона №152-ФЗ Оператор информирует о следующем:</p>
+
+            <h3>1. Местонахождение базы данных</h3>
+            <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:0.88rem">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border)">
+                        <th style="text-align:left;padding:8px 12px">Параметр</th>
+                        <th style="text-align:left;padding:8px 12px">Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Оператор</td>
+                        <td style="padding:8px 12px">ООО «РеноваВиа»</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Хостинг-провайдер</td>
+                        <td style="padding:8px 12px">ООО «ТаймВэб» (Timeweb Cloud)</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Расположение серверов</td>
+                        <td style="padding:8px 12px">Российская Федерация, г. Санкт-Петербург</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">CDN</td>
+                        <td style="padding:8px 12px">Cloudflare Inc. (только статический контент)</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Аналитика</td>
+                        <td style="padding:8px 12px">Яндекс.Метрика (серверы в РФ)</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Защита передачи</td>
+                        <td style="padding:8px 12px">TLS 1.3 (HTTPS)</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Шифрование хранилища</td>
+                        <td style="padding:8px 12px">AES-256</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 12px">Трансграничная передача ПДн</td>
+                        <td style="padding:8px 12px"><strong>Не осуществляется</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2. Сроки хранения по категориям данных</h3>
+            <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:0.88rem">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border)">
+                        <th style="text-align:left;padding:8px 12px">Категория данных</th>
+                        <th style="text-align:left;padding:8px 12px">Срок хранения</th>
+                        <th style="text-align:left;padding:8px 12px">Основание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Базовые ПДн (имя, email, телефон)</td>
+                        <td style="padding:8px 12px">До отзыва согласия / удаления аккаунта</td>
+                        <td style="padding:8px 12px">ст. 6, п. 1, пп. 1</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Данные о состоянии здоровья</td>
+                        <td style="padding:8px 12px">До отзыва согласия / удаления аккаунта</td>
+                        <td style="padding:8px 12px">ст. 10, ч. 3</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Обращения в поддержку</td>
+                        <td style="padding:8px 12px">3 года</td>
+                        <td style="padding:8px 12px">Законный интерес</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Технические логи</td>
+                        <td style="padding:8px 12px">6 месяцев</td>
+                        <td style="padding:8px 12px">Законный интерес</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:8px 12px">Аналитические (обезличенные)</td>
+                        <td style="padding:8px 12px">Бессрочно</td>
+                        <td style="padding:8px 12px">ст. 6, п. 1, пп. 5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 12px">Cookie</td>
+                        <td style="padding:8px 12px">Сессия — 2 года (по категории)</td>
+                        <td style="padding:8px 12px">Согласие / законный интерес</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>3. Меры защиты данных при хранении</h3>
+            <ul>
+                <li>Шифрование базы данных (AES-256);</li>
+                <li>Шифрование передачи (TLS 1.3);</li>
+                <li>Ограничение доступа — данные доступны только авторизованным сотрудникам Оператора;</li>
+                <li>Аудит доступа — фиксация всех операций с персональными данными;</li>
+                <li>Резервное копирование с шифрованием;</li>
+                <li>Защита от несанкционированного доступа (Firewall, DDoS-защита хостинг-провайдера);</li>
+                <li>Серверы расположены в РФ — требование ст. 18, 152-ФЗ выполнено.</li>
+            </ul>
+
+            <h3>4. Порядок уничтожения данных</h3>
+            <p>4.1. При удалении аккаунта пользователем — все персональные данные (включая данные о состоянии здоровья) уничтожаются без возможности восстановления в срок не позднее 30 рабочих дней.</p>
+            <p>4.2. При отзыве согласия на обработку данных о состоянии здоровья — только данные о состоянии здоровья уничтожаются в тот же срок.</p>
+            <p>4.3. Обезличенные агрегированные статистические данные, не позволяющие идентифицировать субъекта, хранению и уничтожению не подлежат.</p>
+
+            <div style="border-top:3px solid var(--teal);margin:36px 0;padding-top:36px"></div>
+
+            <h2>Контактная информация</h2>
+            <p>Оператор персональных данных:</p>
+            <ul>
+                <li><strong>Наименование:</strong> ООО «РеноваВиа»</li>
+                <li><strong>Адрес:</strong> г. Москва, [уточняется при регистрации ООО]</li>
+                <li><strong>Email для запросов о персональных данных:</strong> <a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                <li><strong>Сайт:</strong> <a href="https://renovavia.ru">renovavia.ru</a></li>
+            </ul>
+            <p>Уполномоченный орган по защите прав субъектов персональных данных:</p>
+            <ul>
+                <li><strong>Роскомнадзор</strong></li>
+                <li><strong>Сайт:</strong> <a href="https://rkn.gov.ru" target="_blank" rel="noopener">rkn.gov.ru</a></li>
+                <li><strong>Адрес:</strong> 109074, г. Москва, Китайгородский проезд, д. 7, стр. 2</li>
+            </ul>
+
+            <p style="margin-top:32px;padding:16px;background:var(--warning-bg);border-radius:8px;font-size:0.9rem">Настоящее согласие вступает в силу с момента регистрации на Платформе и действует до момента отзыва. Регистрируясь на Платформе, вы подтверждаете, что прочитали, поняли и принимаете настоящее согласие в полном объёме. Полный текст <a href="privacy.html">Политики конфиденциальности</a> и <a href="terms.html">Условий использования</a> доступен на соответствующих страницах.</p>
+
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

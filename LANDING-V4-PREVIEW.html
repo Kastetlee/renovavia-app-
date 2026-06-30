@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RenovaVia Recovery Path™ v4 — Цифровая система маршрутизации восстановления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'PT Sans',sans-serif;background:#0d1b2a;color:#e0e1dd;overflow-x:hidden}
+:root{--teal:#1b998b;--teal-light:#2ED3A5;--gold:#e9c46a;--navy:#0d1b2a;--navy-mid:#16213e;--green:#22c55e;--amber:#f59e0b;--rose:#f43f5e;--sky:#0ea5e9;--silver:#c0c0c0}
+
+.slide{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;position:relative;overflow:hidden}
+.slide>*{position:relative;z-index:1}
+.slide-number{position:absolute;top:24px;right:28px;font-size:11px;font-weight:700;color:rgba(255,255,255,.12);letter-spacing:2px}
+.slide-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--teal-light);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px}
+.slide-title{font-family:'PT Serif',serif;font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:700;color:#fff;line-height:1.15;text-align:center;margin-bottom:18px;max-width:800px}
+.slide-title em{font-style:normal;color:var(--teal-light)}
+.slide-sub{font-size:clamp(.95rem,2vw,1.15rem);color:rgba(255,255,255,.6);line-height:1.7;text-align:center;max-width:650px;margin-bottom:40px}
+
+.hero-glow{position:absolute;top:-40%;left:-40%;width:180%;height:180%;background:radial-gradient(ellipse at 35% 25%,rgba(27,153,139,.18) 0%,transparent 50%),radial-gradient(ellipse at 65% 75%,rgba(233,196,106,.08) 0%,transparent 50%);animation:glow 10s ease-in-out infinite alternate;z-index:0}
+@keyframes glow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-3%,3%) scale(1.06)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(27,153,139,.12);border:1px solid rgba(27,153,139,.25);border-radius:100px;padding:8px 22px;font-size:12px;font-weight:600;color:var(--teal-light);margin-bottom:36px;letter-spacing:.8px}
+.hero h1{font-family:'PT Serif',serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:700;line-height:1.1;text-align:center;color:#fff;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--teal-light);position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:4px;left:0;width:100%;height:3px;background:var(--teal);border-radius:2px;opacity:.4}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.7);text-align:center;max-width:620px;line-height:1.7;margin-bottom:48px}
+.hero-sub strong{color:var(--gold);font-weight:700}
+
+.model-flow{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:28px 36px;max-width:540px;width:100%;margin-bottom:36px}
+.model-flow-row{display:flex;align-items:center;gap:14px;font-size:1rem}
+.model-flow-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+.model-flow-arrow{color:rgba(255,255,255,.15);font-size:.7rem;flex-shrink:0}
+.model-flow-text{font-weight:600}
+.model-flow-text.t1{color:var(--green)}.model-flow-text.t2{color:var(--teal-light)}.model-flow-text.t3{color:var(--gold)}.model-flow-text.t4{color:var(--sky)}.model-flow-text.t5{color:#fff}
+.model-vs{display:flex;gap:14px;align-items:center;margin-top:16px;padding:12px 16px;background:rgba(244,63,94,.04);border:1px solid rgba(244,63,94,.1);border-radius:10px;max-width:540px;width:100%}
+.model-vs-old{font-size:.78rem;color:rgba(255,255,255,.3);flex:1}
+.model-vs-old span{color:var(--rose);text-decoration:line-through}
+.model-vs-arrow{font-size:.7rem;color:rgba(255,255,255,.15)}
+.model-vs-new{font-size:.78rem;color:var(--teal-light);flex:1;font-weight:700}
+
+.formula{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:32px 40px;max-width:500px;width:100%;margin-bottom:48px}
+.formula-row{display:flex;align-items:center;gap:16px;font-size:1rem}
+.formula-who{font-weight:700;min-width:140px;text-align:right}
+.formula-who.patient{color:var(--teal-light)}.formula-who.family{color:var(--gold)}.formula-who.doctor{color:var(--sky)}.formula-who.system{color:var(--rose)}
+.formula-arrow{color:rgba(255,255,255,.2);font-size:.8rem}
+.formula-what{color:rgba(255,255,255,.6);font-style:italic}
+.formula-divider{border:none;border-top:1px dashed rgba(255,255,255,.1);margin:4px 0}
+.formula-result{text-align:center;font-weight:700;color:#fff;font-size:1.05rem;padding-top:4px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:18px 40px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .3s;text-decoration:none;margin-bottom:16px}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(27,153,139,.3)}
+.hero-hint{font-size:13px;color:rgba(255,255,255,.35)}
+
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;width:100%}
+@media(max-width:640px){.vs-grid{grid-template-columns:1fr}}
+.vs-card{padding:32px;border-radius:18px;border:1px solid}
+.vs-bad{background:rgba(244,63,94,.04);border-color:rgba(244,63,94,.12)}
+.vs-good{background:rgba(27,153,139,.04);border-color:rgba(27,153,139,.15)}
+.vs-icon{font-size:36px;margin-bottom:14px}
+.vs-card h3{font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.vs-bad h3{color:var(--rose)}.vs-good h3{color:var(--teal-light)}
+.vs-card ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.vs-card li{font-size:.9rem;color:rgba(255,255,255,.55);padding-left:28px;position:relative;line-height:1.5}
+.vs-bad li::before{content:'✕';position:absolute;left:0;color:var(--rose);font-weight:700}
+.vs-good li::before{content:'✓';position:absolute;left:0;color:var(--teal-light);font-weight:700}
+
+.index-card{background:var(--navy-mid);border-radius:22px;border:1px solid rgba(27,153,139,.15);padding:36px;max-width:520px;width:100%;position:relative;overflow:hidden}
+.index-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-light),var(--gold))}
+.index-main{display:flex;align-items:center;gap:24px;margin-bottom:28px}
+.index-number{font-size:4rem;font-weight:700;color:var(--teal-light);line-height:1}
+.index-of{font-size:1.2rem;color:rgba(255,255,255,.3);font-weight:400}
+.index-bar-wrap{flex:1}
+.index-bar{height:10px;background:rgba(255,255,255,.06);border-radius:5px;overflow:hidden;margin-bottom:8px}
+.index-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--teal-light));transition:width 1.5s ease}
+.index-trend{font-size:.85rem;color:var(--green);font-weight:600}
+.index-components{display:flex;flex-direction:column;gap:10px}
+.index-comp{display:flex;align-items:center;gap:12px}
+.index-comp-label{font-size:.82rem;color:rgba(255,255,255,.5);min-width:140px}
+.index-comp-bar{flex:1;height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.index-comp-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.index-comp-val{font-size:.78rem;font-weight:700;color:var(--teal-light);min-width:40px;text-align:right}
+.index-zones{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:20px}
+.index-zone{text-align:center;padding:8px 4px;border-radius:8px;font-size:.7rem;font-weight:600}
+.zone-green{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);color:var(--green)}
+.zone-teal{background:rgba(27,153,139,.08);border:1px solid rgba(27,153,139,.15);color:var(--teal-light)}
+.zone-amber{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15);color:var(--amber)}
+.zone-orange{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.15);color:#f97316}
+.zone-red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);color:#ef4444}
+
+.dash{background:var(--navy-mid);border-radius:22px;border:1px solid rgba(255,255,255,.07);padding:32px;max-width:520px;width:100%;position:relative;overflow:hidden}
+.dash::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-light),var(--gold))}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.dash-hello{font-size:1.15rem;font-weight:700;color:#fff}
+.dash-hello span{color:var(--teal-light)}
+.dash-day{font-size:.78rem;color:rgba(255,255,255,.4);background:rgba(255,255,255,.04);border-radius:8px;padding:5px 12px;border:1px solid rgba(255,255,255,.06)}
+.dash-index{display:flex;align-items:center;gap:16px;padding:14px 18px;background:rgba(27,153,139,.06);border:1px solid rgba(27,153,139,.12);border-radius:12px;margin-bottom:16px}
+.dash-index-num{font-size:2.2rem;font-weight:700;color:var(--teal-light);line-height:1}
+.dash-index-lbl{font-size:.75rem;color:rgba(255,255,255,.35)}
+.dash-index-bar{flex:1;height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.dash-index-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--teal-light));width:72%}
+.dash-index-trend{font-size:.78rem;color:var(--green);font-weight:600}
+.dash-risk{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.12);border-radius:10px;margin-bottom:12px;font-size:.85rem;color:var(--green);font-weight:600}
+.dash-micro{padding:10px 14px;background:rgba(233,196,106,.04);border:1px solid rgba(233,196,106,.1);border-radius:10px;margin-bottom:16px;font-size:.82rem;color:rgba(233,196,106,.7);line-height:1.5}
+.dash-micro strong{color:var(--gold)}
+.dash-todo{margin-bottom:16px}
+.dash-todo h5{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.todo-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:8px;margin-bottom:6px}
+.todo-item.done{border-color:rgba(34,197,94,.15);background:rgba(34,197,94,.02)}
+.todo-chk{width:20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:transparent}
+.todo-item.done .todo-chk{border-color:var(--green);background:rgba(34,197,94,.12);color:var(--green)}
+.todo-txt{flex:1}
+.todo-name{font-size:.82rem;color:rgba(255,255,255,.6)}
+.todo-item.done .todo-name{color:rgba(255,255,255,.35);text-decoration:line-through}
+.todo-why{font-size:.72rem;color:var(--teal-light);margin-top:2px;font-style:italic}
+.todo-remaining{font-size:.78rem;color:var(--teal-light);font-weight:600;margin-top:6px}
+.dash-goals{margin-bottom:14px}
+.dash-goals h5{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.goal-item{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.goal-icon{font-size:1.1rem}
+.goal-info{flex:1}
+.goal-name{font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:3px}
+.goal-bar{height:4px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
+.goal-fill{height:100%;border-radius:2px;background:var(--teal)}
+.goal-pct{font-size:.72rem;color:var(--teal-light);font-weight:600;min-width:36px;text-align:right}
+.dash-tree-mini{display:flex;align-items:center;gap:12px;padding:10px;background:rgba(27,153,139,.03);border:1px solid rgba(27,153,139,.1);border-radius:10px;margin-bottom:6px}
+.dash-tree-mini span{font-size:.82rem;color:var(--teal-light);font-weight:600}
+.dash-streak{font-size:.78rem;color:var(--amber);font-weight:600;text-align:right}
+
+.family{background:var(--navy-mid);border-radius:22px;border:1px solid rgba(233,196,106,.1);padding:32px;max-width:520px;width:100%;position:relative;overflow:hidden}
+.family::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--amber),var(--green))}
+.family-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.family-header-icon{width:40px;height:40px;border-radius:12px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.family-header-text{font-size:1.1rem;font-weight:700;color:#fff}
+.family-indicators{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.family-ind{padding:16px;border-radius:12px;text-align:center}
+.family-ind.green{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.12)}
+.family-ind.amber{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.12)}
+.family-ind-icon{font-size:24px;margin-bottom:6px}
+.family-ind-label{font-size:.72rem;color:rgba(255,255,255,.35);margin-bottom:2px}
+.family-ind-value{font-size:.9rem;font-weight:700}
+.family-ind.green .family-ind-value{color:var(--green)}.family-ind.amber .family-ind-value{color:var(--amber)}
+.family-index-box{padding:14px;background:rgba(233,196,106,.04);border:1px solid rgba(233,196,106,.1);border-radius:12px;margin-bottom:18px;text-align:center}
+.family-index-num{font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1}
+.family-index-lbl{font-size:.75rem;color:rgba(255,255,255,.35);margin-top:4px}
+.family-index-bar{height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;margin-top:8px}
+.family-index-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--green));width:84%}
+.family-help{margin-bottom:16px}
+.family-help h5{font-size:.78rem;font-weight:700;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px}
+.family-help-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(233,196,106,.03);border:1px solid rgba(233,196,106,.06);border-radius:8px;margin-bottom:6px;font-size:.82rem;color:rgba(255,255,255,.55)}
+.family-allclear{display:flex;align-items:center;gap:8px;padding:10px;background:rgba(34,197,94,.04);border:1px solid rgba(34,197,94,.1);border-radius:8px;font-size:.82rem;color:var(--green);font-weight:600}
+
+.routes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:900px;width:100%;margin-bottom:36px}
+.route-card{padding:24px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.route-card:hover{border-color:rgba(27,153,139,.3);transform:translateY(-4px)}
+.route-letter{position:absolute;top:6px;right:10px;font-size:2.8rem;font-weight:900;color:rgba(255,255,255,.03);line-height:1}
+.route-icon{font-size:36px;margin-bottom:10px;display:block}
+.route-name{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:4px}
+.route-desc{font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.4}
+.route-flow{margin-top:10px;font-size:.72rem;color:var(--teal-light);font-weight:600}
+
+.tree-wrap{max-width:380px;margin:0 auto 28px}
+.tree-svg{width:100%;height:auto}
+.tree-stages{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+.tree-stage{padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);text-align:center;min-width:100px}
+.tree-stage-icon{font-size:28px;margin-bottom:4px}
+.tree-stage-label{font-size:.75rem;color:rgba(255,255,255,.45);font-weight:600;margin-bottom:2px}
+.tree-stage-days{font-size:.65rem;color:rgba(255,255,255,.2)}
+.tree-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px}
+.tree-legend-item{display:flex;align-items:center;gap:5px;font-size:.75rem;color:rgba(255,255,255,.4)}
+.tree-legend-dot{width:7px;height:7px;border-radius:50%}
+
+.flags-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:800px;width:100%}
+.flag-card{padding:18px;border-radius:14px;border:1px solid;position:relative}
+.flag-attention{border-color:rgba(245,158,11,.12);background:rgba(245,158,11,.03)}
+.flag-alarm{border-color:rgba(244,63,94,.1);background:rgba(244,63,94,.03)}
+.flag-critical{border-color:rgba(239,68,68,.15);background:rgba(239,68,68,.04)}
+.flag-severity{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:4px;margin-bottom:8px}
+.flag-severity.attention{background:rgba(245,158,11,.12);color:var(--amber)}
+.flag-severity.alarm{background:rgba(244,63,94,.12);color:var(--rose)}
+.flag-severity.critical{background:rgba(239,68,68,.15);color:#ef4444}
+.flag-name{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:4px}
+.flag-condition{font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.4}
+.flag-alert{background:var(--navy-mid);border-radius:18px;border:1px solid rgba(245,158,11,.15);padding:24px;max-width:460px;width:100%;margin-top:28px}
+.flag-alert-header span{font-size:.95rem;font-weight:700;color:var(--amber)}
+.flag-alert-body{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.6;margin:12px 0}
+.flag-alert-body strong{color:var(--amber)}
+.flag-alert-actions{display:flex;gap:10px;flex-wrap:wrap}
+.flag-alert-btn{padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.flag-alert-btn.primary{background:var(--amber);color:#000}
+.flag-alert-btn.secondary{background:rgba(255,255,255,.05);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.08)}
+
+.levels{display:flex;flex-direction:column;gap:12px;max-width:680px;width:100%}
+.level{display:flex;gap:14px;padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);transition:all .3s}
+.level:hover{border-color:rgba(27,153,139,.2);background:rgba(27,153,139,.015)}
+.level-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+.level-body{flex:1}
+.level-name{font-size:1rem;font-weight:700;color:#fff;margin-bottom:3px}
+.level-desc{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.5;margin-bottom:8px}
+.level-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.level-tag{font-size:.68rem;padding:3px 7px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.35)}
+.level-gate{padding:7px 12px;background:rgba(233,196,106,.03);border:1px solid rgba(233,196,106,.08);border-radius:6px;font-size:.75rem;color:var(--gold);line-height:1.4}
+.level-gate strong{color:var(--gold)}
+@media(max-width:640px){.level{flex-direction:column;align-items:flex-start}}
+
+.bosses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;max-width:780px;width:100%}
+.boss{padding:20px;border-radius:14px;border:1px solid rgba(244,63,94,.08);background:rgba(244,63,94,.02)}
+.boss-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.boss-icon{font-size:24px}
+.boss-name{font-size:.9rem;font-weight:700;color:#fff}
+.boss-bar{height:5px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden;margin-bottom:5px}
+.boss-fill{height:100%;border-radius:3px}
+.boss-pct{font-size:.7rem;color:rgba(255,255,255,.3);margin-bottom:3px}
+.boss-hint{font-size:.75rem;color:rgba(255,255,255,.25);font-style:italic}
+
+.achieve-strip{display:flex;gap:12px;overflow-x:auto;padding:14px 0;max-width:100%;scrollbar-width:none}
+.achieve-strip::-webkit-scrollbar{display:none}
+.achieve{flex-shrink:0;width:135px;padding:18px 12px;border-radius:14px;border:1px solid rgba(233,196,106,.08);background:rgba(233,196,106,.02);text-align:center}
+.achieve-lvl{font-size:.6rem;font-weight:700;color:rgba(255,255,255,.2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.achieve-icon{font-size:28px;margin-bottom:6px;display:block}
+.achieve-name{font-size:.72rem;font-weight:700;color:var(--gold);line-height:1.3}
+
+.micro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;max-width:800px;width:100%}
+.micro-card{padding:18px;border-radius:14px;border:1px solid rgba(27,153,139,.1);background:rgba(27,153,139,.03)}
+.micro-icon{font-size:20px;margin-bottom:8px}
+.micro-text{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.5}
+.micro-text strong{color:var(--teal-light)}
+
+.goals-demo{background:var(--navy-mid);border-radius:18px;border:1px solid rgba(27,153,139,.1);padding:28px;max-width:460px;width:100%}
+.goals-demo h4{font-size:.85rem;font-weight:700;color:var(--teal-light);margin-bottom:16px;letter-spacing:.5px;text-transform:uppercase}
+.goal-demo-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.goal-demo-icon{font-size:1.4rem}
+.goal-demo-info{flex:1}
+.goal-demo-name{font-size:.88rem;color:rgba(255,255,255,.65);margin-bottom:4px}
+.goal-demo-bar{height:5px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden}
+.goal-demo-fill{height:100%;border-radius:3px;background:var(--teal)}
+.goal-demo-pct{font-size:.78rem;color:var(--teal-light);font-weight:600;min-width:50px;text-align:right}
+
+.story-demo{background:var(--navy-mid);border-radius:18px;border:1px solid rgba(233,196,106,.08);padding:28px;max-width:460px;width:100%}
+.story-demo h4{font-size:.85rem;font-weight:700;color:var(--gold);margin-bottom:16px;letter-spacing:.5px;text-transform:uppercase}
+.story-entry{display:flex;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.03)}
+.story-entry:last-of-type{border-bottom:none}
+.story-date{text-align:center;min-width:55px}
+.story-day{font-size:.7rem;font-weight:700;color:var(--teal-light)}
+.story-icon{font-size:22px;margin:4px 0}
+.story-body{flex:1}
+.story-title{font-size:.85rem;font-weight:700;color:#fff;margin-bottom:2px}
+.story-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.4}
+.story-input{display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.04)}
+.story-input-field{flex:1;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);font-size:.82rem;font-family:'PT Sans',sans-serif}
+.story-input-btn{padding:10px 18px;border-radius:8px;background:var(--gold);color:#000;font-size:.82rem;font-weight:700;border:none;cursor:pointer}
+
+.milestone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:800px;width:100%}
+.milestone-card{padding:18px;border-radius:14px;border:1px solid rgba(192,192,192,.1);background:rgba(192,192,192,.03);position:relative;overflow:hidden}
+.milestone-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(192,192,192,.3),rgba(192,192,192,.05))}
+.milestone-lvl{font-size:.62rem;font-weight:700;color:rgba(255,255,255,.2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.milestone-icon{font-size:24px;margin-bottom:6px;display:block}
+.milestone-name{font-size:.82rem;font-weight:700;color:var(--silver);line-height:1.3;margin-bottom:4px}
+.milestone-desc{font-size:.72rem;color:rgba(255,255,255,.35);line-height:1.4}
+.milestone-vs{margin-top:28px;display:flex;gap:20px;max-width:600px;width:100%;justify-content:center}
+.milestone-vs-card{padding:20px;border-radius:14px;border:1px solid;flex:1;max-width:280px}
+.milestone-vs-sys{border-color:rgba(233,196,106,.1);background:rgba(233,196,106,.02)}
+.milestone-vs-life{border-color:rgba(192,192,192,.15);background:rgba(192,192,192,.04)}
+.milestone-vs-card h5{font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.milestone-vs-sys h5{color:var(--gold)}
+.milestone-vs-life h5{color:var(--silver)}
+.milestone-vs-card p{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.5}
+.milestone-vs-card p strong{color:rgba(255,255,255,.7)}
+
+.passport{background:var(--navy-mid);border-radius:22px;border:1px solid rgba(27,153,139,.15);padding:36px;max-width:480px;width:100%;position:relative;overflow:hidden}
+.passport::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal-light),var(--gold),var(--silver))}
+.passport-header{text-align:center;margin-bottom:24px}
+.passport-logo{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:2px;text-transform:uppercase}
+.passport-title{font-family:'PT Serif',serif;font-size:1.3rem;font-weight:700;color:#fff;margin-top:4px}
+.passport-divider{border:none;border-top:1px solid rgba(255,255,255,.06);margin:16px 0}
+.passport-name{font-size:1.2rem;font-weight:700;color:var(--teal-light);margin-bottom:16px}
+.passport-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.passport-stat{padding:10px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.passport-stat-label{font-size:.68rem;color:rgba(255,255,255,.3);margin-bottom:2px}
+.passport-stat-value{font-size:.85rem;font-weight:700;color:#fff}
+.passport-stat-value.teal{color:var(--teal-light)}
+.passport-stat-value.gold{color:var(--gold)}
+.passport-section{margin-bottom:14px}
+.passport-section-title{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.passport-milestone{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.78rem;color:rgba(255,255,255,.5)}
+.passport-milestone.done{color:var(--teal-light)}
+.passport-milestone.future{color:rgba(255,255,255,.2)}
+.passport-footer{text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.05)}
+.passport-footer-line1{font-size:.78rem;font-weight:700;color:var(--teal-light)}
+.passport-footer-line2{font-size:.68rem;color:rgba(255,255,255,.25);margin-top:2px}
+
+.capsule{background:var(--navy-mid);border-radius:22px;border:1px solid rgba(14,165,233,.1);padding:32px;max-width:520px;width:100%;position:relative;overflow:hidden}
+.capsule::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--teal-light),var(--gold))}
+.capsule-prompt{text-align:center;margin-bottom:24px}
+.capsule-day{font-size:.78rem;font-weight:700;color:var(--sky);margin-bottom:8px}
+.capsule-question{font-size:1.1rem;font-weight:700;color:#fff;line-height:1.4;max-width:400px;margin:0 auto}
+.capsule-input{width:100%;padding:14px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);font-size:.9rem;font-family:'PT Sans',sans-serif;min-height:80px;resize:none;margin-bottom:12px}
+.capsule-btn{display:block;width:100%;padding:14px;border-radius:10px;background:var(--sky);color:#fff;font-size:.92rem;font-weight:700;border:none;cursor:pointer;text-align:center}
+.capsule-result{margin-top:28px}
+.capsule-result h5{font-size:.78rem;font-weight:700;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px}
+.capsule-entry{padding:14px;border-left:2px solid rgba(255,255,255,.06);margin-bottom:14px;padding-left:18px}
+.capsule-entry-day{font-size:.68rem;font-weight:700;color:var(--sky);margin-bottom:4px}
+.capsule-entry-text{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.5;font-style:italic}
+.capsule-entry-text strong{color:rgba(255,255,255,.7);font-style:normal}
+
+.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:680px;width:100%}
+@media(max-width:640px){.tariffs{grid-template-columns:1fr}}
+.tariff{border-radius:20px;padding:30px;border:1px solid;position:relative;overflow:hidden}
+.tariff-start{border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.015)}
+.tariff-flag{border-color:var(--teal);background:rgba(27,153,139,.03);box-shadow:0 0 40px rgba(27,153,139,.05)}
+.tariff-flag::before{content:'ФЛАГМАН';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-light),var(--gold))}
+.tariff-badge{position:absolute;top:12px;right:12px;font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--teal);color:#fff;letter-spacing:.5px}
+.tariff h3{font-family:'PT Serif',serif;font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:6px}
+.tariff-price{font-size:1.8rem;font-weight:700;color:var(--teal-light);margin-bottom:3px}
+.tariff-price span{font-size:.8rem;font-weight:400;color:rgba(255,255,255,.3)}
+.tariff-period{font-size:.75rem;color:rgba(255,255,255,.25);margin-bottom:16px}
+.tariff-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.tariff-features li{font-size:.82rem;color:rgba(255,255,255,.5);padding-left:20px;position:relative}
+.tariff-features li::before{content:'✓';position:absolute;left:0;color:var(--teal-light);font-weight:700}
+.tariff-cta{display:block;text-align:center;padding:12px;border-radius:10px;font-size:.88rem;font-weight:700;text-decoration:none;transition:all .25s}
+.tariff-start .tariff-cta{background:rgba(255,255,255,.05);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.1)}
+.tariff-start .tariff-cta:hover{background:rgba(255,255,255,.08);color:#fff}
+.tariff-flag .tariff-cta{background:var(--teal);color:#fff;border:none}
+.tariff-flag .tariff-cta:hover{box-shadow:0 8px 30px rgba(27,153,139,.3);transform:translateY(-2px)}
+.tariff-upgrade{text-align:center;margin-top:12px;font-size:.75rem;color:rgba(255,255,255,.2)}
+.tariff-upgrade em{color:var(--teal-light);font-style:normal;font-weight:600}
+
+.roadmap{display:flex;flex-direction:column;gap:0;max-width:580px;width:100%}
+.roadmap-step{display:flex;gap:18px;position:relative}
+.roadmap-line{width:3px;background:rgba(27,153,139,.12);flex-shrink:0}
+.roadmap-step:last-child .roadmap-line{display:none}
+.roadmap-dot{width:34px;height:34px;border-radius:11px;background:rgba(27,153,139,.08);border:1px solid rgba(27,153,139,.15);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:var(--teal-light);flex-shrink:0;position:relative;z-index:1;margin-left:-15.5px}
+.roadmap-body{padding:0 0 28px 8px;flex:1}
+.roadmap-title{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:3px}
+.roadmap-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.5}
+.roadmap-tag{display:inline-block;font-size:.65rem;padding:2px 7px;border-radius:4px;background:rgba(27,153,139,.06);border:1px solid rgba(27,153,139,.1);color:var(--teal-light);margin-top:5px}
+
+.fade-in{opacity:1;transform:none}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+
+<!-- SLIDE 1: HERO -->
+<section class="slide hero">
+    <div class="hero-glow"></div><div class="slide-number">01</div>
+    <div class="hero-badge">RenovaVia Recovery Path™ v4</div>
+    <h1>Вы не болеете.<br>Вы <em>проходите путь</em>.</h1>
+    <p class="hero-sub">Цифровая система маршрутизации восстановления после инсульта.<br><strong>Жизнь → Путь → Поддержка семьи → Прогресс → Новая жизнь</strong></p>
+    <div class="model-flow">
+        <div class="model-flow-row"><div class="model-flow-num" style="background:rgba(34,197,94,.1);color:var(--green)">1</div><span class="model-flow-text t1">Жизнь</span><span class="model-flow-arrow">→</span><span style="color:rgba(255,255,255,.4);font-size:.85rem">Человек на новом маршруте</span></div>
+        <div class="model-flow-row"><div class="model-flow-num" style="background:rgba(27,153,139,.1);color:var(--teal-light)">2</div><span class="model-flow-text t2">Путь</span><span class="model-flow-arrow">→</span><span style="color:rgba(255,255,255,.4);font-size:.85rem">5 маршрутов, 5 уровней</span></div>
+        <div class="model-flow-row"><div class="model-flow-num" style="background:rgba(233,196,106,.1);color:var(--gold)">3</div><span class="model-flow-text t3">Поддержка семьи</span><span class="model-flow-arrow">→</span><span style="color:rgba(255,255,255,.4);font-size:.85rem">Панель + Индекс семьи</span></div>
+        <div class="model-flow-row"><div class="model-flow-num" style="background:rgba(14,165,233,.1);color:var(--sky)">4</div><span class="model-flow-text t4">Прогресс</span><span class="model-flow-arrow">→</span><span style="color:rgba(255,255,255,.4);font-size:.85rem">Индекс, вехи, дерево, история</span></div>
+        <div class="model-flow-row"><div class="model-flow-num" style="background:rgba(255,255,255,.06);color:#fff">5</div><span class="model-flow-text t5">Новая жизнь</span><span class="model-flow-arrow">→</span><span style="color:rgba(255,255,255,.4);font-size:.85rem">Наставник, сообщество</span></div>
+    </div>
+    <div class="model-vs">
+        <div class="model-vs-old"><span>Статья → Упражнение → Контроль</span></div>
+        <div class="model-vs-arrow">≠</div>
+        <div class="model-vs-new">Жизнь → Путь → Семья → Прогресс → Новая жизнь</div>
+    </div>
+    <div style="height:24px"></div>
+    <div class="formula">
+        <div class="formula-row"><span class="formula-who patient">Пациент</span><span class="formula-arrow">→</span><span class="formula-what">видит путь</span></div>
+        <div class="formula-row"><span class="formula-who family">Родственник</span><span class="formula-arrow">→</span><span class="formula-what">видит контроль</span></div>
+        <div class="formula-row"><span class="formula-who doctor">Специалист</span><span class="formula-arrow">→</span><span class="formula-what">видит динамику</span></div>
+        <div class="formula-row"><span class="formula-who system">Система</span><span class="formula-arrow">→</span><span class="formula-what">видит риски</span></div>
+        <hr class="formula-divider">
+        <div class="formula-result">Все работают по одной карте восстановления</div>
+    </div>
+    <a href="#" class="hero-cta">Начать свой путь →</a>
+    <p class="hero-hint">Бесплатный старт · Без привязки карты</p>
+</section>
+
+<!-- SLIDE 2: PROBLEM -->
+<section class="slide"><div class="slide-number">02</div>
+    <div class="slide-label">Проблема и решение</div>
+    <h2 class="slide-title">Библиотека знаний — не работает.<br><em>Навигатор</em> — работает.</h2>
+    <p class="slide-sub">Статьи и PDF пациент открывает 2-3 раза и бросает. Нужен не текст — нужен смысл действий.</p>
+    <div class="vs-grid">
+        <div class="vs-card vs-bad"><div class="vs-icon">😴</div><h3>Обычно</h3><ul><li>Статьи, которые не дочитывают</li><li>PDF-методички — скучно</li><li>Упражнения без мотивации</li><li>Дневники, заброшенные через неделю</li><li>«Реабилитация» — пугающее слово</li><li>Пациент один на один с болезнью</li></ul></div>
+        <div class="vs-card vs-good"><div class="vs-icon">🚀</div><h3>RenovaVia</h3><ul><li>Маршрут — видно каждый шаг</li><li>Миссия дня + «Зачем» — понятно и осмысленно</li><li>Вехи жизни — есть за что держаться</li><li>Дерево растёт — вы видите прогресс</li><li>«Мой путь» — вместо «реабилитация»</li><li>Семья рядом + система видит риски</li></ul></div>
+    </div>
+</section>
+
+<!-- SLIDE 3: INDEX -->
+<section class="slide"><div class="slide-number">03</div>
+    <div class="slide-label">Индекс восстановления</div>
+    <h2 class="slide-title">Не 15 показателей.<br><em>Одно число</em>.</h2>
+    <p class="slide-sub">Индекс восстановления RenovaVia — 0-100. Пациент сразу понимает своё состояние. Вчера 68, сегодня 72 — он растёт.</p>
+    <div class="index-card">
+        <div class="index-main">
+            <div><div class="index-number">72</div><div class="index-of">/100</div></div>
+            <div class="index-bar-wrap">
+                <div class="index-bar"><div class="index-fill" style="width:72%"></div></div>
+                <div class="index-trend">▲ +4 за неделю</div>
+            </div>
+        </div>
+        <div class="index-components">
+            <div class="index-comp"><span class="index-comp-label">Контроль давления</span><div class="index-comp-bar"><div class="index-comp-fill" style="width:80%;background:var(--teal-light)"></div></div><span class="index-comp-val">24/30</span></div>
+            <div class="index-comp"><span class="index-comp-label">Активность</span><div class="index-comp-bar"><div class="index-comp-fill" style="width:84%;background:var(--teal-light)"></div></div><span class="index-comp-val">21/25</span></div>
+            <div class="index-comp"><span class="index-comp-label">Дневник</span><div class="index-comp-bar"><div class="index-comp-fill" style="width:93%;background:var(--teal-light)"></div></div><span class="index-comp-val">14/15</span></div>
+            <div class="index-comp"><span class="index-comp-label">Настроение</span><div class="index-comp-bar"><div class="index-comp-fill" style="width:70%;background:var(--teal-light)"></div></div><span class="index-comp-val">10/15</span></div>
+            <div class="index-comp"><span class="index-comp-label">Выполнение миссий</span><div class="index-comp-bar"><div class="index-comp-fill" style="width:82%;background:var(--teal-light)"></div></div><span class="index-comp-val">12/15</span></div>
+        </div>
+        <div class="index-zones">
+            <div class="index-zone zone-green">80-100<br>Отлично</div>
+            <div class="index-zone zone-teal">60-79<br>Хорошо</div>
+            <div class="index-zone zone-amber">40-59<br>Внимание</div>
+            <div class="index-zone zone-orange">20-39<br>Слабо</div>
+            <div class="index-zone zone-red">0-19<br>Критично</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: ROUTES -->
+<section class="slide"><div class="slide-number">04</div>
+    <div class="slide-label">5 маршрутов</div>
+    <h2 class="slide-title">После инсульта <em>разные пути</em></h2>
+    <p class="slide-sub">5 вопросов при регистрации → ваш маршрут. И корректировка, если ситуация меняется.</p>
+    <div class="routes-grid">
+        <div class="route-card"><div class="route-letter">А</div><span class="route-icon">🌱</span><div class="route-name">Лёгкое</div><div class="route-desc">Быстрое восстановление</div><div class="route-flow">1→2→4→5</div></div>
+        <div class="route-card"><div class="route-letter">Б</div><span class="route-icon">🦵</span><div class="route-name">Двигательное</div><div class="route-desc">Ходьба, координация</div><div class="route-flow">1→2→3→4→5</div></div>
+        <div class="route-card"><div class="route-letter">В</div><span class="route-icon">🗣</span><div class="route-name">Речевое</div><div class="route-desc">Афазия, коммуникация</div><div class="route-flow">1→2→3→4→5</div></div>
+        <div class="route-card"><div class="route-letter">Г</div><span class="route-icon">🧠</span><div class="route-name">Когнитивное</div><div class="route-desc">Память, внимание</div><div class="route-flow">1→2→3→4→5</div></div>
+        <div class="route-card"><div class="route-letter">Д</div><span class="route-icon">⚡</span><div class="route-name">Комплексное</div><div class="route-desc">Несколько сфер</div><div class="route-flow">1→2→3→4→5</div></div>
+    </div>
+</section>
+
+<!-- SLIDE 5: DASHBOARD v4 -->
+<section class="slide"><div class="slide-number">05</div>
+    <div class="slide-label">Ваш кабинет</div>
+    <h2 class="slide-title">Каждое утро — <em>смысл</em> открыть</h2>
+    <p class="slide-sub">Индекс, риск, микропобеда, «что делать» + «зачем», цели, дерево, вехи. XP — скрыты.</p>
+    <div class="dash">
+        <div class="dash-header"><div class="dash-hello">Здравствуйте, <span>Константин</span></div><div class="dash-day">День №42 · Маршрут Б 🦵</div></div>
+        <div class="dash-index"><div><div class="dash-index-num">72</div><div class="dash-index-lbl">из 100</div></div><div class="dash-index-bar"><div class="dash-index-fill"></div></div><div class="dash-index-trend">▲ +4</div></div>
+        <div class="dash-risk">✅ Риск повторного инсульта: под контролем</div>
+        <div class="dash-micro">☀ <strong>Сегодня давление лучше, чем неделю назад.</strong> Вы контролируете ситуацию.</div>
+        <div class="dash-todo"><h5>Что делать сегодня</h5>
+            <div class="todo-item done"><div class="todo-chk">✓</div><div class="todo-txt"><div class="todo-name">Измерить давление (132/84)</div><div class="todo-why">Зачем: снижает риск повторного инсульта на 40%</div></div></div>
+            <div class="todo-item done"><div class="todo-chk">✓</div><div class="todo-txt"><div class="todo-name">Отметить самочувствие</div><div class="todo-why">Зачем: вы и врач увидите реальный прогресс</div></div></div>
+            <div class="todo-item"><div class="todo-chk"></div><div class="todo-txt"><div class="todo-name">Упражнения 15 мин</div><div class="todo-why">Зачем: помогает мозгу создавать новые связи</div></div></div>
+            <div class="todo-item"><div class="todo-chk"></div><div class="todo-txt"><div class="todo-name">Прогулка 10 мин</div><div class="todo-why">Зачем: улучшает кровообращение мозга</div></div></div>
+            <div class="todo-remaining">Осталось 2 действия</div>
+        </div>
+        <div class="dash-goals"><h5>Мои цели</h5>
+            <div class="goal-item"><span class="goal-icon">🚶</span><div class="goal-info"><div class="goal-name">Хочу гулять 30 минут</div><div class="goal-bar"><div class="goal-fill" style="width:60%"></div></div></div><span class="goal-pct">18/30</span></div>
+            <div class="goal-item"><span class="goal-icon">🍳</span><div class="goal-info"><div class="goal-name">Хочу приготовить ужин сам</div><div class="goal-bar"><div class="goal-fill" style="width:60%"></div></div></div><span class="goal-pct">3/5</span></div>
+        </div>
+        <div class="dash-tree-mini">🌿 <span>28 листьев · 4 ветки · 1 плод · 2 вехи ⭐</span></div>
+        <div class="dash-streak">🔥 12 дней подряд</div>
+    </div>
+</section>
+
+<!-- SLIDE 6: FAMILY + FAMILY INDEX -->
+<section class="slide"><div class="slide-number">06</div>
+    <div class="slide-label">Киллер-фича</div>
+    <h2 class="slide-title">Контрольная панель <em>семьи</em><br>+ Индекс семьи</h2>
+    <p class="slide-sub">Родственник — самый тревожный человек. 4 индикатора + Индекс семьи. Восстанавливается не только пациент — восстанавливается семья.</p>
+    <div class="family">
+        <div class="family-header"><div class="family-header-icon">👨‍👩‍👦</div><div class="family-header-text">Константин — сегодня</div></div>
+        <div class="family-index-box">
+            <div class="family-index-num">84</div>
+            <div class="family-index-lbl">Индекс семьи из 100</div>
+            <div class="family-index-bar"><div class="family-index-fill"></div></div>
+        </div>
+        <div class="family-indicators">
+            <div class="family-ind green"><div class="family-ind-icon">💚</div><div class="family-ind-label">Давление</div><div class="family-ind-value">НОРМА ✅</div></div>
+            <div class="family-ind green"><div class="family-ind-icon">💚</div><div class="family-ind-label">Активность</div><div class="family-ind-value">80%</div></div>
+            <div class="family-ind green"><div class="family-ind-icon">💚</div><div class="family-ind-label">Настроение</div><div class="family-ind-value">ХОРОШЕЕ ✅</div></div>
+            <div class="family-ind green"><div class="family-ind-icon">💚</div><div class="family-ind-label">Пропущено</div><div class="family-ind-value">0 ✅</div></div>
+        </div>
+        <div class="family-help"><h5>Помогите сегодня</h5>
+            <div class="family-help-item"><div class="family-help-check"></div>Проверить давление (вечерний замер)</div>
+            <div class="family-help-item"><div class="family-help-check"></div>Помочь с прогулкой (10 мин)</div>
+            <div class="family-help-item"><div class="family-help-check"></div>Поговорить 10 минут</div>
+        </div>
+        <div class="family-allclear">⚠ Нет предупреждений</div>
+    </div>
+</section>
+
+<!-- SLIDE 7: TREE + SILVER MILESTONES -->
+<section class="slide"><div class="slide-number">07</div>
+    <div class="slide-label">Центральный элемент</div>
+    <h2 class="slide-title">Вы <em>растёте</em> — и дерево растёт</h2>
+    <p class="slide-sub">Каждая миссия — лист. Каждое достижение — золотой плод. Каждая веха жизни — серебристый лист.</p>
+    <div class="tree-wrap">
+        <svg class="tree-svg" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="200" cy="360" rx="140" ry="14" fill="rgba(27,153,139,.06)"/>
+            <path d="M192 355 C178 368 155 370 140 365" stroke="#1b998b" stroke-width="3" stroke-linecap="round" opacity=".2"/>
+            <path d="M208 355 C222 368 245 370 260 365" stroke="#1b998b" stroke-width="3" stroke-linecap="round" opacity=".2"/>
+            <path d="M193 355 C190 310 185 260 188 210 C191 170 195 140 198 110 C199 90 200 70 200 50" stroke="#2ED3A5" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+            <path d="M207 355 C210 310 215 260 212 210 C209 170 205 140 202 110 C201 90 200 70 200 50" stroke="#1b998b" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+            <path d="M196 240 C175 220 155 210 130 200" stroke="#2ED3A5" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+            <path d="M204 220 C225 200 250 190 275 185" stroke="#1b998b" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+            <path d="M198 170 C175 150 155 140 130 132" stroke="#2ED3A5" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+            <path d="M202 150 C220 135 245 125 265 120" stroke="#1b998b" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+            <path d="M199 110 C185 95 170 88 155 82" stroke="#2ED3A5" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+            <path d="M201 95 C215 82 235 75 250 72" stroke="#1b998b" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+            <circle cx="130" cy="197" r="18" fill="rgba(46,211,165,.1)" stroke="rgba(46,211,165,.15)" stroke-width="1"/><circle cx="130" cy="197" r="8" fill="#2ED3A5" opacity=".3"/>
+            <circle cx="275" cy="182" r="18" fill="rgba(27,153,139,.1)" stroke="rgba(27,153,139,.15)" stroke-width="1"/><circle cx="275" cy="182" r="8" fill="#1b998b" opacity=".3"/>
+            <circle cx="130" cy="128" r="15" fill="rgba(46,211,165,.08)" stroke="rgba(46,211,165,.12)" stroke-width="1"/><circle cx="130" cy="128" r="6" fill="#2ED3A5" opacity=".25"/>
+            <circle cx="265" cy="117" r="15" fill="rgba(27,153,139,.08)" stroke="rgba(27,153,139,.12)" stroke-width="1"/><circle cx="265" cy="117" r="6" fill="#1b998b" opacity=".25"/>
+            <circle cx="155" cy="78" r="13" fill="rgba(46,211,165,.07)" stroke="rgba(46,211,165,.1)" stroke-width="1"/><circle cx="155" cy="78" r="5" fill="#2ED3A5" opacity=".2"/>
+            <circle cx="250" cy="68" r="13" fill="rgba(27,153,139,.07)" stroke="rgba(27,153,139,.1)" stroke-width="1"/><circle cx="250" cy="68" r="5" fill="#1b998b" opacity=".2"/>
+            <circle cx="200" cy="48" r="28" fill="rgba(46,211,165,.08)" stroke="rgba(46,211,165,.12)" stroke-width="1"/><circle cx="200" cy="48" r="14" fill="#2ED3A5" opacity=".2"/><circle cx="200" cy="48" r="6" fill="#2ED3A5" opacity=".4"/>
+            <circle cx="110" cy="190" r="5" fill="rgba(233,196,106,.25)" stroke="rgba(233,196,106,.35)" stroke-width="1"/><circle cx="110" cy="190" r="2.5" fill="#e9c46a" opacity=".5"/>
+            <circle cx="285" cy="175" r="4" fill="rgba(233,196,106,.2)" stroke="rgba(233,196,106,.3)" stroke-width="1"/><circle cx="285" cy="175" r="2" fill="#e9c46a" opacity=".4"/>
+            <circle cx="170" cy="90" r="5" fill="rgba(233,196,106,.25)" stroke="rgba(233,196,106,.35)" stroke-width="1"/><circle cx="170" cy="90" r="2.5" fill="#e9c46a" opacity=".5"/>
+            <circle cx="145" cy="185" r="6" fill="rgba(192,192,192,.15)" stroke="rgba(192,192,192,.35)" stroke-width="1"/><circle cx="145" cy="185" r="3" fill="#c0c0c0" opacity=".5"/>
+            <circle cx="260" cy="168" r="5" fill="rgba(192,192,192,.12)" stroke="rgba(192,192,192,.3)" stroke-width="1"/><circle cx="260" cy="168" r="2.5" fill="#c0c0c0" opacity=".4"/>
+            <circle cx="200" cy="35" r="2" fill="#2ED3A5" opacity=".4"><animate attributeName="opacity" values=".4;.9;.4" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="120" cy="182" r="1.5" fill="#2ED3A5" opacity=".3"><animate attributeName="opacity" values=".3;.7;.3" dur="3s" repeatCount="indefinite"/></circle>
+            <circle cx="175" cy="82" r="1" fill="#e9c46a" opacity=".3"><animate attributeName="opacity" values=".3;.7;.3" dur="4s" repeatCount="indefinite"/></circle>
+        </svg>
+    </div>
+    <div class="tree-legend">
+        <div class="tree-legend-item"><div class="tree-legend-dot" style="background:var(--teal-light)"></div>Листья (миссии)</div>
+        <div class="tree-legend-item"><div class="tree-legend-dot" style="background:var(--gold)"></div>Плоды (достижения)</div>
+        <div class="tree-legend-item"><div class="tree-legend-dot" style="background:var(--silver)"></div>⭐ Серебристые (вехи жизни)</div>
+    </div>
+    <div class="tree-stages">
+        <div class="tree-stage"><div class="tree-stage-icon">🌱</div><div class="tree-stage-label">Росток</div><div class="tree-stage-days">День 1</div></div>
+        <div class="tree-stage"><div class="tree-stage-icon">🌿</div><div class="tree-stage-label">Ветки</div><div class="tree-stage-days">~30 дней</div></div>
+        <div class="tree-stage"><div class="tree-stage-icon">🌳</div><div class="tree-stage-label">Крона</div><div class="tree-stage-days">~90 дней</div></div>
+        <div class="tree-stage"><div class="tree-stage-icon">🌳</div><div class="tree-stage-label">Плоды</div><div class="tree-stage-days">~180 дней</div></div>
+        <div class="tree-stage"><div class="tree-stage-icon">🌲</div><div class="tree-stage-label">Могучее</div><div class="tree-stage-days">~365 дней</div></div>
+    </div>
+</section>
+
+<!-- SLIDE 8: MICRO VICTORIES -->
+<section class="slide"><div class="slide-number">08</div>
+    <div class="slide-label">Микропобеды</div>
+    <h2 class="slide-title">Каждый день — <em>маленькая победа</em></h2>
+    <p class="slide-sub">Достижения — долгие вехи. Микропобеды — ежедневные подтверждения: «то, что вы сделали — важно».</p>
+    <div class="micro-grid">
+        <div class="micro-card"><div class="micro-icon">☀️</div><div class="micro-text"><strong>Сегодня давление лучше,</strong> чем неделю назад. Вы контролируете ситуацию.</div></div>
+        <div class="micro-card"><div class="micro-icon">🔥</div><div class="micro-text"><strong>3 дня подряд!</strong> Вы не сдаётесь.</div></div>
+        <div class="micro-card"><div class="micro-icon">✅</div><div class="micro-text"><strong>Все задания выполнены.</strong> Это уже 5 дней движения вперёд!</div></div>
+        <div class="micro-card"><div class="micro-icon">💚</div><div class="micro-text">Давление не просто в норме — <strong>в оптимуме!</strong> Так держать.</div></div>
+        <div class="micro-card"><div class="micro-icon">🌙</div><div class="micro-text"><strong>Хороший сон</strong> — основа восстановления. Вы спали 8+ часов.</div></div>
+        <div class="micro-card"><div class="micro-icon">↩️</div><div class="micro-text"><strong>С возвращением!</strong> Ваш путь на месте. Дерево ждёт.</div></div>
+    </div>
+</section>
+
+<!-- SLIDE 9: MILESTONES (ВЕХИ) — NEW -->
+<section class="slide"><div class="slide-number">09</div>
+    <div class="slide-label">Вехи жизни</div>
+    <h2 class="slide-title">Достижения = система.<br><em>Вехи</em> = жизнь.</h2>
+    <p class="slide-sub">«Самостоятельно оделся» — не достижение. Это веха жизни. Серебристый лист на дереве.</p>
+    <div class="milestone-grid">
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 1</div><div class="milestone-icon">🎯</div><div class="milestone-name">Понял, что со мной</div><div class="milestone-desc">Осознал ситуацию</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 1</div><div class="milestone-icon">🎯</div><div class="milestone-name">Первое измерение давления</div><div class="milestone-desc">Взял тонометр и записал</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 2</div><div class="milestone-icon">🎯</div><div class="milestone-name">Первая прогулка</div><div class="milestone-desc">Вышел из дома</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 2</div><div class="milestone-icon">🎯</div><div class="milestone-name">Попросил помощи</div><div class="milestone-desc">Обратился к близким — правильно</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 3</div><div class="milestone-icon">🎯</div><div class="milestone-name">Самостоятельно оделся</div><div class="milestone-desc">Бытовые навыки возвращаются</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 3</div><div class="milestone-icon">🎯</div><div class="milestone-name">Первый поход в магазин</div><div class="milestone-desc">Бытовая самостоятельность</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 4</div><div class="milestone-icon">🎯</div><div class="milestone-name">Вернулся к хобби</div><div class="milestone-desc">Качество жизни</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 4</div><div class="milestone-icon">🎯</div><div class="milestone-name">Вернулся на работу</div><div class="milestone-desc">Социальная активность</div></div>
+        <div class="milestone-card"><div class="milestone-lvl">Уровень 5</div><div class="milestone-icon">🎯</div><div class="milestone-name">Стал наставником</div><div class="milestone-desc">Из пациента — в наставника</div></div>
+    </div>
+    <div class="milestone-vs">
+        <div class="milestone-vs-card milestone-vs-sys"><h5>Достижения</h5><p>«Вы нажимали кнопки <strong>7 дней</strong>»<br>Системная метрика<br>Удовлетворение</p></div>
+        <div class="milestone-vs-card milestone-vs-life"><h5>⭐ Вехи жизни</h5><p>«Вы <strong>вышли на улицу</strong>»<br>Жизненное событие<br>Гордость</p></div>
+    </div>
+</section>
+
+<!-- SLIDE 10: MY GOALS -->
+<section class="slide"><div class="slide-number">10</div>
+    <div class="slide-label">Личные цели</div>
+    <h2 class="slide-title">Не только системные.<br><em>Личные</em> — ваши мечты.</h2>
+    <p class="slide-sub">«Хочу гулять 30 минут» — это не системная цель. Это мечта пациента. Платформа помогает её достичь.</p>
+    <div class="goals-demo">
+        <h4>Мои цели</h4>
+        <div class="goal-demo-item"><span class="goal-demo-icon">🚶</span><div class="goal-demo-info"><div class="goal-demo-name">Хочу гулять 30 минут</div><div class="goal-demo-bar"><div class="goal-demo-fill" style="width:60%"></div></div></div><span class="goal-demo-pct">18/30 дней</span></div>
+        <div class="goal-demo-item"><span class="goal-demo-icon">🍳</span><div class="goal-demo-info"><div class="goal-demo-name">Хочу приготовить ужин сам</div><div class="goal-demo-bar"><div class="goal-demo-fill" style="width:60%"></div></div></div><span class="goal-demo-pct">3/5 навыков</span></div>
+        <div class="goal-demo-item"><span class="goal-demo-icon">👨‍👦</span><div class="goal-demo-info"><div class="goal-demo-name">Хочу играть с внуком на полу</div><div class="goal-demo-bar"><div class="goal-demo-fill" style="width:40%"></div></div></div><span class="goal-demo-pct">40%</span></div>
+        <div class="goal-demo-item"><span class="goal-demo-icon">🚗</span><div class="goal-demo-info"><div class="goal-demo-name">Хочу вернуться к вождению</div><div class="goal-demo-bar"><div class="goal-demo-fill" style="width:10%"></div></div></div><span class="goal-demo-pct">Обсуждение</span></div>
+    </div>
+</section>
+
+<!-- SLIDE 11: MY STORY -->
+<section class="slide"><div class="slide-number">11</div>
+    <div class="slide-label">Хроника пути</div>
+    <h2 class="slide-title">Через год открывает —<br>и видит <em>весь путь</em></h2>
+    <p class="slide-sub">«Моя история» — не дневник (цифры). Это хроника вех. Цифровая биография восстановления.</p>
+    <div class="story-demo">
+        <h4>Моя история</h4>
+        <div class="story-entry"><div class="story-date"><div class="story-day">День 42</div><div class="story-icon">⭐</div></div><div class="story-body"><div class="story-title">Впервые вышел на улицу</div><div class="story-desc">Веха жизни · Самостоятельно</div></div></div>
+        <div class="story-entry"><div class="story-date"><div class="story-day">День 30</div><div class="story-icon">🌿</div></div><div class="story-body"><div class="story-title">Впервые прогулял 15 минут</div><div class="story-desc">Маршрут Б · Уровень 2</div></div></div>
+        <div class="story-entry"><div class="story-date"><div class="story-day">День 14</div><div class="story-icon">📊</div></div><div class="story-body"><div class="story-title">«Месяц под контролем»</div><div class="story-desc">Давление стабильно 30 дней</div></div></div>
+        <div class="story-entry"><div class="story-date"><div class="story-day">День 1</div><div class="story-icon">🌱</div></div><div class="story-body"><div class="story-title">Первый день на пути</div><div class="story-desc">Начало маршрута Б — Двигательное</div></div></div>
+        <div class="story-input">
+            <input type="text" class="story-input-field" placeholder="Сегодня я впервые...">
+            <button class="story-input-btn">Записать</button>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 12: PASSPORT — NEW -->
+<section class="slide"><div class="slide-number">12</div>
+    <div class="slide-label">Визитная карточка</div>
+    <h2 class="slide-title">Паспорт <em>восстановления</em></h2>
+    <p class="slide-sub">Один взгляд — всё понятно. Пациент, врач, родственник, партнёр. Визитная карточка платформы.</p>
+    <div class="passport">
+        <div class="passport-header">
+            <div class="passport-logo">RenovaVia</div>
+            <div class="passport-title">Паспорт восстановления</div>
+        </div>
+        <hr class="passport-divider">
+        <div class="passport-name">Константин</div>
+        <div class="passport-stats">
+            <div class="passport-stat"><div class="passport-stat-label">Маршрут</div><div class="passport-stat-value teal">⚡ Комплексное</div></div>
+            <div class="passport-stat"><div class="passport-stat-label">День пути</div><div class="passport-stat-value">127</div></div>
+            <div class="passport-stat"><div class="passport-stat-label">Уровень</div><div class="passport-stat-value gold">🌳 Независимость</div></div>
+            <div class="passport-stat"><div class="passport-stat-label">Индекс</div><div class="passport-stat-value teal">78/100</div></div>
+        </div>
+        <div class="passport-section">
+            <div class="passport-section-title">Вехи</div>
+            <div class="passport-milestone done">✅ Понял, что со мной</div>
+            <div class="passport-milestone done">✅ Давление под контролем</div>
+            <div class="passport-milestone done">✅ Первый выход из дома</div>
+            <div class="passport-milestone done">✅ Самостоятельно оделся</div>
+            <div class="passport-milestone done">✅ Первый поход в магазин</div>
+            <div class="passport-milestone future">□ Вернулся к хобби</div>
+            <div class="passport-milestone future">□ Вернулся на работу</div>
+        </div>
+        <div class="passport-section">
+            <div class="passport-section-title">Семья</div>
+            <div class="passport-stat"><div class="passport-stat-label">Индекс семьи</div><div class="passport-stat-value gold">84%</div></div>
+        </div>
+        <div class="passport-footer">
+            <div class="passport-footer-line1">RenovaVia Recovery Path™</div>
+            <div class="passport-footer-line2">Цифровая система маршрутизации восстановления после инсульта</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: TIME CAPSULE — NEW -->
+<section class="slide"><div class="slide-number">13</div>
+    <div class="slide-label">Капсула времени</div>
+    <h2 class="slide-title">Раз в месяц — <em>один вопрос</em>.<br>Через год — книга восстановления.</h2>
+    <p class="slide-sub">«Что изменилось за этот месяц?» — 2-3 предложения. Через год — ваша книга восстановления.</p>
+    <div class="capsule">
+        <div class="capsule-prompt">
+            <div class="capsule-day">Прошёл 90 дней вашего пути</div>
+            <div class="capsule-question">Какое событие этого месяца было самым важным?</div>
+        </div>
+        <textarea class="capsule-input" placeholder="Напишите 2-3 предложения..."></textarea>
+        <button class="capsule-btn">Записать в капсулу</button>
+        <div class="capsule-result">
+            <h5>Моя капсула времени</h5>
+            <div class="capsule-entry"><div class="capsule-entry-day">День 365</div><div class="capsule-entry-text">«Год назад я не мог ходать. Сегодня я гуляю 30 минут. <strong>Я не ожидал, что это возможно.</strong>»</div></div>
+            <div class="capsule-entry"><div class="capsule-entry-day">День 180</div><div class="capsule-entry-text">«Полгода. Я вернулся к готовке. <strong>Не идеально, но сам.</strong>»</div></div>
+            <div class="capsule-entry"><div class="capsule-entry-day">День 90</div><div class="capsule-entry-text">«Важнее всего — <strong>первый выход на улицу.</strong> Я стоял у подъезда и дышал.»</div></div>
+            <div class="capsule-entry"><div class="capsule-entry-day">День 30</div><div class="capsule-entry-text">«Первый месяц был самым тяжёлым. Но я научился <strong>измерять давление и вести дневник.</strong> Это дало контроль.»</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14: RED FLAGS -->
+<section class="slide"><div class="slide-number">14</div>
+    <div class="slide-label">Безопасность</div>
+    <h2 class="slide-title">Система <em>видит риски</em><br>до того, как стало поздно</h2>
+    <p class="slide-sub">Не пугает — предупреждает. Замечает ухудшения раньше, чем пациент осознает.</p>
+    <div class="flags-grid">
+        <div class="flag-card flag-attention"><div class="flag-severity attention">⚠ ВНИМАНИЕ</div><div class="flag-name">Давление растёт</div><div class="flag-condition">Среднее за 7 дней ↑ на 15%</div></div>
+        <div class="flag-card flag-alarm"><div class="flag-severity alarm">🚨 ТРЕВОГА</div><div class="flag-name">Давление высокое</div><div class="flag-condition">≥160/100 два замера подряд</div></div>
+        <div class="flag-card flag-attention"><div class="flag-severity attention">⚠ ВНИМАНИЕ</div><div class="flag-name">Пропадают записи</div><div class="flag-condition">3+ дня без дневника</div></div>
+        <div class="flag-card flag-attention"><div class="flag-severity attention">⚠ ВНИМАНИЕ</div><div class="flag-name">Активность падает</div><div class="flag-condition"><50% миссий 5+ дней</div></div>
+        <div class="flag-card flag-attention"><div class="flag-severity attention">⚠ ВНИМАНИЕ</div><div class="flag-name">Настроение ухудшается</div><div class="flag-condition">Среднее <2.5 за 7 дней</div></div>
+        <div class="flag-card flag-critical"><div class="flag-severity critical">🆘 КРИТИЧНО</div><div class="flag-name">Критическое давление</div><div class="flag-condition">≥200/120 любой замер</div></div>
+    </div>
+    <div class="flag-alert">
+        <div class="flag-alert-header"><span>⚠ Обратите внимание</span></div>
+        <div class="flag-alert-body">Последние 7 дней давление немного растёт.<br>Среднее: <strong>142/88</strong> (было 128/82).<br>Рекомендуется: замерять утром и вечером, уменьшить соль.</div>
+        <div class="flag-alert-actions"><button class="flag-alert-btn primary">Записать давление</button><button class="flag-alert-btn secondary">Понятно</button></div>
+    </div>
+</section>
+
+<!-- SLIDE 15: LEVELS -->
+<section class="slide"><div class="slide-number">15</div>
+    <div class="slide-label">5 уровней пути</div>
+    <h2 class="slide-title">Не по календарю. <em>По достижениям</em>.</h2>
+    <p class="slide-sub">Уровень открывается, когда вы готовы. Не понижается никогда. Достижения не отбираются.</p>
+    <div class="levels">
+        <div class="level"><div class="level-icon" style="background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.15)">🌱</div><div class="level-body"><div class="level-name">1. Первые шаги</div><div class="level-desc">Привыкнуть к новой реальности. Не рекорды — стабильность.</div><div class="level-tags"><span class="level-tag">Давление</span><span class="level-tag">5 миссий</span><span class="level-tag">Вехи</span></div><div class="level-gate">🔑 <strong>14 дней + дневник ≥80% + тест рисков</strong></div></div></div>
+        <div class="level"><div class="level-icon" style="background:rgba(27,153,139,.08);border-color:rgba(27,153,139,.15)">🌿</div><div class="level-body"><div class="level-name">2. Стабильность</div><div class="level-desc">Полезные действия → привычка. Графики, вес, боссы рисков.</div><div class="level-tags"><span class="level-tag">Графики</span><span class="level-tag">Боссы</span><span class="level-tag">Цели</span><span class="level-tag">Капсула</span></div><div class="level-gate">🔑 <strong>30 дней + >70% заданий + 1 босс</strong></div></div></div>
+        <div class="level"><div class="level-icon" style="background:rgba(14,165,233,.08);border-color:rgba(14,165,233,.15)">🌳</div><div class="level-body"><div class="level-name">3. Возвращение активности</div><div class="level-desc">Конкретные навыки: движение, речь, память, быт. По вашему маршруту.</div><div class="level-tags"><span class="level-tag">Трекер</span><span class="level-tag">Barthel</span><span class="level-tag">Семья</span></div><div class="level-gate">🔑 <strong>Рост активности + Barthel ≥60 + 3 босса</strong></div></div></div>
+        <div class="level"><div class="level-icon" style="background:rgba(233,196,106,.08);border-color:rgba(233,196,106,.15)">🌳</div><div class="level-body"><div class="level-name">4. Независимость</div><div class="level-desc">Максимальная самостоятельность. Долгосрочные цели. Помощь другим.</div><div class="level-tags"><span class="level-tag">Долгосрок</span><span class="level-tag">Врач</span><span class="level-tag">Паспорт</span></div><div class="level-gate">🔑 <strong>Barthel ≥85 + PHQ-9 ≤9 + 90 дней без откатов</strong></div></div></div>
+        <div class="level"><div class="level-icon" style="background:rgba(233,196,106,.1);border-color:rgba(233,196,106,.2)">🌲</div><div class="level-body"><div class="level-name">5. Новый маршрут</div><div class="level-desc">Не восстановление — <strong style="color:#fff">новая жизнь</strong>. Наставник. Сообщество.</div><div class="level-tags"><span class="level-tag">Наставник</span><span class="level-tag">Клуб</span></div></div></div>
+    </div>
+</section>
+
+<!-- SLIDE 16: BOSSES + ACHIEVEMENTS -->
+<section class="slide"><div class="slide-number">16</div>
+    <div class="slide-label">Риски и жизненные достижения</div>
+    <h2 class="slide-title">Побеждаете <em>риски</em>.<br>Зарабатываете <em>жизненные вехи</em>.</h2>
+    <div class="bosses-grid">
+        <div class="boss"><div class="boss-head"><span class="boss-icon">⚠️</span><span class="boss-name">Высокое давление</span></div><div class="boss-bar"><div class="boss-fill" style="width:60%;background:linear-gradient(90deg,#f43f5e,#e9c46a)"></div></div><div class="boss-pct">Побеждено на 60%</div></div>
+        <div class="boss"><div class="boss-head"><span class="boss-icon">🪑</span><span class="boss-name">Малоподвижность</span></div><div class="boss-bar"><div class="boss-fill" style="width:70%;background:linear-gradient(90deg,#f59e0b,#22c55e)"></div></div><div class="boss-pct">Побеждено на 70%</div></div>
+        <div class="boss"><div class="boss-head"><span class="boss-icon">🚬</span><span class="boss-name">Курение</span></div><div class="boss-bar"><div class="boss-fill" style="width:100%;background:#22c55e"></div></div><div class="boss-pct">ПОБЕЖДЕНО ✅</div></div>
+        <div class="boss"><div class="boss-head"><span class="boss-icon">😰</span><span class="boss-name">Стресс</span></div><div class="boss-bar"><div class="boss-fill" style="width:50%;background:linear-gradient(90deg,#f43f5e,#e9c46a)"></div></div><div class="boss-pct">Побеждено на 50%</div></div>
+    </div>
+    <div class="achieve-strip" style="margin-top:36px">
+        <div class="achieve"><div class="achieve-lvl">1</div><div class="achieve-icon">🌱</div><div class="achieve-name">Первый день на пути</div></div>
+        <div class="achieve"><div class="achieve-lvl">1</div><div class="achieve-icon">🩺</div><div class="achieve-name">Неделя под контролем</div></div>
+        <div class="achieve"><div class="achieve-lvl">2</div><div class="achieve-icon">📊</div><div class="achieve-name">Месяц под контролем</div></div>
+        <div class="achieve"><div class="achieve-lvl">2</div><div class="achieve-icon">🔥</div><div class="achieve-name">30 дней подряд</div></div>
+        <div class="achieve"><div class="achieve-lvl">3</div><div class="achieve-icon">🚶</div><div class="achieve-name">Первая самостоятельная прогулка</div></div>
+        <div class="achieve"><div class="achieve-lvl">3</div><div class="achieve-icon">❤️</div><div class="achieve-name">Вернулся к любимому делу</div></div>
+        <div class="achieve"><div class="achieve-lvl">4</div><div class="achieve-icon">🏠</div><div class="achieve-name">Самостоятельность</div></div>
+        <div class="achieve"><div class="achieve-lvl">4</div><div class="achieve-icon">🤝</div><div class="achieve-name">Помог другому</div></div>
+        <div class="achieve"><div class="achieve-lvl">5</div><div class="achieve-icon">🏆</div><div class="achieve-name">Год нового маршрута</div></div>
+    </div>
+</section>
+
+<!-- SLIDE 17: TARIFFS v4 -->
+<section class="slide"><div class="slide-number">17</div>
+    <div class="slide-label">Тарифы</div>
+    <h2 class="slide-title">Начните просто.<br><em>Продолжайте уверенно</em>.</h2>
+    <div class="tariffs">
+        <div class="tariff tariff-start">
+            <h3>Защита</h3>
+            <div class="tariff-price">290₽ <span>/ мес</span></div>
+            <div class="tariff-period">Ваш первый шаг после инсульта</div>
+            <ul class="tariff-features"><li>Уровень 1 «Первые шаги» 🌱</li><li>Дневник давления</li><li>5 ежедневных миссий + «Зачем»</li><li>Индекс восстановления</li><li>Вехи жизни (самоотметка)</li><li>Дерево (росток)</li><li>Красные флаги: давление + пропуски</li><li>Семейный доступ: 4 индикатора</li></ul>
+            <a href="#" class="tariff-cta">Начать путь</a>
+            <div class="tariff-upgrade">Хотите полный маршрут? <em>Восстановление →</em></div>
+        </div>
+        <div class="tariff tariff-flag">
+            <div class="tariff-badge">ФЛАГМАН</div>
+            <h3>Восстановление</h3>
+            <div class="tariff-price">490₽ <span>/ мес</span></div>
+            <div class="tariff-period">Полный маршрут. 5 уровней. От ростка до дерева.</div>
+            <ul class="tariff-features"><li>Все 5 уровней + 5 маршрутов (А-Д)</li><li>Индекс восстановления (полный)</li><li>Микропобеды + Мои цели + Моя история</li><li>Капсула времени</li><li>Паспорт восстановления</li><li>Индекс семьи (0-100)</li><li>Все дневники + графики</li><li>6 боссов + 13 красных флагов</li><li>Дерево восстановления (полное)</li></ul>
+            <a href="#" class="tariff-cta">Пройти полный путь</a>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 18: ROADMAP v4 -->
+<section class="slide"><div class="slide-number">18</div>
+    <div class="slide-label">Дорожная карта</div>
+    <h2 class="slide-title">4 этапа <em>внедрения</em></h2>
+    <div class="roadmap">
+        <div class="roadmap-step"><div class="roadmap-line"></div><div class="roadmap-dot">1</div><div class="roadmap-body"><div class="roadmap-title">MVP: Первые шаги + Стабильность</div><div class="roadmap-desc">Регистрация, маршруты, уровни 1-2, дневники, миссии + «Зачем», индекс, микропобеды, вехи, цели, история, капсула, дерево, паспорт, семья + индекс семьи, флаги, тарифы</div><div class="roadmap-tag">Уровни 1-2</div></div></div>
+        <div class="roadmap-step"><div class="roadmap-line"></div><div class="roadmap-dot">2</div><div class="roadmap-body"><div class="roadmap-title">Возвращение активности</div><div class="roadmap-desc">Уровни 3-4, Barthel, PHQ-9, MoCA, трекер, боссы полные, графики</div><div class="roadmap-tag">Уровни 3-4</div></div></div>
+        <div class="roadmap-step"><div class="roadmap-line"></div><div class="roadmap-dot">3</div><div class="roadmap-body"><div class="roadmap-title">Независимость + Семья + Врач</div><div class="roadmap-desc">Уровень 5, полная панель семьи, комментарии специалиста, все флаги</div><div class="roadmap-tag">Уровень 5</div></div></div>
+        <div class="roadmap-step"><div class="roadmap-line"></div><div class="roadmap-dot">4</div><div class="roadmap-body"><div class="roadmap-title">Сообщество</div><div class="roadmap-desc">Истории восстановления, Клуб RenovaVia, наставничество, тариф «Сопровождение»</div><div class="roadmap-tag">Сообщество</div></div></div>
+    </div>
+</section>
+
+<!-- SLIDE 19: FINAL -->
+<section class="slide" style="padding-bottom:120px"><div class="slide-number">19</div>
+    <div class="slide-label">Модель RenovaVia</div>
+    <h2 class="slide-title">Жизнь → Путь → Семья →<br>Прогресс → <em>Новая жизнь</em></h2>
+    <p class="slide-sub">RenovaVia Recovery Path™ — цифровая система маршрутизации восстановления после инсульта.<br>Не статья → упражнение → контроль.<br>Жизнь → путь → поддержка → прогресс → новая жизнь.</p>
+    <a href="#" class="hero-cta">Начать свой путь →</a>
+    <p class="hero-hint">Бесплатный старт · Без привязки карты · Отмена в любой момент</p>
+</section>
+
+<script>
+const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.classList.add('visible');observer.unobserve(el)}})},{threshold:.12});
+document.querySelectorAll('.slide').forEach(s=>{s.querySelectorAll('.vs-grid,.routes-grid,.index-card,.dash,.family,.tree-wrap,.micro-grid,.goals-demo,.story-demo,.flags-grid,.levels,.bosses-grid,.achieve-strip,.tariffs,.roadmap,.formula,.flag-alert,.model-flow,.model-vs,.milestone-grid,.milestone-vs,.passport,.capsule').forEach(el=>{el.classList.add('fade-in');observer.observe(el)})});
+</script>
+</body>
+</html>

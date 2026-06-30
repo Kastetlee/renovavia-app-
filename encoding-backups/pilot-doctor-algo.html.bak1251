@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Пилотный проект — Алгоритм врача</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <style>
+        .algo-step { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; position: relative; }
+        .algo-step::before { content: attr(data-step); position: absolute; top: -14px; left: 24px; background: var(--navy); color: var(--white); font-weight: 800; font-size: 0.85rem; padding: 4px 16px; border-radius: 20px; }
+        .algo-step h3 { font-family: 'PT Serif', serif; font-size: 1.15rem; color: var(--navy); margin-top: 8px; margin-bottom: 8px; }
+        .algo-step p, .algo-step li { font-size: 0.95rem; line-height: 1.75; }
+        .algo-step ul, .algo-step ol { margin: 8px 0 12px 24px; }
+        .algo-step li { margin-bottom: 6px; }
+        .algo-warn { background: var(--danger-bg); border-left: 4px solid var(--red); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+        .algo-note { background: var(--teal-soft); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+        .algo-folder { background: var(--navy); color: var(--white); padding: 10px 16px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; margin: 8px 0; display: inline-block; }
+        .algo-arrow { text-align: center; font-size: 1.5rem; color: var(--navy); margin: 8px 0; }
+        .algo-income { background: #fdf6e3; border: 2px solid var(--gold); border-radius: var(--radius); padding: 20px; margin: 16px 0; }
+        .algo-income h4 { color: var(--navy); margin-bottom: 8px; }
+        .algo-income table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .algo-income th { background: var(--navy); color: var(--white); padding: 8px 12px; text-align: left; }
+        .algo-income td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    </style>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html"><img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">RenovaVia</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<main id="main-content">
+<header class="page-header">
+    <div class="container">
+        <h1>Пилотный проект — Алгоритм врача</h1>
+        <p>Как работает площадка со стороны врача: от регистрации до дохода. Честно и подробно.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+
+        <!-- ШАГ 1 -->
+        <div class="algo-step" data-step="Шаг 1">
+            <h3>Регистрация врача</h3>
+            <p>Заходите на <strong>renovavia.ru/register.html</strong> > выбираете роль «Врач».</p>
+            <ul>
+                <li><strong>Email + пароль</strong></li>
+                <li><strong>ФИО, специальность, стаж</strong></li>
+                <li><strong>Место работы</strong> (клиника, отделение)</li>
+                <li><strong>Согласие на обработку ПД (152-ФЗ)</strong></li>
+            </ul>
+            <div class="algo-warn">
+                <strong>Регистрация ? верификация.</strong> После регистрации ваш аккаунт помечен «На проверке». Пациенты вас пока не видят.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 2 -->
+        <div class="algo-step" data-step="Шаг 2">
+            <h3>Верификация</h3>
+            <p>Мы проверяем, что вы — действительно врач. Это защита пациентов от мошенников.</p>
+            <ol>
+                <li><strong>Диплом</strong> — скан/фото диплома о высшем медицинском образовании</li>
+                <li><strong>Лицензия</strong> — если ИП с телемед. лицензией — скан лицензии</li>
+                <li><strong>Сертификат специалиста</strong> — действующий</li>
+                <li><strong>Трудовая / справка с места работы</strong> — подтверждение места работы</li>
+            </ol>
+            <div class="algo-note">
+                <strong>Срок проверки:</strong> до 3 рабочих дней. Загружаете документы > мы проверяем > статус «Верифицирован» > профиль появляется на площадке.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 3 -->
+        <div class="algo-step" data-step="Шаг 3">
+            <h3>Договор</h3>
+            <p>Без договора — вы не можете консультировать через площадку. Юридическая защита обеих сторон.</p>
+
+            <h4 style="margin-top:12px">Два варианта договора</h4>
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;margin:12px 0">
+                <tr style="background:var(--navy);color:var(--white)"><th style="padding:8px 12px;text-align:left">Вариант</th><th style="padding:8px 12px;text-align:left">Для кого</th><th style="padding:8px 12px;text-align:left">Доход врача</th></tr>
+                <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border)"><strong>Лицензионный договор</strong></td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">Автор методики / книги</td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">25% от подписок на вашу методику</td></tr>
+                <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border)"><strong>ГПХ</strong></td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">Контент-эксперт, консультант</td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">500?/консультация (50% от 1,000?)</td></tr>
+                <tr><td style="padding:8px 12px"><strong>B2B</strong></td><td style="padding:8px 12px">Клиника / центр</td><td style="padding:8px 12px">30,000?/мес (платит клиника)</td></tr>
+            </table>
+
+            <p><span class="algo-folder">Шаблоны: license-agreement.html, contract-neurologist.html, contract-massage.html</span></p>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 4 -->
+        <div class="algo-step" data-step="Шаг 4">
+            <h3>Профиль врача на площадке</h3>
+            <p>После верификации и подписания договора — ваш профиль становится видимым.</p>
+            <ul>
+                <li><strong>ФИО, фото</strong> (по желанию)</li>
+                <li><strong>Специальность, регалии, стаж</strong></li>
+                <li><strong>Методика</strong> — описание вашей авторской программы реабилитации</li>
+                <li><strong>Расписание</strong> — когда доступны для консультаций</li>
+                <li><strong>Отзывы пациентов</strong> (появляются после консультаций)</li>
+            </ul>
+            <div class="algo-note">
+                <strong>Указание авторства:</strong> По лицензионному договору — ваше имя на каждом материале вашей методики. Пациенты знают, кто автор.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 5 -->
+        <div class="algo-step" data-step="Шаг 5">
+            <h3>Размещение методики</h3>
+            <p>Ваша авторская программа реабилитации — на площадке. Пациенты получают доступ по подписке.</p>
+
+            <h4 style="margin-top:12px">Что такое «методика» на площадке</h4>
+            <ul>
+                <li><strong>Описание:</strong> для кого, какие нарушения, цель</li>
+                <li><strong>Упражнения:</strong> видео/текст/таймер — пошаговые инструкции</li>
+                <li><strong>Программа:</strong> расписание занятий на неделю/месяц</li>
+                <li><strong>Критерии прогресса:</strong> когда увеличивать нагрузку, когда переходить к следующему этапу</li>
+                <li><strong>Противопоказания:</strong> кому НЕ подходит</li>
+            </ul>
+
+            <h4 style="margin-top:12px">Как добавить методику</h4>
+            <ol>
+                <li>Раздел «Мои методики» в личном кабинете</li>
+                <li>Нажать «Создать методику»</li>
+                <li>Заполнить: название, описание, упражнения, расписание</li>
+                <li>Загрузить видео/иллюстрации (если есть)</li>
+                <li>Отправить на модерацию (проверяем корректность и безопасность)</li>
+                <li>После одобрения — методика доступна пациентам</li>
+            </ol>
+
+            <div class="algo-income">
+                <h4>Доход от методики</h4>
+                <table>
+                    <tr><th>Метрика</th><th>Значение</th></tr>
+                    <tr><td>Ваша доля</td><td>25% от подписок на вашу методику</td></tr>
+                    <tr><td>Подписка пациента</td><td>190?/мес или 290?/мес</td></tr>
+                    <tr><td>Ваш доход с 1 пациента</td><td>47-72?/мес</td></tr>
+                    <tr><td>50 пациентов</td><td>2,350-3,600?/мес</td></tr>
+                    <tr><td>200 пациентов</td><td>9,400-14,400?/мес</td></tr>
+                    <tr><td>Выплата</td><td>Ежемесячно, после 15 числа</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 6 -->
+        <div class="algo-step" data-step="Шаг 6">
+            <h3>Дашборд врача</h3>
+            <p>Все ваши пациенты — на одном экране.</p>
+            <ul>
+                <li><strong>Список пациентов</strong> — привязанных к вашей методике</li>
+                <li><strong>Дневник каждого</strong> — графики NIHSS/Rankin/Barthel, выполнение упражнений</li>
+                <li><strong>Красные флаги</strong> — пациент не занимается 3+ дней, показатели упали, жалоб нет — но должно быть</li>
+                <li><strong>Сообщения</strong> — вопросы пациентов, на которые нужно ответить за 24 часа</li>
+                <li><strong>Анализы</strong> — загруженные пациентом результаты МРТ/КТ/лаборатории</li>
+            </ul>
+
+            <div class="algo-note">
+                <strong>Сколько пациентов вести?</strong> В пилоте — до 10. Каждый требует ~5 мин/день на проверку дневника + ответы на сообщения. Это не основная работа — это дополнительный доход и эксперимент.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 7 -->
+        <div class="algo-step" data-step="Шаг 7">
+            <h3>Консультации</h3>
+            <p>Онлайн-консультации — через площадку, 15 мин.</p>
+
+            <h4 style="margin-top:12px">Как проходит консультация</h4>
+            <ol>
+                <li>Пациент выбирает слот в вашем расписании</li>
+                <li>Оплачивает 1,000? (ЮKassa)</li>
+                <li>Вы получаете уведомление + профиль пациента</li>
+                <li>В назначенное время — видео/аудио звонок через площадку</li>
+                <li>Вы ОТВЕЧАЕТЕ на вопросы, НЕ назначаете программу (это через методику)</li>
+                <li>15 мин > запись консультации сохраняется</li>
+                <li>Ваш доход: 500? (50% от 1,000?)</li>
+            </ol>
+
+            <div class="algo-warn">
+                <strong>Что НЕ делать на консультации:</strong> Ставить диагноз, назначать лекарства, отменять назначения лечащего врача. Вы — консультант, не лечащий врач (если нет телемед. лицензии). Пациент должен продолжать наблюдение у своего врача по месту жительства.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 8 -->
+        <div class="algo-step" data-step="Шаг 8">
+            <h3>Корректировка программы</h3>
+            <p>Вы видите дневник пациента > понимаете динамику > корректируете программу.</p>
+
+            <h4 style="margin-top:12px">Когда корректировать</h4>
+            <ul>
+                <li><strong>Прогресс есть</strong> > увеличить нагрузку, добавить новые упражнения</li>
+                <li><strong>Плато</strong> (2 недели без изменений) > сменить подход, добавить другую методику</li>
+                <li><strong>Ухудшение</strong> > снизить нагрузку, рекомендовать очный приём</li>
+                <li><strong>Красный флаг</strong> > немедленно: «Вызовите скорую 103»</li>
+            </ul>
+
+            <h4 style="margin-top:12px">Как корректировать</h4>
+            <ol>
+                <li>Открыть дашборд > карточка пациента > «Корректировка программы»</li>
+                <li>Изменить упражнения, расписание, интенсивность</li>
+                <li>Добавить комментарий для пациента</li>
+                <li>Пациент получает уведомление: «Врач обновил вашу программу»</li>
+            </ol>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 9 -->
+        <div class="algo-step" data-step="Шаг 9">
+            <h3>Получение анализов пациента</h3>
+
+            <h4 style="margin-top:12px">Сейчас (пилот)</h4>
+            <ul>
+                <li>Пациент сдаёт анализы в лаборатории</li>
+                <li>Загружает скан/фото в дневник RenovaVia</li>
+                <li>Вы видите в карточке пациента</li>
+            </ul>
+
+            <h4 style="margin-top:12px">Потом (автоматизация)</h4>
+            <ul>
+                <li>Лаборатория-партнёр > API > результаты автоматически в дневник</li>
+                <li>Клиника-партнёр > МИС > данные в дашборд</li>
+                <li>Тонометр/браслет > автоматическая передача давления/пульса</li>
+            </ul>
+
+            <div class="algo-note">
+                <strong>Безопасность:</strong> Данные зашифрованы. Доступ только у вас и пациента. Никто третий — ни RenovaVia, ни другой врач — не видит анализы вашего пациента.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 10 -->
+        <div class="algo-step" data-step="Шаг 10">
+            <h3>Доход и отчётность</h3>
+
+            <div class="algo-income">
+                <h4>Структура дохода врача</h4>
+                <table>
+                    <tr><th>Источник</th><th>Сумма</th><th>Частота</th></tr>
+                    <tr><td>25% от подписок на методику (50 пациентов)</td><td>~3,000?/мес</td><td>Ежемесячно</td></tr>
+                    <tr><td>Консультации (5/мес ? 500?)</td><td>2,500?/мес</td><td>Ежемесячно</td></tr>
+                    <tr><td>Итого пилот</td><td>~5,500?/мес</td><td>—</td></tr>
+                    <tr><td colspan="3" style="border-top:2px solid var(--gold)"></td></tr>
+                    <tr><td>При масштабе (200 пациентов, 20 консультаций)</td><td>~19,000?/мес</td><td>—</td></tr>
+                </table>
+            </div>
+
+            <h4 style="margin-top:16px">Отчётность</h4>
+            <ul>
+                <li><strong>Аудит расчётов:</strong> вы можете проверить — каждый 15 числа доступен отчёт по подпискам</li>
+                <li><strong>Налоги:</strong> вы — ИП или самозанятый, платите сами. RenovaVia — агент, выплачивает чистую долю</li>
+                <li><strong>Конфиденциальность:</strong> условия договора — 3 года после прекращения</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Готовы стать врачом-партнёром?</h2>
+        <p>Зарегистрируйтесь — или посмотрите, как видит площадку пациент.</p>
+        <div class="hero-buttons" style="justify-content:center;gap:16px">
+            <a href="register.html" class="btn btn-primary">Регистрация врача</a>
+            <a href="pilot-patient-algo.html" class="btn btn-outline">Алгоритм пациента</a>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js?v=55" defer></script>
+</body>
+</html>

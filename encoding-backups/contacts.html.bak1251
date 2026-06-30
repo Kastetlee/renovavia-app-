@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Контакты">
+    <meta property="og:description" content="Свяжитесь с командой RenovaVia: вопросы о реабилитации после инсульта, сотрудничество, обратная связь.">
+    <meta property="og:url" content="https://renovavia.ru/contacts.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Контакты">
+    <meta name="twitter:description" content="Свяжитесь с командой RenovaVia: вопросы о реабилитации после инсульта, сотрудничество, обратная связь.">
+    <link rel="canonical" href="https://renovavia.ru/contacts.html">
+    <title>Контакты — RenovaVia</title>
+    <meta name="description" content="Контакты RenovaVia: email, телефон, Telegram. Час основателя каждое воскресенье 20:00–21:00 МСК.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "name": "Контакты — RenovaVia",
+          "url": "https://renovavia.ru/contacts.html",
+          "description": "Свяжитесь с командой RenovaVia: вопросы о реабилитации после инсульта, сотрудничество, обратная связь."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Контакты", "item": "https://renovavia.ru/contacts.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ti-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 7l9 6l9-6"/></symbol>
+  <symbol id="ti-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="ti-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6z"/><path d="M12 22c-4-4-8-7.5-8-11a8 8 0 0 1 16 0c0 3.5-4 7-8 11z"/></symbol>
+  <symbol id="ti-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="ti-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7l-4 4V6a2 2 0 0 1 2-2z"/><path d="M8 10h8"/><path d="M8 14h4"/></symbol>
+  <symbol id="ti-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+  <symbol id="ti-lock-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0"/></symbol>
+  <symbol id="ti-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6"/><path d="M9 17h4"/></symbol>
+  <symbol id="ti-world" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a15 15 0 0 1 4 9a15 15 0 0 1-4 9a15 15 0 0 1-4-9a15 15 0 0 1 4-9z"/></symbol>
+</svg>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Контакты</span></li></ol></nav>
+        <h1>Свяжитесь с нами</h1>
+        <p>Вопросы, сотрудничество, обратная связь — мы на связи.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="contacts-grid">
+            <div class="contact-info">
+                <div class="section-label">Контактная информация</div>
+                <h2 class="section-title">Как нас найти</h2>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="40" height="40"><use href="#ti-mail"/></svg></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:info@renovavia.ru">info@renovavia.ru</a> — главная почта</p>
+                        <p><a href="mailto:support@renovavia.ru">support@renovavia.ru</a> — поддержка</p>
+                        <p><a href="mailto:partnership@renovavia.ru">partnership@renovavia.ru</a> — партнёрам</p>
+                        <p><a href="mailto:legal@renovavia.ru">legal@renovavia.ru</a> — документы</p>
+                        <p><a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a> — персональные данные</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="40" height="40"><use href="#ti-phone"/></svg></div>
+                    <div>
+                        <h4>Телефон</h4>
+                        <p><a href="tel:+79774793673">+7 (977) 479-36-73</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="40" height="40"><use href="#ti-map-pin"/></svg></div>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>141021, Московская область, г. Мытищи, ул. Благовещенская, д. 15</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="40" height="40"><use href="#ti-clock"/></svg></div>
+                    <div>
+                        <h4>Режим работы</h4>
+                        <p>Пн–Пт: 9:00–18:00 (МСК)</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="40" height="40"><use href="#ti-message"/></svg></div>
+                    <div>
+                        <h4>Telegram</h4>
+                        <p><a href="https://t.me/RenovaViaChat" target="_blank" rel="noopener">Чат с нами</a> · <a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Канал</a></p>
+                    </div>
+                </div>
+
+                <div class="info-box mt-24">
+                    <h4>Для врачей</h4>
+                    <p>Хотите стать врачом-партнёром? Заполните <a href="doctors.html">специальную форму</a> на странице для врачей — это быстрее.</p>
+                </div>
+
+                <div class="info-box warning card-action">
+                    <h4>Для пациентов</h4>
+                    <p>RenovaVia — информационная площадка, не медицинское изделие. При остром состоянии вызывайте скорую (103, 112). Мы не оказываем экстренную медицинскую помощь.</p>
+                </div>
+            </div>
+
+            <div class="contact-form-wrap">
+                <div class="section-label">Напишите нам</div>
+                <h2 class="section-title">Форма обратной связи</h2>
+
+                <form method="POST" data-form-type="contact">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" name="name" placeholder="Имя и фамилия" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="topic">Тема обращения</label>
+                        <select id="topic" name="topic">
+                            <option value="general">Общий вопрос</option>
+                            <option value="patient">Я пациент / родственник</option>
+                            <option value="doctor">Я врач — хочу сотрудничать</option>
+                            <option value="clinic">Представитель клиники</option>
+                            <option value="media">Пресса / СМИ</option>
+                            <option value="investor">Инвестор / партнёр</option>
+                            <option value="tech">Техническая проблема</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение *</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Опишите ваш вопрос или предложение" required></textarea>
+                    </div>
+                    <div class="consent-block">
+                        <h3>Согласие на обработку персональных данных</h3>
+                        <p>В соответствии с Федеральным законом №152-ФЗ «О персональных данных»:</p>
+                        <div class="consent-check">
+                            <input type="checkbox" id="consent-base" name="consent_base" required>
+                            <label for="consent-base">Я даю согласие на обработку моих персональных данных (имя, email, телефон, содержание обращения) ООО «РеноваВиа» в целях обработки моего обращения и предоставления ответа. <a href="privacy.html">Политика конфиденциальности</a></label>
+                        </div>
+                        <div class="consent-check">
+                            <input type="checkbox" id="consent-comm" name="consent_comm">
+                            <label for="consent-comm">Я даю согласие на получение информационных и сервисных уведомлений от RenovaVia (можно отозвать в любой момент).</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background:var(--navy);padding:60px 0">
+    <div class="container container-sm text-center" >
+        <div style="font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--teal-light);font-weight:600;margin-bottom:12px">Личная связь</div>
+        <h2 style="font-family:'PT Serif',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--white);line-height:1.3;margin-bottom:16px">Час основателя — каждое воскресенье</h2>
+        <p style="color:rgba(255,255,255,0.65);font-size:1.05rem;line-height:1.8;margin-bottom:24px">Емельянов К.А. — сам пациент после инсульта — лично отвечает на ваши вопросы каждое воскресенье с 20:00 до 21:00 по Москве.</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:32px">
+            <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:20px 24px;text-align:left;flex:1;min-width:200px">
+                <h4 style="color:var(--teal-light);font-size:0.9rem;margin-bottom:8px">О чём можно спросить</h4>
+                <ul style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.8;list-style:none;padding:0;margin:0">
+                    <li>— Ваша история — он понимает как никто</li>
+                    <li>— Личный опыт реабилитации</li>
+                    <li>— Предложения по платформе</li>
+                    <li>— Как помочь проекту</li>
+                    <li>— Просто попросить поддержки</li>
+                </ul>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:20px 24px;text-align:left;flex:1;min-width:200px">
+                <h4 style="color:var(--teal-light);font-size:0.9rem;margin-bottom:8px">Как это работает</h4>
+                <ul style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.8;list-style:none;padding:0;margin:0">
+                    <li>— Напишите боту — он передаст запрос</li>
+                    <li>— В воскресенье основатель отвечает лично</li>
+                    <li>— В остальное время — бот и команда</li>
+                    <li>— Каждое сообщение важно</li>
+                    <li>— Консультации по лечению — к врачу</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+            <a href="https://t.me/RenovaViaBot" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1rem;padding:14px 36px">Написать через бота</a>
+            <a href="mailto:info@renovavia.ru" class="btn btn-outline" style="font-size:1rem;padding:14px 36px;border-color:var(--teal-light);color:var(--teal-light)">Написать на почту</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding:48px 0">
+    <div class="container">
+        <div class="section-label">Карта партнёров</div>
+        <div style="height:480px;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.3)">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=25.0%2C40.0%2C65.0%2C62.0&amp;layer=mapnik&amp;marker=55.75%2C37.62" style="width:100%;height:480px;border:0" loading="lazy"></iframe>
+        </div>
+        <div class="map-legend" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;justify-content:center;color:rgba(255,255,255,0.7)">
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e76f51"></span> Клиники</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1b998b"></span> Врачи</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e9c46a"></span> Реабилитация</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7c3aed"></span> Волонтёры</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2563eb"></span> Страхование</span>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="privacy">
+    <div class="container">
+        <div class="section-label">Правовая информация</div>
+        <h2 class="section-title">Политика конфиденциальности</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-lock"/></svg></div>
+                <h3>Хранение данных</h3>
+                <p>Персональные данные хранятся на серверах в Российской Федерации в соответствии с Федеральным законом №152-ФЗ «О персональных данных». Мы не передаём данные третьим лицам без вашего согласия.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-lock-open"/></svg></div>
+                <h3>Шифрование</h3>
+                <p>Все данные передаются по защищённому каналу (TLS 1.3). Медицинские данные шифруются дополнительно. Доступ к данным — только у авторизованных сотрудников.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-file-text"/></svg></div>
+                <h3>Минимум данных</h3>
+                    <p>Мы собираем только данные, необходимые для работы платформы. Вы можете запросить удаление своих данных в любой момент — отправьте запрос на <a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a>.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-world"/></svg></div>
+                <h3>GDPR</h3>
+                <p>Для пользователей из ЕС мы соблюдаем требования General Data Protection Regulation. Право на доступ, исправление, удаление и перенос данных гарантировано.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Дисклеймер</div>
+        <h2 class="section-title">Важная информация</h2>
+
+        <div class="info-box danger">
+            <h4>Медицинский дисклеймер</h4>
+            <p>RenovaVia — информационная и образовательная платформа, не медицинское изделие. Содержимое сайта не является медицинской консультацией, диагнозом или рекомендацией к лечению. При любых вопросах о здоровье обращайтесь к квалифицированному врачу. При остром состоянии вызывайте скорую помощь (103, 112).</p>
+        </div>
+
+        <div class="info-box warning card-action">
+            <h4>Ответственность</h4>
+            <p>Администрация RenovaVia не несёт ответственности за любые действия, предпринятые на основании информации, размещённой на сайте. Все упражнения выполняются пользователем на свой риск и с согласования лечащего врача.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var mapEl = document.getElementById('partnersMap');
+    if (!mapEl) return;
+
+    var partners = [
+        {type:'clinic', name:'Клиника неврологии (пилотная)', addr:'г. Нижний Новгород', lat:56.296, lng:43.936, desc:'B2B-пилот. Статус: договор в процессе подписания.'},
+        {type:'doctor', name:'Зав. отделением неврологии', addr:'г. Нижний Новгород', lat:56.31, lng:44.01, desc:'Научный руководитель. Валидация протоколов, B2B. ФИО — после подписания ГПХ.'},
+        {type:'doctor', name:'Нейрохирург-автор книги', addr:'г. Александров, Владимирская обл.', lat:56.397, lng:38.714, desc:'Автор книги по профилактике и реабилитации. ФИО — после подписания лицензионного договора.'},
+        {type:'doctor', name:'Массажист-реабилитолог Булат', addr:'г. Кишинёв, Молдова', lat:47.01, lng:28.86, desc:'Партнёр RenovaVia в Молдове. YouTube: @bulat99. Эксперт по физиотерапии и массажу при спастичности.'},
+        {type:'insurance', name:'Страховой партнёр', addr:'Московская область', lat:55.434, lng:37.775, desc:'ДМС для пользователей RenovaVia. Статус: договор в процессе.'},
+        {type:'volunteer', name:'Волонтёр-соцработник (Москва)', addr:'г. Москва', lat:55.74, lng:37.64, desc:'Доставка лекарств, уход, телемедицина, координация. Бесплатно для одиноких пациентов.'},
+        {type:'rehab', name:'Реабилитационный центр (партнёр)', addr:'г. Нижний Новгород', lat:56.28, lng:43.98, desc:'Частный реабилитационный центр. Статус: договор в процессе.'}
+    ];
+
+    var colors = {clinic:'#e76f51',doctor:'#1b998b',rehab:'#e9c46a',volunteer:'#7c3aed',insurance:'#2563eb'};
+    var typeLabels = {clinic:'Клиника',doctor:'Врач-партнёр',rehab:'Реабилитация',volunteer:'Волонтёр',insurance:'Страхование'};
+
+    function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+    function createMap() {
+        var map = new ymaps.Map('partnersMap', {
+            center: [55.751, 37.618],
+            zoom: 5,
+            controls: ['zoomControl']
+        });
+
+        var allPlacemarks = [];
+
+        partners.forEach(function(p) {
+            var color = colors[p.type] || '#1b998b';
+            var content = '<div style="font-family:PT Sans,sans-serif;max-width:260px">' +
+                '<div style="color:'+color+';font-weight:600;font-size:0.8rem;margin-bottom:4px">'+esc(typeLabels[p.type]||'Партнёр')+'</div>' +
+                '<h4 style="margin:0 0 4px;font-size:0.95rem;color:#0f1b2d">'+esc(p.name)+'</h4>' +
+                '<p style="margin:2px 0;font-size:0.82rem;color:#6b7c8d">'+esc(p.addr)+'</p>' +
+                '<p style="margin:2px 0;font-size:0.78rem;color:#6b7c8d">'+esc(p.desc)+'</p></div>';
+
+            var placemark = new ymaps.Placemark([p.lat, p.lng], {
+                balloonContent: content
+            }, {
+                preset: 'islands#circleDotIcon',
+                iconColor: color
+            });
+            placemark._partnerType = p.type;
+            map.geoObjects.add(placemark);
+            allPlacemarks.push(placemark);
+        });
+
+        var filterBtns = document.querySelectorAll('.map-filter-btn');
+        filterBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                var filter = btn.getAttribute('data-filter');
+                map.geoObjects.removeAll();
+                allPlacemarks.forEach(function(pm) {
+                    if (filter === 'all' || pm._partnerType === filter) {
+                        map.geoObjects.add(pm);
+                    }
+                });
+            });
+        });
+    }
+
+    var s = document.createElement('script');
+    s.src = 'https://api-maps.yandex.ru/2.1/?apikey=4e1f522e-5ecb-4a4c-9dba-6ead10c71b3b&lang=ru_RU';
+    s.onload = function() {
+        ymaps.ready(function() {
+            try { createMap(); } catch(e) {
+                mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#6b7c8d;font-size:0.95rem;text-align:center;padding:20px">Ошибка загрузки карты.</div>';
+            }
+        });
+    };
+    s.onerror = function() {
+        mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#6b7c8d;font-size:0.95rem;text-align:center;padding:20px">Карта временно недоступна.</div>';
+    };
+    document.head.appendChild(s);
+})();
+</script>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

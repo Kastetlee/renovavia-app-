@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>RenovaVia — n8n Automation Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PT Sans', sans-serif; font-size: 11pt; line-height: 1.7; color: #1a2634; background: #fff; padding: 0; }
+        .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 20mm 25mm; page-break-after: always; }
+        .page:last-child { page-break-after: auto; }
+        h1 { font-family: 'PT Serif', serif; font-size: 24pt; color: #0d1b2a; margin-bottom: 8pt; }
+        h2 { font-family: 'PT Serif', serif; font-size: 16pt; color: #0d1b2a; margin-top: 24pt; margin-bottom: 10pt; border-bottom: 2px solid #1b998b; padding-bottom: 4pt; }
+        h3 { font-size: 13pt; font-weight: 700; color: #0d1b2a; margin-top: 16pt; margin-bottom: 6pt; }
+        p { margin-bottom: 8pt; }
+        ul, ol { margin-left: 18pt; margin-bottom: 10pt; }
+        li { margin-bottom: 3pt; }
+        table { width: 100%; border-collapse: collapse; margin: 10pt 0 14pt; font-size: 10pt; }
+        th { background: #0d1b2a; color: white; padding: 7pt 10pt; text-align: left; font-weight: 600; }
+        td { padding: 6pt 10pt; border-bottom: 1px solid #e0dcd4; }
+        tr:nth-child(even) td { background: #f8f6f2; }
+        .highlight { background: #f0f4f8; border-left: 3px solid #1b998b; padding: 10pt 14pt; margin: 12pt 0; }
+        .warning { background: #fff3e0; border-left: 4px solid #e65100; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .success { background: #e8f5e9; border-left: 4px solid #2c5f2d; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .info { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .formula { background: #f5f0e8; padding: 10pt 14pt; border-radius: 4pt; font-family: monospace; font-size: 10pt; margin: 8pt 0; }
+        .footer-text { font-size: 9pt; color: #999; margin-top: 30pt; border-top: 1px solid #ddd; padding-top: 8pt; }
+        .phase-badge { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+        .phase-1 { background: #fdf0ec; color: #e76f51; }
+        .phase-2 { background: #fdf6e3; color: #d97706; }
+        .phase-3 { background: #e8f4f3; color: #1b998b; }
+        .phase-4 { background: #e0e7ff; color: #3b82f6; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+<main>
+
+<div class="page">
+    <div style="color:#1b998b;font-size:14pt;font-weight:700;letter-spacing:2pt;margin-bottom:20pt;">РђР’РўРћРњРђРўРР—РђР¦РРЇ</div>
+    <h1>n8n + RenovaVia</h1>
+    <p style="font-size:12pt;max-width:480pt;">РџР»Р°С‚С„РѕСЂРјР° Р°РІС‚РѕРјР°С‚РёР·Р°С†РёРё workflows РґР»СЏ РїСЂРѕРµРєС‚Р°, Р±РѕС‚Р°, СЃРѕС†СЃРµС‚РµР№ Рё Р±РёР·РЅРµСЃ-РїСЂРѕС†РµСЃСЃРѕРІ</p>
+    <div style="margin-top:30pt;font-size:11pt;">
+        <p>Self-hosted n8n РЅР° VPS | 0в‚Ѕ/РјРµСЃ | 20+ Р°РіРµРЅС‚РѕРІ</p>
+        <p>Telegram + Р’Рљ + Р”Р·РµРЅ + Р®Kassa + Google + РЇРЅРґРµРєСЃ</p>
+    </div>
+    <div style="margin-top:40pt;font-size:11pt;color:#6b7c8d;">
+        <p>Р”Р°С‚Р°: 18 РјР°СЏ 2026</p>
+        <p>РђРІС‚РѕСЂ: Р•РјРµР»СЊСЏРЅРѕРІ Рљ.Рђ.</p>
+    </div>
+
+    <h2>1. РџРѕС‡РµРјСѓ n8n Рё РїРѕС‡РµРјСѓ self-hosted</h2>
+
+    <div class="warning">
+        <strong>РќРµ РїР»Р°С‚РёС‚Рµ Р·Р° n8n Cloud!</strong> Self-hosted n8n = РїРѕР»РЅРѕСЃС‚СЊСЋ Р±РµСЃРїР»Р°С‚РЅС‹Р№, Р±РµР· РѕРіСЂР°РЅРёС‡РµРЅРёР№ РЅР° executions, workflows, credentials. РЈ РЅР°СЃ СѓР¶Рµ РµСЃС‚СЊ VPS ([VPS-IP]). n8n Cloud = РѕС‚ 20$/РјРµСЃ (2,000в‚Ѕ/РјРµСЃ) Р·Р° С‚Рѕ Р¶Рµ СЃР°РјРѕРµ. Self-hosted = 0в‚Ѕ РЅР°РІСЃРµРіРґР°.
+    </div>
+
+    <table>
+        <tr><th>РџР°СЂР°РјРµС‚СЂ</th><th>n8n Self-hosted</th><th>n8n Cloud</th><th>Zapier</th><th>Make (Integromat)</th></tr>
+        <tr><td>Р¦РµРЅР°</td><td><strong>0в‚Ѕ/РјРµСЃ</strong></td><td>20$/РјРµСЃ (2,000в‚Ѕ)</td><td>29$/РјРµСЃ (2,900в‚Ѕ)</td><td>9$/РјРµСЃ (900в‚Ѕ)</td></tr>
+        <tr><td>Executions/РјРµСЃ</td><td><strong>Р‘РµР·Р»РёРјРёС‚</strong></td><td>2,500</td><td>750</td><td>10,000</td></tr>
+        <tr><td>Workflows</td><td><strong>Р‘РµР·Р»РёРјРёС‚</strong></td><td>25</td><td>100</td><td>1,000</td></tr>
+        <tr><td>РЎРµСЂРІРµСЂ</td><td>РќР°С€ VPS (Р Р¤, 152-Р¤Р—)</td><td>EU/US</td><td>US</td><td>EU</td></tr>
+        <tr><td>152-Р¤Р—</td><td><strong>РЎРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚</strong> (РґР°РЅРЅС‹Рµ РІ Р Р¤)</td><td>РќРµС‚ (РґР°РЅРЅС‹Рµ РІРЅРµ Р Р¤)</td><td>РќРµС‚</td><td>РќРµС‚</td></tr>
+        <tr><td>Custom nodes</td><td><strong>Р”Р°</strong> (СЃРІРѕР№ РєРѕРґ)</td><td>РќРµС‚</td><td>РќРµС‚</td><td>РћРіСЂР°РЅРёС‡РµРЅРЅРѕ</td></tr>
+        <tr><td>Telegram Bot API</td><td><strong>Р”Р°, РЅР°С‚РёРІРЅРѕ</strong></td><td>Р”Р°</td><td>Р§РµСЂРµР· webhook</td><td>Р”Р°</td></tr>
+        <tr><td>Р’Рљ API</td><td><strong>Р”Р°, HTTP Request</strong></td><td>РћРіСЂР°РЅРёС‡РµРЅРЅРѕ</td><td>РћРіСЂР°РЅРёС‡РµРЅРЅРѕ</td><td>Р”Р°</td></tr>
+    </table>
+
+    <div class="success">
+        <strong>Р’С‹РІРѕРґ:</strong> n8n self-hosted = 0в‚Ѕ + Р±РµР·Р»РёРјРёС‚ + 152-Р¤Р— + РїРѕР»РЅС‹Р№ РєРѕРЅС‚СЂРѕР»СЊ. Р•РґРёРЅСЃС‚РІРµРЅРЅРѕРµ РѕРіСЂР°РЅРёС‡РµРЅРёРµ вЂ” RAM РЅР° VPS. n8n С‚СЂРµР±СѓРµС‚ ~512 РњР‘. РџСЂРё 2 Р“Р‘ VPS вЂ” СЂР°Р±РѕС‚Р°РµС‚ СЃС‚Р°Р±РёР»СЊРЅРѕ.
+    </div>
+</div>
+
+<div class="page">
+    <h2>2. РђСЂС…РёС‚РµРєС‚СѓСЂР° вЂ” С‡С‚Рѕ РіРґРµ СЂР°Р±РѕС‚Р°РµС‚</h2>
+
+    <table>
+        <tr><th>РљРѕРјРїРѕРЅРµРЅС‚</th><th>Р“РґРµ</th><th>Р РµСЃСѓСЂСЃ</th><th>РЎС‚Р°С‚СѓСЃ</th></tr>
+        <tr><td><strong>n8n</strong> (Р°РІС‚РѕРјР°С‚РёР·Р°С†РёСЏ)</td><td>VPS [VPS-IP]</td><td>~512 РњР‘ RAM, РїРѕСЂС‚ 5678</td><td>РЈСЃС‚Р°РЅРѕРІРёС‚СЊ</td></tr>
+        <tr><td><strong>Telegram-Р±РѕС‚</strong> (@RenovaViaBot)</td><td>VPS /opt/renovavia-bot/</td><td>~256 РњР‘ RAM</td><td>Р Р°Р±РѕС‚Р°РµС‚</td></tr>
+        <tr><td><strong>РЎР°Р№С‚</strong> (renovavia.ru)</td><td>Timeweb С…РѕСЃС‚РёРЅРі</td><td>0 РњР‘ РЅР° VPS</td><td>Р Р°Р±РѕС‚Р°РµС‚</td></tr>
+        <tr><td><strong>PostgreSQL</strong> (РґР°РЅРЅС‹Рµ n8n + Р±РѕС‚)</td><td>VPS</td><td>~256 РњР‘ RAM</td><td>РЈСЃС‚Р°РЅРѕРІРёС‚СЊ</td></tr>
+        <tr><td><strong>Caddy/Nginx</strong> (reverse proxy + SSL)</td><td>VPS</td><td>~64 РњР‘ RAM</td><td>РќР°СЃС‚СЂРѕРёС‚СЊ</td></tr>
+    </table>
+
+    <div class="info">
+        <strong>РС‚РѕРіРѕ RAM:</strong> n8n (512) + Р±РѕС‚ (256) + PostgreSQL (256) + Caddy (64) = ~1,088 РњР‘. Р•СЃР»Рё VPS 2 Р“Р‘ вЂ” РѕСЃС‚Р°С‘С‚СЃСЏ ~900 РњР‘ Р·Р°РїР°СЃ. Р•СЃР»Рё 4 Р“Р‘ вЂ” РІРѕРѕР±С‰Рµ Р±РµР· РїСЂРѕР±Р»РµРј. Р•СЃР»Рё 1 Р“Р‘ вЂ” РЅСѓР¶РЅРѕ Р°РїРіСЂРµР№РґРёС‚СЊ VPS (~300в‚Ѕ/РјРµСЃ Р·Р° 2 Р“Р‘).
+    </div>
+
+    <h3>РЎС…РµРјР° РІР·Р°РёРјРѕРґРµР№СЃС‚РІРёСЏ</h3>
+    <div class="formula">
+        РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ/СЃРѕР±С‹С‚РёРµ в†’ n8n webhook в†’ workflow в†’ РґРµР№СЃС‚РІРёРµ<br><br>
+        Telegram-Р±РѕС‚ в†ђв†’ n8n в†ђв†’ Р’Рљ API<br>
+        РЎР°Р№С‚ (PHP) в†ђв†’ n8n в†ђв†’ Р”Р·РµРЅ API<br>
+        Google Calendar в†ђв†’ n8n в†ђв†’ Р®Kassa<br>
+        РЇРЅРґРµРєСЃ.РњРµС‚СЂРёРєР° в†ђв†’ n8n в†ђв†’ Email (Unisender)
+    </div>
+
+    <h2>3. РђРіРµРЅС‚С‹ (workflows) вЂ” РїРѕР»РЅС‹Р№ СЃРїРёСЃРѕРє РїРѕ С„Р°Р·Р°Рј</h2>
+
+    <h3><span class="phase-badge phase-1">Р¤Р°Р·Р° 1</span> РљСЂРёС‚РёС‡РµСЃРєРёРµ вЂ” РЅРµРґРµР»СЏ 1-2</h3>
+    <table>
+        <tr><th>#</th><th>РђРіРµРЅС‚</th><th>РўСЂРёРіРіРµСЂ</th><th>Р”РµР№СЃС‚РІРёРµ</th><th>Р¦РµРЅРЅРѕСЃС‚СЊ</th></tr>
+        <tr><td>1</td><td><strong>Р›РёРґ-РјР°СЂС€СЂСѓС‚РёР·Р°С‚РѕСЂ</strong></td><td>send-prereg.php в†’ webhook</td><td>РџР°СЂСЃРёС‚ РґР°РЅРЅС‹Рµ РїСЂРµРґР·Р°РїРёСЃРё в†’ РѕС‚РїСЂР°РІР»СЏРµС‚ РІ Telegram Р°РґРјРёРЅСѓ в†’ РґРѕР±Р°РІР»СЏРµС‚ РІ Google Sheet в†’ Р°РІС‚РѕРїРёСЃСЊРјРѕ Unisender В«РЎРїР°СЃРёР±Рѕ Р·Р° СЂРµРіРёСЃС‚СЂР°С†РёСЋВ»</td><td>0жµЃе¤± Р»РёРґРѕРІ. РљР°Р¶РґС‹Р№ Р»РёРґ = СѓРІРµРґРѕРјР»РµРЅРёРµ +и·џиї›</td></tr>
+        <tr><td>2</td><td><strong>Р‘РѕС‚ в†’ n8n РјРѕСЃС‚</strong></td><td>Telegram webhook</td><td>Р‘РѕС‚ РїРµСЂРµСЃС‹Р»Р°РµС‚ /ask РІРѕРїСЂРѕСЃС‹ в†’ n8n в†’ ChatGPT/Claude API в†’ РѕС‚РІРµС‚ РѕР±СЂР°С‚РЅРѕ РІ Р±РѕС‚Р°</td><td>AI-РѕС‚РІРµС‚С‹ Р±РµР· РєРѕРґРёРЅРіР° Р±РѕС‚Р°. РњРµРЅСЏРµРј РїСЂРѕРјРїС‚ РІ n8n вЂ” РЅРµ С‚СЂРѕРіР°РµРј РєРѕРґ</td></tr>
+        <tr><td>3</td><td><strong>Calendar sync</strong></td><td>РљРЅРѕРїРєР° РЅР° calendar.html</td><td>Webhook в†’ n8n в†’ СЃРѕР·РґР°С‘С‚ СЃРѕР±С‹С‚РёРµ Google Calendar С‡РµСЂРµР· API</td><td>Р—Р°РґР°С‡Рё РёР· РєР°Р»РµРЅРґР°СЂСЏ в†’ Google Р±РµР· СЂСѓС‡РЅРѕРіРѕ РІРІРѕРґР°</td></tr>
+    </table>
+
+    <h3><span class="phase-badge phase-2">Р¤Р°Р·Р° 2</span> РљРѕРЅС‚РµРЅС‚ + СЃРѕС†СЃРµС‚Рё вЂ” РјРµСЃСЏС† 2</h3>
+    <table>
+        <tr><th>#</th><th>РђРіРµРЅС‚</th><th>РўСЂРёРіРіРµСЂ</th><th>Р”РµР№СЃС‚РІРёРµ</th><th>Р¦РµРЅРЅРѕСЃС‚СЊ</th></tr>
+        <tr><td>4</td><td><strong>РљРѕРЅС‚РµРЅС‚-РїР°Р±Р»РёС€РµСЂ</strong></td><td>Webhook / Manual</td><td>1 С‚РµРєСЃС‚ в†’ n8n в†’ Р°РґР°РїС‚РёСЂСѓРµС‚ в†’ РїСѓР±Р»РёРєСѓРµС‚ РІ Р’Рљ + Р”Р·РµРЅ + Telegram + email. Р Р°Р·РЅС‹Рµ С„РѕСЂРјР°С‚С‹: РґР»РёРЅРЅР°СЏ СЃС‚Р°С‚СЊСЏ (Р”Р·РµРЅ), РєР°СЂСѓСЃРµР»СЊ (Р’Рљ), РєРѕСЂРѕС‚РєРёР№ РїРѕСЃС‚ (Telegram)</td><td>1 РёРґРµСЏ = 4 РїСѓР±Р»РёРєР°С†РёРё. РЎРµР№С‡Р°СЃ СЌС‚Рѕ 30 РјРёРЅ СЂСѓРєР°РјРё в†’ СЃС‚Р°РЅРµС‚ 2 РјРёРЅ</td></tr>
+        <tr><td>5</td><td><strong>Р’Рљ Р°РІС‚РѕРїРѕСЃС‚РµСЂ</strong></td><td>РљСЂРѕРЅ (РєР°Р¶РґС‹Р№ РґРµРЅСЊ 10:00)</td><td>РџСЂРѕРІРµСЂСЏРµС‚ РµСЃС‚СЊ Р»Рё Р·Р°РїР»Р°РЅРёСЂРѕРІР°РЅРЅС‹Р№ РєРѕРЅС‚РµРЅС‚ в†’ РїСѓР±Р»РёРєСѓРµС‚ РІ РіСЂСѓРїРїСѓ Р’Рљ. Р•СЃР»Рё РЅРµС‚ вЂ” РЅР°РїРѕРјРёРЅР°РµС‚ Р°РґРјРёРЅСѓ РІ Telegram</td><td>РќРµ РїСЂРѕРїСѓСЃРєР°РµРј РґРЅРё РїСѓР±Р»РёРєР°С†РёРё</td></tr>
+        <tr><td>6</td><td><strong>Р”Р·РµРЅ Р°РІС‚РѕРїРѕСЃС‚РµСЂ</strong></td><td>Webhook РѕС‚ РєРѕРЅС‚РµРЅС‚-РїР°Р±Р»РёС€РµСЂР°</td><td>РџСѓР±Р»РёРєСѓРµС‚ СЃС‚Р°С‚СЊСЋ РІ РЇРЅРґРµРєСЃ.Р”Р·РµРЅ С‡РµСЂРµР· API (РµСЃР»Рё РґРѕСЃС‚СѓРїРµРЅ) РёР»Рё РЅР°РїРѕРјРёРЅР°РµС‚ Р°РґРјРёРЅСѓ РѕРїСѓР±Р»РёРєРѕРІР°С‚СЊ РІСЂСѓС‡РЅСѓСЋ</td><td>Р”Р·РµРЅ = РѕСЃРЅРѕРІРЅРѕР№ РѕС…РІР°С‚ 40-70</td></tr>
+        <tr><td>7</td><td><strong>Telegram-СЂР°СЃСЃС‹Р»РєР°</strong></td><td>РљСЂРѕРЅ / Webhook</td><td>РћС‚РїСЂР°РІР»СЏРµС‚ СѓРїСЂР°Р¶РЅРµРЅРёРµ РґРЅСЏ, СЃРѕРІРµС‚, С†РёС‚Р°С‚Сѓ РІ РєР°РЅР°Р» @RenovaVia. РџРµСЂСЃРѕРЅР°Р»РёР·Р°С†РёСЏ РїРѕ СЂРѕР»Рё (РїР°С†РёРµРЅС‚/СЂРѕРґСЃС‚РІРµРЅРЅРёРє/РІСЂР°С‡)</td><td>РЈРґРµСЂР¶Р°РЅРёРµ РїРѕРґРїРёСЃС‡РёРєРѕРІ. 1 РїРѕСЃС‚/РґРµРЅСЊ = СЂРѕСЃС‚</td></tr>
+    </table>
+
+    <h3><span class="phase-badge phase-3">Р¤Р°Р·Р° 3</span> РњРѕРЅРёС‚РѕСЂРёРЅРі + Р°РЅР°Р»РёС‚РёРєР° вЂ” РјРµСЃСЏС† 3</h3>
+    <table>
+        <tr><th>#</th><th>РђРіРµРЅС‚</th><th>РўСЂРёРіРіРµСЂ</th><th>Р”РµР№СЃС‚РІРёРµ</th><th>Р¦РµРЅРЅРѕСЃС‚СЊ</th></tr>
+        <tr><td>8</td><td><strong>РњРµС‚СЂРёРєР° РґР°Р№РґР¶РµСЃС‚</strong></td><td>РљСЂРѕРЅ (РєР°Р¶РґС‹Р№ РїРѕРЅРµРґРµР»СЊРЅРёРє 9:00)</td><td>Р—Р°РїСЂР°С€РёРІР°РµС‚ РЇРЅРґРµРєСЃ.РњРµС‚СЂРёРєСѓ API в†’ С„РѕСЂРјРёСЂСѓРµС‚ РѕС‚С‡С‘С‚: РїРѕСЃРµС‚РёС‚РµР»Рё, РѕС‚РєР°Р·С‹, С‚РѕРї-СЃС‚СЂР°РЅРёС†С‹, РёСЃС‚РѕС‡РЅРёРєРё в†’ РѕС‚РїСЂР°РІР»СЏРµС‚ РІ Telegram Р°РґРјРёРЅСѓ</td><td>Р•Р¶РµРЅРµРґРµР»СЊРЅР°СЏ Р°РЅР°Р»РёС‚РёРєР° Р±РµР· РІС…РѕРґР° РІ РњРµС‚СЂРёРєСѓ</td></tr>
+        <tr><td>9</td><td><strong>SEO-РјРѕРЅРёС‚РѕСЂ</strong></td><td>РљСЂРѕРЅ (РєР°Р¶РґС‹Рµ 2 РЅРµРґРµР»Рё)</td><td>РџСЂРѕРІРµСЂСЏРµС‚ РїРѕР·РёС†РёРё СЃР°Р№С‚Р° РїРѕ РєР»СЋС‡РµРІС‹Рј Р·Р°РїСЂРѕСЃР°Рј (РЇРЅРґРµРєСЃ XML) в†’ РµСЃР»Рё СѓРїР°Р»Рё в†’ Р°Р»РµСЂС‚ Р°РґРјРёРЅСѓ</td><td>Р Р°РЅРЅРµРµ РѕР±РЅР°СЂСѓР¶РµРЅРёРµ РїСЂРѕР±Р»РµРј SEO</td></tr>
+        <tr><td>10</td><td><strong>РљРѕРЅРєСѓСЂРµРЅС‚-СЂР°РґР°СЂ</strong></td><td>РљСЂРѕРЅ (СЂР°Р· РІ РЅРµРґРµР»СЋ)</td><td>РџСЂРѕРІРµСЂСЏРµС‚ РІР°РєР°РЅСЃРёРё hh.ru (В«РЅРµРІСЂРѕР»РѕРі-РїСЂРѕРґР°РєС‚В», В«РјРµРґС‚РµС… СЂР°Р·СЂР°Р±РѕС‚С‡РёРєВ») + РЅРѕРІС‹Рµ РґРѕРјРµРЅС‹ РІ С‚РµРјР°С‚РёРєРµ в†’ Р°Р»РµСЂС‚ РµСЃР»Рё РєРѕРЅРєСѓСЂРµРЅС‚ Р°РєС‚РёРІРµРЅ</td><td>Р Р°РЅРЅРµРµ РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ РёР· Р±РёР·РЅРµСЃ-РїР»Р°РЅР°</td></tr>
+        <tr><td>11</td><td><strong>Uptime-РјРѕРЅРёС‚РѕСЂ</strong></td><td>РљСЂРѕРЅ (РєР°Р¶РґС‹Рµ 5 РјРёРЅ)</td><td>РџСЂРѕРІРµСЂСЏРµС‚ renovavia.ru + Р±РѕС‚ в†’ РµСЃР»Рё СѓРїР°Р» в†’ Р°Р»РµСЂС‚ РІ Telegram + Р»РѕРі РІ Google Sheet</td><td>0 РґР°СѓРЅС‚Р°Р№Рј Р±РµР· Р·Р°РјРµС‚РЅРѕСЃС‚Рё</td></tr>
+    </table>
+
+    <h3><span class="phase-badge phase-4">Р¤Р°Р·Р° 4</span> B2B + РјРѕРЅРµС‚РёР·Р°С†РёСЏ вЂ” РјРµСЃСЏС† 4+</h3>
+    <table>
+        <tr><th>#</th><th>РђРіРµРЅС‚</th><th>РўСЂРёРіРіРµСЂ</th><th>Р”РµР№СЃС‚РІРёРµ</th><th>Р¦РµРЅРЅРѕСЃС‚СЊ</th></tr>
+        <tr><td>12</td><td><strong>Р®Kassa webhook</strong></td><td>Р®Kassa СѓРІРµРґРѕРјР»РµРЅРёРµ</td><td>РћРїР»Р°С‚Р° в†’ n8n в†’ РїРѕРґС‚РІРµСЂР¶РґР°РµС‚ РїРѕРґРїРёСЃРєСѓ в†’ РѕС‚РїСЂР°РІР»СЏРµС‚ РґРѕСЃС‚СѓРї в†’ Р»РѕРі РІ Р‘Р” в†’ СѓРІРµРґРѕРјР»РµРЅРёРµ Р°РґРјРёРЅСѓ</td><td>РђРІС‚РѕРјР°С‚РёС‡РµСЃРєР°СЏ РѕР±СЂР°Р±РѕС‚РєР° РїР»Р°С‚РµР¶РµР№</td></tr>
+        <tr><td>13</td><td><strong>Р§СѓСЂРЅ-РїСЂРµРґРёРєС‚РѕСЂ</strong></td><td>РљСЂРѕРЅ (РєР°Р¶РґС‹Р№ РґРµРЅСЊ)</td><td>РђРЅР°Р»РёР·РёСЂСѓРµС‚ Р°РєС‚РёРІРЅРѕСЃС‚СЊ РїРѕРґРїРёСЃС‡РёРєР°: РЅРµС‚ РІС…РѕРґР° 7 РґРЅРµР№ в†’ РЅР°РїРѕРјРёРЅР°РЅРёРµ РІ Telegram/email. РќРµС‚ РІС…РѕРґР° 14 РґРЅРµР№ в†’ РїСЂРµРґР»РѕР¶РµРЅРёРµ СЃРєРёРґРєРё. РќРµС‚ 30 РґРЅРµР№ в†’ Р°Р»РµСЂС‚ Р°РґРјРёРЅСѓ</td><td>РЎРЅРёР¶РµРЅРёРµ РѕС‚С‚РѕРєР° РЅР° 15-20%</td></tr>
+        <tr><td>14</td><td><strong>B2B Р»РёРґ-РіРµРЅ</strong></td><td>Webhook / Manual</td><td>Р’РІРѕРґРёС€СЊ РЅР°Р·РІР°РЅРёРµ РєР»РёРЅРёРєРё в†’ n8n в†’ РёС‰РµС‚ РєРѕРЅС‚Р°РєС‚С‹ (РЎРєРѕР»РєРѕРІРѕ, 2Р“РРЎ, РЇРЅРґРµРєСЃ РљР°СЂС‚С‹) в†’ РіРµРЅРµСЂРёСЂСѓРµС‚ РїРёСЃСЊРјРѕ в†’ РѕС‚РїСЂР°РІР»СЏРµС‚ РёР»Рё СЃС‚Р°РІРёС‚ РІ РѕС‡РµСЂРµРґСЊ</td><td>1 РєР»РёРЅРёРєР° Р·Р° 10 РјРёРЅ РІРјРµСЃС‚Рѕ 60 РјРёРЅ СЂСѓС‡РЅРѕРіРѕ РїРѕРёСЃРєР°</td></tr>
+        <tr><td>15</td><td><strong>РћС‚С‡С‘С‚ РґР»СЏ СЂРѕРґСЃС‚РІРµРЅРЅРёРєР°</strong></td><td>РљСЂРѕРЅ (РєР°Р¶РґРѕРµ РІРѕСЃРєСЂРµСЃРµРЅСЊРµ)</td><td>РЎРѕР±РёСЂР°РµС‚ РґР°РЅРЅС‹Рµ РїР°С†РёРµРЅС‚Р° Р·Р° РЅРµРґРµР»СЋ в†’ С„РѕСЂРјРёСЂСѓРµС‚ email РѕС‚С‡С‘С‚ в†’ РѕС‚РїСЂР°РІР»СЏРµС‚ СЂРѕРґСЃС‚РІРµРЅРЅРёРєСѓ (С‚Р°СЂРёС„ В«РџРѕРґРґРµСЂР¶РєР°+Р РѕРґСЃС‚РІРµРЅРЅРёРєВ»)</td><td>РљР»СЋС‡РµРІР°СЏ С„РёС‡Р° С‚Р°СЂРёС„Р° 290в‚Ѕ/РјРµСЃ</td></tr>
+        <tr><td>16</td><td><strong>РўСЂРµРєРµСЂ-Р°РіРµРЅС‚</strong></td><td>Google Fit / Huawei webhook</td><td>Р”Р°РЅРЅС‹Рµ С‚СЂРµРєРµСЂР° в†’ n8n в†’ РїСЂР°РІРёР»Р° Р°РІС‚РѕРєРѕСЂСЂРµРєС‚РёСЂРѕРІРєРё в†’ РѕР±РЅРѕРІР»СЏРµС‚ РїСЂРѕРіСЂР°РјРјСѓ в†’ СѓРІРµРґРѕРјР»СЏРµС‚ РїР°С†РёРµРЅС‚Р°</td><td>РќРѕСѓС…Р°Сѓ РёР· Р±РёР·РЅРµСЃ-РїР»Р°РЅР° (СЂР°Р·РґРµР» 18)</td></tr>
+        <tr><td>17</td><td><strong>CPAP-РјРѕРЅРёС‚РѕСЂ</strong> (РѕРїС†.)</td><td>Webhook РѕС‚ CPAP СѓСЃС‚СЂРѕР№СЃС‚РІР°</td><td>Р”Р°РЅРЅС‹Рµ СЃРЅР° в†’ n8n в†’ РµСЃР»Рё AHI >5 в†’ СЂРµРєРѕРјРµРЅРґР°С†РёСЏ РІСЂР°С‡Сѓ</td><td>HealthTech С†РµРЅРЅРѕСЃС‚СЊ РґР»СЏ Р”РњРЎ</td></tr>
+        <tr><td>18</td><td><strong>РђРґР°РїС‚Р°С†РёСЏ Р¶РёР»СЊСЏ - РѕСЂРґРµСЂ</strong></td><td>Р¤РѕСЂРјР° РЅР° СЃР°Р№С‚Рµ</td><td>Р—Р°СЏРІРєР° РЅР° Р°РґР°РїС‚Р°С†РёСЋ в†’ n8n в†’ СЂР°СЃС‡С‘С‚ СЃС‚РѕРёРјРѕСЃС‚Рё в†’ РѕС‚РїСЂР°РІР»СЏРµС‚ РїРѕРґСЂСЏРґС‡РёРєР°Рј + Р°РґРјРёРЅСѓ в†’ СЃРѕР·РґР°С‘С‚ Р·Р°РґР°С‡Сѓ РІ Google Calendar</td><td>РђРІС‚РѕРјР°С‚РёР·Р°С†РёСЏ РЅРѕРІРѕРіРѕ СЃРµСЂРІРёСЃР°</td></tr>
+        <tr><td>19</td><td><strong>Р”РњРЎ РїРµСЂ-Р°СѓС‚РєРѕРј</strong></td><td>РљСЂРѕРЅ (СЂР°Р· РІ РјРµСЃСЏС†)</td><td>РЎРѕР±РёСЂР°РµС‚ РґР°РЅРЅС‹Рµ С‚СЂРµРєРµСЂР° + С€РєР°Р»С‹ РїР°С†РёРµРЅС‚РѕРІ Р”РњРЎ в†’ С„РѕСЂРјРёСЂСѓРµС‚ РѕС‚С‡С‘С‚ РґР»СЏ СЃС‚СЂР°С…РѕРІС‰РёРєР° в†’ РѕС‚РїСЂР°РІР»СЏРµС‚</td><td>Per outcome РѕРїР»Р°С‚Р° РѕС‚ Р”РњРЎ</td></tr>
+        <tr><td>20</td><td><strong>Р‘Р»Р°РіРѕС‚РІРѕСЂРёС‚РµР»СЊРЅРѕСЃС‚СЊ РѕС‚С‡С‘С‚</strong></td><td>РљСЂРѕРЅ (1-Рµ С‡РёСЃР»Рѕ РєР°Р¶РґРѕРіРѕ РјРµСЃСЏС†Р°)</td><td>Р Р°СЃСЃС‡РёС‚С‹РІР°РµС‚ 5-10% РѕС‚ РІС‹СЂСѓС‡РєРё в†’ С„РѕСЂРјРёСЂСѓРµС‚ РѕС‚С‡С‘С‚ С„РѕРЅРґР° В«Р”РµС‚СЏРјВ» в†’ РїСѓР±Р»РёРєСѓРµС‚ РЅР° СЃР°Р№С‚Рµ + РѕС‚РїСЂР°РІР»СЏРµС‚ РІ Telegram</td><td>РџСЂРѕР·СЂР°С‡РЅРѕСЃС‚СЊ = РґРѕРІРµСЂРёРµ</td></tr>
+    </table>
+</div>
+
+<div class="page">
+    <h2>4. РџРѕС€Р°РіРѕРІС‹Р№ РїР»Р°РЅ СѓСЃС‚Р°РЅРѕРІРєРё n8n РЅР° VPS</h2>
+
+    <h3>РЁР°Рі 1: РџСЂРѕРІРµСЂРєР° VPS (5 РјРёРЅ)</h3>
+    <div class="formula">
+        ssh root@[VPS-IP]<br>
+        free -h &nbsp;&nbsp;&nbsp;# RAM: РЅСѓР¶РЅРѕ в‰Ґ2 Р“Р‘<br>
+        df -h / &nbsp;&nbsp;&nbsp;# Р”РёСЃРє: РЅСѓР¶РЅРѕ в‰Ґ5 Р“Р‘ СЃРІРѕР±РѕРґРЅРѕ<br>
+        nproc &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# CPU: в‰Ґ2 СЏРґСЂР°<br>
+        docker --version &nbsp;# Р•СЃР»Рё РЅРµС‚ вЂ” СѓСЃС‚Р°РЅРѕРІРёРј
+    </div>
+
+    <h3>РЁР°Рі 2: РЈСЃС‚Р°РЅРѕРІРєР° Docker (РµСЃР»Рё РЅРµС‚) (10 РјРёРЅ)</h3>
+    <div class="formula">
+        curl -fsSL https://get.docker.com -o get-docker.sh<br>
+        sh get-docker.sh<br>
+        systemctl enable docker<br>
+        docker --version
+    </div>
+
+    <h3>РЁР°Рі 3: РЈСЃС‚Р°РЅРѕРІРєР° n8n С‡РµСЂРµР· Docker (10 РјРёРЅ)</h3>
+    <div class="formula">
+        mkdir -p /opt/n8n/data<br>
+        docker run -d \<br>
+        &nbsp;&nbsp;--name n8n \<br>
+        &nbsp;&nbsp;--restart unless-stopped \<br>
+        &nbsp;&nbsp;-p 5678:5678 \<br>
+        &nbsp;&nbsp;-e N8N_BASIC_AUTH_ACTIVE=true \<br>
+        &nbsp;&nbsp;-e N8N_BASIC_AUTH_USER=renovavia \<br>
+        &nbsp;&nbsp;-e N8N_BASIC_AUTH_PASSWORD=[STRONG_PASSWORD] \<br>
+        &nbsp;&nbsp;-e N8N_HOST=n8n.renovavia.ru \<br>
+        &nbsp;&nbsp;-e N8N_PROTOCOL=https \<br>
+        &nbsp;&nbsp;-e GENERIC_TIMEZONE=Europe/Moscow \<br>
+        &nbsp;&nbsp;-v /opt/n8n/data:/home/node/.n8n \<br>
+        &nbsp;&nbsp;n8nio/n8n
+    </div>
+
+    <h3>РЁР°Рі 4: Reverse proxy + SSL (15 РјРёРЅ)</h3>
+    <div class="formula">
+        # Р’Р°СЂРёР°РЅС‚ A: Caddy (Р°РІС‚Рѕ-SSL, РїСЂРѕС‰Рµ)<br>
+        docker run -d --name caddy --restart unless-stopped \<br>
+        &nbsp;&nbsp;-p 80:80 -p 443:443 \<br>
+        &nbsp;&nbsp;-v /opt/caddy/Caddyfile:/etc/caddy/Caddyfile \<br>
+        &nbsp;&nbsp;caddy:2<br><br>
+        # Caddyfile:<br>
+        n8n.renovavia.ru {<br>
+        &nbsp;&nbsp;reverse_proxy n8n:5678<br>
+        }
+    </div>
+    <p style="font-size:9pt;color:#999">DNS: РґРѕР±Р°РІРёС‚СЊ A-Р·Р°РїРёСЃСЊ n8n.renovavia.ru в†’ [VPS-IP] РІ Cloudflare/Timeweb</p>
+
+    <h3>РЁР°Рі 5: PostgreSQL РґР»СЏ n8n (10 РјРёРЅ)</h3>
+    <div class="formula">
+        docker run -d --name n8n-db --restart unless-stopped \<br>
+        &nbsp;&nbsp;-e POSTGRES_USER=n8n \<br>
+        &nbsp;&nbsp;-e POSTGRES_PASSWORD=[DB_PASSWORD] \<br>
+        &nbsp;&nbsp;-e POSTGRES_DB=n8n \<br>
+        &nbsp;&nbsp;-v /opt/n8n/pgdata:/var/lib/postgresql/data \<br>
+        &nbsp;&nbsp;postgres:16-alpine
+    </div>
+
+    <h3>РЁР°Рі 6: Docker Compose (С„РёРЅР°Р»СЊРЅР°СЏ РєРѕРЅС„РёРіСѓСЂР°С†РёСЏ) (5 РјРёРЅ)</h3>
+    <div class="formula">
+        # /opt/n8n/docker-compose.yml<br>
+        version: "3.8"<br>
+        services:<br>
+        &nbsp;&nbsp;n8n:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;image: n8nio/n8n<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;restart: unless-stopped<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;ports: ["5678:5678"]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;environment:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DB_TYPE=postgresdb<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DB_POSTGRESDB_HOST=n8n-db<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DB_POSTGRESDB_USER=n8n<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DB_POSTGRESDB_PASSWORD=[DB_PASSWORD]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DB_POSTGRESDB_DATABASE=n8n<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- N8N_BASIC_AUTH_ACTIVE=true<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- N8N_BASIC_AUTH_USER=renovavia<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- N8N_BASIC_AUTH_PASSWORD=[STRONG_PASSWORD]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- GENERIC_TIMEZONE=Europe/Moscow<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;volumes:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- /opt/n8n/data:/home/node/.n8n<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;depends_on: [n8n-db]<br>
+        &nbsp;&nbsp;n8n-db:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;image: postgres:16-alpine<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;restart: unless-stopped<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;environment:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- POSTGRES_USER=n8n<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- POSTGRES_PASSWORD=[DB_PASSWORD]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- POSTGRES_DB=n8n<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;volumes:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- /opt/n8n/pgdata:/var/lib/postgresql/data<br><br>
+        # Р—Р°РїСѓСЃРє:<br>
+        cd /opt/n8n && docker compose up -d
+    </div>
+
+    <h3>РЁР°Рі 7: РќР°СЃС‚СЂРѕР№РєР° Р±РµР·РѕРїР°СЃРЅРѕСЃС‚Рё (10 РјРёРЅ)</h3>
+    <ul>
+        <li>.htaccess РЅР° РѕСЃРЅРѕРІРЅРѕРј С…РѕСЃС‚РёРЅРіРµ: РґРѕР±Р°РІРёС‚СЊ RewriteRule РґР»СЏ webhook РїСѓС‚РµР№</li>
+        <li>n8n РґРѕСЃС‚СѓРїРµРЅ С‚РѕР»СЊРєРѕ РїРѕ РїР°СЂРѕР»СЋ (N8N_BASIC_AUTH)</li>
+        <li>Р’СЃРµ webhook URLs = СЃ СЃРµРєСЂРµС‚РЅС‹Рј С‚РѕРєРµРЅРѕРј: <code>https://n8n.renovavia.ru/webhook/abc123-secret</code></li>
+        <li>Р¤Р°Р№СЂРІРѕР»: РѕС‚РєСЂС‹С‚СЊ С‚РѕР»СЊРєРѕ 80, 443, 5678 (n8n UI вЂ” Р·Р°РєСЂС‹С‚СЊ РёР·РІРЅРµ, С‚РѕР»СЊРєРѕ С‡РµСЂРµР· reverse proxy)</li>
+    </ul>
+
+    <div class="success">
+        <strong>РС‚РѕРіРѕ СѓСЃС‚Р°РЅРѕРІРєР°:</strong> 45-60 РјРёРЅСѓС‚. 0в‚Ѕ. n8n СЂР°Р±РѕС‚Р°РµС‚ РЅР° https://n8n.renovavia.ru СЃ Р°РІС‚РѕРЎРЎР›.
+    </div>
+</div>
+
+<div class="page">
+    <h2>5. Workflow #1: Р›РёРґ-РјР°СЂС€СЂСѓС‚РёР·Р°С‚РѕСЂ (РґРµС‚Р°Р»СЊРЅР°СЏ СЃС…РµРјР°)</h2>
+
+    <p>Р­С‚Рѕ РїРµСЂРІС‹Р№ Р°РіРµРЅС‚ вЂ” СЃР°РјС‹Р№ РІР°Р¶РЅС‹Р№. РљР°Р¶РґС‹Р№ Р»РёРґ = РїРѕС‚РµРЅС†РёР°Р»СЊРЅС‹Рµ 190-290в‚Ѕ/РјРµСЃ РёР»Рё 30,000в‚Ѕ/РјРµСЃ (B2B). РќРё РѕРґРёРЅ Р»РёРґ РЅРµ РґРѕР»Р¶РµРЅ РїРѕС‚РµСЂСЏС‚СЊСЃСЏ.</p>
+
+    <h3>РЎС…РµРјР° workflow</h3>
+    <table>
+        <tr><th>Node</th><th>РўРёРї</th><th>Р§С‚Рѕ РґРµР»Р°РµС‚</th></tr>
+        <tr><td>1. Webhook</td><td>Webhook Trigger</td><td>РџСЂРёРЅРёРјР°РµС‚ POST РѕС‚ send-prereg.php (name, phone, email, role, date, honeypot)</td></tr>
+        <tr><td>2. Validate</td><td>IF node</td><td>РџСЂРѕРІРµСЂСЏРµС‚ honeypot РїСѓСЃС‚ в†’ РїСЂРѕРґРѕР»Р¶Р°РµРј. РќРµ РїСѓСЃС‚ в†’ СЃРїР°Рј, РёРіРЅРѕСЂРёСЂСѓРµРј</td></tr>
+        <tr><td>3. Parse</td><td>Set node</td><td>РР·РІР»РµРєР°РµС‚: name, phone, email, role (patient/relative/doctor), date</td></tr>
+        <tr><td>4. Route</td><td>Switch node</td><td>role=patient в†’ РІРµС‚РєР° A. role=doctor в†’ РІРµС‚РєР° B. role=relative в†’ РІРµС‚РєР° C</td></tr>
+        <tr><td>5a. Telegram admin</td><td>Telegram node</td><td>РћС‚РїСЂР°РІР»СЏРµС‚ Р°РґРјРёРЅСѓ: В«РќРѕРІР°СЏ РїСЂРµРґР·Р°РїРёСЃСЊ: [name] [role] [phone]В»</td></tr>
+        <tr><td>5b. Google Sheet</td><td>Google Sheets node</td><td>Р”РѕР±Р°РІР»СЏРµС‚ СЃС‚СЂРѕРєСѓ: РґР°С‚Р°, РёРјСЏ, СЂРѕР»СЊ, С‚РµР»РµС„РѕРЅ, email, СЃС‚Р°С‚СѓСЃ В«РЅРѕРІС‹Р№В»</td></tr>
+        <tr><td>5c. Email welcome</td><td>HTTP Request (Unisender)</td><td>РћС‚РїСЂР°РІР»СЏРµС‚ РїСЂРёРІРµС‚СЃС‚РІРµРЅРЅРѕРµ РїРёСЃСЊРјРѕ С‡РµСЂРµР· Unisender API</td></tr>
+        <tr><td>6. Follow-up</td><td>Wait + Telegram</td><td>Р§РµСЂРµР· 24 С‡Р°СЃР° вЂ” РЅР°РїРѕРјРёРЅР°РµС‚ Р°РґРјРёРЅСѓ: В«РџРѕР·РІРѕРЅРёС‚Рµ [name] [phone] вЂ” РїСЂРµРґР·Р°РїРёСЃСЊ 2 РґРЅСЏ РЅР°Р·Р°РґВ»</td></tr>
+        <tr><td>7. Weekly digest</td><td>Aggregate</td><td>РљР°Р¶РґС‹Р№ РїРѕРЅРµРґРµР»СЊРЅРёРє вЂ” СЃРІРѕРґРєР°: В«РќР° СЌС‚РѕР№ РЅРµРґРµР»Рµ: X Р»РёРґРѕРІ. Y РЅРµ РѕР±СЂР°Р±РѕС‚Р°РЅРѕВ»</td></tr>
+    </table>
+
+    <h3>РРЅС‚РµРіСЂР°С†РёСЏ СЃ СЃР°Р№С‚РѕРј</h3>
+    <div class="formula">
+        # send-prereg.php вЂ” РґРѕР±Р°РІРёС‚СЊ РїРѕСЃР»Рµ СѓСЃРїРµС€РЅРѕР№ Р·Р°РїРёСЃРё:<br>
+        $n8n_webhook = 'https://n8n.renovavia.ru/webhook/LEAD-SECRET-TOKEN';<br>
+        $payload = json_encode([<br>
+        &nbsp;&nbsp;'name' => $name,<br>
+        &nbsp;&nbsp;'phone' => $phone,<br>
+        &nbsp;&nbsp;'email' => $email,<br>
+        &nbsp;&nbsp;'role' => $role,<br>
+        &nbsp;&nbsp;'date' => $date<br>
+        ]);<br>
+        $ch = curl_init($n8n_webhook);<br>
+        curl_setopt($ch, CURLOPT_POST, 1);<br>
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);<br>
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);<br>
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);<br>
+        curl_setopt($ch, CURLOPT_TIMEOUT, 5);<br>
+        curl_exec($ch);<br>
+        curl_close($ch);
+    </div>
+
+    <h2>6. Workflow #2: Р‘РѕС‚ в†’ AI РјРѕСЃС‚</h2>
+
+    <table>
+        <tr><th>Node</th><th>РўРёРї</th><th>Р§С‚Рѕ РґРµР»Р°РµС‚</th></tr>
+        <tr><td>1. Webhook</td><td>Webhook Trigger</td><td>Р‘РѕС‚ РѕС‚РїСЂР°РІР»СЏРµС‚ РІРѕРїСЂРѕСЃ РІ n8n: {user_id, question, role}</td></tr>
+        <tr><td>2. Classify</td><td>OpenAI/Claude node</td><td>РљР»Р°СЃСЃРёС„РёС†РёСЂСѓРµС‚: exercise / info / emergency / general. РџСЂРѕРјРїС‚: В«РўС‹ РїРѕРјРѕС‰РЅРёРє РґР»СЏ РїР°С†РёРµРЅС‚РѕРІ РїРѕСЃР»Рµ РёРЅСЃСѓР»СЊС‚Р°...В»</td></tr>
+        <tr><td>3a. Exercise</td><td>HTTP Request</td><td>РС‰РµС‚ СѓРїСЂР°Р¶РЅРµРЅРёРµ РІ Р±Р°Р·Рµ в†’ С„РѕСЂРјРёСЂСѓРµС‚ РѕС‚РІРµС‚ СЃ РІРёРґРµРѕ/С‚РµРєСЃС‚РѕРј</td></tr>
+        <tr><td>3b. Emergency</td><td>Telegram node</td><td>РќРµРјРµРґР»РµРЅРЅРѕРµ СЃРѕРѕР±С‰РµРЅРёРµ Р°РґРјРёРЅСѓ: В«РџР°С†РёРµРЅС‚ [id] СЃРѕРѕР±С‰РёР» Рѕ [emergency]В»</td></tr>
+        <tr><td>3c. Info</td><td>OpenAI node</td><td>Р“РµРЅРµСЂРёСЂСѓРµС‚ РѕС‚РІРµС‚ РЅР° РѕСЃРЅРѕРІРµ Р±Р°Р·С‹ Р·РЅР°РЅРёР№ (СЃС‚Р°С‚СЊРё СЃР°Р№С‚Р°)</td></tr>
+        <tr><td>4. Respond</td><td>HTTP Request</td><td>РћС‚РїСЂР°РІР»СЏРµС‚ РѕС‚РІРµС‚ РѕР±СЂР°С‚РЅРѕ РІ Р±РѕС‚Р° С‡РµСЂРµР· Telegram Bot API</td></tr>
+        <tr><td>5. Log</td><td>PostgreSQL</td><td>РЎРѕС…СЂР°РЅСЏРµС‚: user_id, question, category, answer, timestamp</td></tr>
+    </table>
+
+    <div class="info">
+        <strong>РџСЂРµРёРјСѓС‰РµСЃС‚РІРѕ:</strong> РњРµРЅСЏРµРј РїСЂРѕРјРїС‚ AI РІ n8n вЂ” РЅРµ С‚СЂРѕРіР°РµРј РєРѕРґ Р±РѕС‚Р°. РњРµРЅСЏРµРј РїСЂРѕРІР°Р№РґРµСЂР° (Claude в†’ YandexGPT) вЂ” РѕРґРЅР° РЅР°СЃС‚СЂРѕР№РєР° РІ n8n. Р‘РѕС‚ РѕСЃС‚Р°С‘С‚СЃСЏ РїСЂРѕСЃС‚С‹Рј Python, n8n = РјРѕР·РіРё.
+    </div>
+
+    <h2>7. Workflow #3: РљРѕРЅС‚РµРЅС‚-РїР°Р±Р»РёС€РµСЂ</h2>
+
+    <table>
+        <tr><th>Node</th><th>РўРёРї</th><th>Р§С‚Рѕ РґРµР»Р°РµС‚</th></tr>
+        <tr><td>1. Webhook</td><td>Webhook Trigger</td><td>РџРѕР»СѓС‡Р°РµС‚: {title, text_full, category}</td></tr>
+        <tr><td>2. Split</td><td>Set node</td><td>Р Р°Р·РґРµР»СЏРµС‚: text_full в†’ text_dzen (1500 СЃР»РѕРІ), text_vk (РєР°СЂСѓСЃРµР»СЊ 6 СЃР»Р°Р№РґРѕРІ), text_tg (500 СЃР»РѕРІ), text_email (1 Р°Р±Р·Р°С†)</td></tr>
+        <tr><td>3a. VK</td><td>HTTP Request</td><td>РџСѓР±Р»РёРєСѓРµС‚ РєР°СЂСѓСЃРµР»СЊ С‡РµСЂРµР· VK API (wall.post СЃ attachments)</td></tr>
+        <tr><td>3b. Telegram</td><td>Telegram node</td><td>РџСѓР±Р»РёРєСѓРµС‚ РєРѕСЂРѕС‚РєРёР№ РїРѕСЃС‚ РІ @RenovaVia</td></tr>
+        <tr><td>3c. Email</td><td>HTTP Request</td><td>Unisender: СЂР°СЃСЃС‹Р»РєР° В«РЎС‚Р°С‚СЊСЏ РЅРµРґРµР»РёВ»</td></tr>
+        <tr><td>3d. Dzen</td><td>HTTP Request / Manual</td><td>РџСѓР±Р»РёРєСѓРµС‚ С‡РµСЂРµР· Р”Р·РµРЅ API (РµСЃР»Рё РґРѕСЃС‚СѓРїРµРЅ) РёР»Рё РѕС‚РїСЂР°РІР»СЏРµС‚ Р°РґРјРёРЅСѓ С‚РµРєСЃС‚ РґР»СЏ СЂСѓС‡РЅРѕР№ РїСѓР±Р»РёРєР°С†РёРё</td></tr>
+        <tr><td>4. Analytics</td><td>Wait + Aggregate</td><td>Р§РµСЂРµР· 24 С‡Р°СЃР°: Р·Р°РїСЂР°С€РёРІР°РµС‚ РїСЂРѕСЃРјРѕС‚СЂС‹/Р»Р°Р№РєРё РёР· Р’Рљ + Telegram в†’ Р»РѕРі РІ Google Sheet</td></tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Р РµР·СѓР»СЊС‚Р°С‚:</strong> 1 С‚РµРєСЃС‚ = 4 РїСѓР±Р»РёРєР°С†РёРё Р·Р° 2 РјРёРЅСѓС‚С‹ (РІРјРµСЃС‚Рѕ 30 РјРёРЅСѓС‚ РІСЂСѓС‡РЅСѓСЋ). Р­РєРѕРЅРѕРјРёСЏ: 28 РјРёРЅ Г— 4 СЃС‚Р°С‚СЊРё/РјРµСЃ Г— 12 РјРµСЃ = 22 С‡Р°СЃР°/РіРѕРґ. 22 С‡Р°СЃР° = 3 СЂР°Р±РѕС‡РёС… РґРЅСЏ = РјРѕР¶РЅРѕ РїРѕС‚СЂР°С‚РёС‚СЊ РЅР° РїСЂРѕРґР°Р¶Рё.
+    </div>
+</div>
+
+<div class="page">
+    <h2>8. РРЅС‚РµРіСЂР°С†РёСЏ n8n СЃ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёРј Р±РѕС‚РѕРј</h2>
+
+    <p>Р‘РѕС‚ РЅР° Python (aiogram) СѓР¶Рµ СЂР°Р±РѕС‚Р°РµС‚. n8n РќР• Р·Р°РјРµРЅСЏРµС‚ Р±РѕС‚Р° вЂ” РѕРЅРё СЂР°Р±РѕС‚Р°СЋС‚ РІРјРµСЃС‚Рµ.</p>
+
+    <table>
+        <tr><th>Р¤СѓРЅРєС†РёСЏ</th><th>Р“РґРµ СЂР°Р±РѕС‚Р°РµС‚</th><th>РџРѕС‡РµРјСѓ</th></tr>
+        <tr><td>Р‘Р°Р·РѕРІС‹Рµ РѕС‚РІРµС‚С‹ (14 РєР°С‚РµРіРѕСЂРёР№ + fuzzy)</td><td><strong>Р‘РѕС‚ (Python)</strong></td><td>Р‘С‹СЃС‚СЂРѕ, Р»РѕРєР°Р»СЊРЅРѕ, 0 Р·Р°РґРµСЂР¶РєРё. РЎР»РѕРІР°СЂСЊ = РІ РїР°РјСЏС‚Рё</td></tr>
+        <tr><td>Emergency detection</td><td><strong>Р‘РѕС‚ (Python)</strong></td><td>РљСЂРёС‚РёС‡РЅРѕ вЂ” РјРіРЅРѕРІРµРЅРЅР°СЏ СЂРµР°РєС†РёСЏ, РЅРµР»СЊР·СЏ Р¶РґР°С‚СЊ API</td></tr>
+        <tr><td>AI-РѕС‚РІРµС‚С‹ (СЃР»РѕР¶РЅС‹Рµ РІРѕРїСЂРѕСЃС‹)</td><td><strong>n8n в†’ Claude/GPT</strong></td><td>РњРµРЅСЏРµРј РїСЂРѕРјРїС‚/РїСЂРѕРІР°Р№РґРµСЂР° Р±РµР· РєРѕРґР°. Р”РµС€РµРІР»Рµ С‡РµРј РІСЃС‚СЂРѕРёС‚СЊ РІ Р±РѕС‚Р°</td></tr>
+        <tr><td>Р Р°СЃСЃС‹Р»РєРё, РЅР°РїРѕРјРёРЅР°РЅРёСЏ</td><td><strong>n8n</strong></td><td>РљСЂРѕРЅ + СѓСЃР»РѕРІРёСЏ + С‚Р°Р№РјРµСЂС‹ вЂ” РЅР°С‚РёРІРЅРѕ РІ n8n</td></tr>
+        <tr><td>РђРЅР°Р»РёС‚РёРєР°, РѕС‚С‡С‘С‚С‹</td><td><strong>n8n</strong></td><td>РђРіСЂРµРіР°С†РёСЏ РёР· РЅРµСЃРєРѕР»СЊРєРёС… РёСЃС‚РѕС‡РЅРёРєРѕРІ</td></tr>
+        <tr><td>РћРїР»Р°С‚Р° (Р®Kassa)</td><td><strong>n8n</strong></td><td>Webhook РѕС‚ Р®Kassa в†’ workflow в†’ Р°РєС‚РёРІР°С†РёСЏ РїРѕРґРїРёСЃРєРё</td></tr>
+        <tr><td>РўСЂРµРєРµСЂ РґР°РЅРЅС‹С…</td><td><strong>n8n</strong></td><td>Google Fit API в†’ РїСЂР°РІРёР»Р° в†’ РѕР±РЅРѕРІР»РµРЅРёРµ РїСЂРѕРіСЂР°РјРјС‹</td></tr>
+    </table>
+
+    <h3>РљР°Рє Р±РѕС‚ Рё n8n РѕР±С‰Р°СЋС‚СЃСЏ</h3>
+    <div class="formula">
+        Р‘РѕС‚ в†’ n8n: HTTP POST РЅР° webhook URL<br>
+        n8n в†’ Р‘РѕС‚: Telegram Bot API (send_message, answer_callback_query)<br><br>
+        # РџСЂРёРјРµСЂ РІ Р±РѕС‚Рµ (handlers/chat_agent.py):<br>
+        import aiohttp<br>
+        async def ask_n8n(user_id, question, role):<br>
+        &nbsp;&nbsp;async with aiohttp.ClientSession() as session:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;await session.post(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'https://n8n.renovavia.ru/webhook/BOT-SECRET',<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;json={'user_id': user_id, 'question': question, 'role': role}<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;)
+    </div>
+
+    <h2>9. Р‘РµР·РѕРїР°СЃРЅРѕСЃС‚СЊ n8n (152-Р¤Р— РєРѕРјРїР»Р°РµРЅСЃ)</h2>
+
+    <table>
+        <tr><th>РўСЂРµР±РѕРІР°РЅРёРµ</th><th>РљР°Рє СЂРµС€Р°РµРј РІ n8n</th></tr>
+        <tr><td>Р”Р°РЅРЅС‹Рµ РІ Р Р¤</td><td>n8n РЅР° VPS РІ Р Р¤ ([VPS-IP], Timeweb). Р’СЃРµ РґР°РЅРЅС‹Рµ workflow + Р»РѕРіРё = РЅР° РґРёСЃРєРµ РІ Р Р¤</td></tr>
+        <tr><td>РЁРёС„СЂРѕРІР°РЅРёРµ</td><td>HTTPS (Caddy auto-SSL). Credentials Р·Р°С€РёС„СЂРѕРІР°РЅС‹ n8n (AES-256)</td></tr>
+        <tr><td>Р”РѕСЃС‚СѓРї</td><td>Basic auth + IP whitelist (С‚РѕР»СЊРєРѕ РѕС„РёСЃ/РґРѕРј Р°РґРјРёРЅР°)</td></tr>
+        <tr><td>Webhook Р±РµР·РѕРїР°СЃРЅРѕСЃС‚СЊ</td><td>РљР°Р¶РґС‹Р№ webhook = СЃРµРєСЂРµС‚РЅС‹Р№ С‚РѕРєРµРЅ РІ URL. РЈРіР°РґР°С‚СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ</td></tr>
+        <tr><td>Р›РѕРіРёСЂРѕРІР°РЅРёРµ</td><td>Р’СЃРµ execution Р»РѕРіРё РІ n8n UI. Audit trail = РєС‚Рѕ Р·Р°РїСѓСЃС‚РёР», РєРѕРіРґР°, С‡С‚Рѕ СЃРґРµР»Р°Р»</td></tr>
+        <tr><td>Р‘СЌРєР°РїС‹</td><td>Daily: docker exec n8n-db pg_dump в†’ /opt/n8n/backups/. Р РѕС‚Р°С†РёСЏ 7 РґРЅРµР№</td></tr>
+        <tr><td>AI РґР°РЅРЅС‹Рµ</td><td>РџСЂРѕРјРїС‚С‹ Рє Claude/GPT = С‡РµСЂРµР· API. Р”Р°РЅРЅС‹Рµ РќР• С…СЂР°РЅСЏС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂР°С… AI РїСЂРѕРІР°Р№РґРµСЂР° РґРѕР»СЊС€Рµ СЃРµСЃСЃРёРё (РїРѕР»РёС‚РёРєР° OpenAI/Anthropic). РџСЂРё РїРµСЂРµС…РѕРґРµ РЅР° YandexGPT вЂ” РґР°РЅРЅС‹Рµ РІ Р Р¤</td></tr>
+    </table>
+
+    <h2>10. РЎС‚РѕРёРјРѕСЃС‚СЊ Рё ROI</h2>
+
+    <table>
+        <tr><th>РЎС‚Р°С‚СЊСЏ</th><th>РЎС‚РѕРёРјРѕСЃС‚СЊ</th><th>РџСЂРёРјРµС‡Р°РЅРёРµ</th></tr>
+        <tr><td>n8n Р»РёС†РµРЅР·РёСЏ</td><td><strong>0в‚Ѕ</strong></td><td>Self-hosted = Р±РµСЃРїР»Р°С‚РЅС‹Р№</td></tr>
+        <tr><td>Docker + PostgreSQL</td><td><strong>0в‚Ѕ</strong></td><td>Open source</td></tr>
+        <tr><td>Caddy (reverse proxy + SSL)</td><td><strong>0в‚Ѕ</strong></td><td>Open source</td></tr>
+        <tr><td>Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Р№ RAM (РµСЃР»Рё VPS 1 Р“Р‘)</td><td>0-300в‚Ѕ/РјРµСЃ</td><td>РђРїРіСЂРµР№Рґ VPS РµСЃР»Рё РЅСѓР¶РЅРѕ</td></tr>
+        <tr><td>Р”РѕРјРµРЅ n8n.renovavia.ru</td><td><strong>0в‚Ѕ</strong></td><td>РЎСѓР±РґРѕРјРµРЅ renovavia.ru</td></tr>
+        <tr><td>AI API (Claude/GPT) вЂ” РїРµСЂРІРѕРµ РІСЂРµРјСЏ</td><td>500-2,000в‚Ѕ/РјРµСЃ</td><td>~100 Р·Р°РїСЂРѕСЃРѕРІ/РґРµРЅСЊ Г— $0.01. РџРѕР·Р¶Рµ в†’ YandexGPT (РґРµС€РµРІР»Рµ, РІ Р Р¤)</td></tr>
+        <tr><td><strong>РРўРћР“Рћ</strong></td><td><strong>0-2,300в‚Ѕ/РјРµСЃ</strong></td><td>0в‚Ѕ РµСЃР»Рё VPS в‰Ґ2 Р“Р‘. AI API = РѕСЃРЅРѕРІРЅР°СЏ СЃС‚Р°С‚СЊСЏ</td></tr>
+    </table>
+
+    <h3>ROI вЂ” С‡С‚Рѕ СЌРєРѕРЅРѕРјРёРј</h3>
+    <table>
+        <tr><th>Р§С‚Рѕ Р°РІС‚РѕРјР°С‚РёР·РёСЂСѓРµРј</th><th>Р’СЂРµРјСЏ РІСЂСѓС‡РЅСѓСЋ/РјРµСЃ</th><th>РЎ n8n</th><th>Р­РєРѕРЅРѕРјРёСЏ</th></tr>
+        <tr><td>РљРѕРЅС‚РµРЅС‚-РїР°Р±Р»РёС€РµСЂ (4 РєР°РЅР°Р»Р° Г— 4 СЃС‚Р°С‚СЊРё)</td><td>8 С‡Р°СЃРѕРІ</td><td>0.5 С‡Р°СЃР°</td><td>7.5 С‡Р°СЃРѕРІ = 1 СЂР°Р±РѕС‡РёР№ РґРµРЅСЊ</td></tr>
+        <tr><td>Р›РёРґ-РѕР±СЂР°Р±РѕС‚РєР° + follow-up</td><td>4 С‡Р°СЃР°</td><td>0 (Р°РІС‚Рѕ)</td><td>4 С‡Р°СЃР°</td></tr>
+        <tr><td>РђРЅР°Р»РёС‚РёРєР° РґР°Р№РґР¶РµСЃС‚С‹</td><td>3 С‡Р°СЃР°</td><td>0 (Р°РІС‚Рѕ)</td><td>3 С‡Р°СЃР°</td></tr>
+        <tr><td>Р Р°СЃСЃС‹Р»РєРё Telegram</td><td>2 С‡Р°СЃР°</td><td>0 (Р°РІС‚Рѕ)</td><td>2 С‡Р°СЃР°</td></tr>
+        <tr><td>SEO/РєРѕРЅРєСѓСЂРµРЅС‚ РјРѕРЅРёС‚РѕСЂРёРЅРі</td><td>2 С‡Р°СЃР°</td><td>0 (Р°РІС‚Рѕ)</td><td>2 С‡Р°СЃР°</td></tr>
+        <tr><td><strong>РРўРћР“Рћ</strong></td><td><strong>19 С‡Р°СЃРѕРІ/РјРµСЃ</strong></td><td><strong>0.5 С‡Р°СЃР°/РјРµСЃ</strong></td><td><strong>18.5 С‡Р°СЃРѕРІ/РјРµСЃ в‰€ 2.3 СЂР°Р±РѕС‡РёС… РґРЅСЏ</strong></td></tr>
+    </table>
+
+    <div class="success">
+        <strong>ROI:</strong> 18.5 С‡Р°СЃРѕРІ/РјРµСЃ Г— 12 РјРµСЃ = 222 С‡Р°СЃР°/РіРѕРґ. РџСЂРё СЃС‚Р°РІРєРµ CEO 500в‚Ѕ/С‡Р°СЃ = 111,000в‚Ѕ/РіРѕРґ СЌРєРѕРЅРѕРјРёРё. РЎС‚РѕРёРјРѕСЃС‚СЊ n8n = 0-24,000в‚Ѕ/РіРѕРґ (AI API). <strong>Р§РёСЃС‚Р°СЏ СЌРєРѕРЅРѕРјРёСЏ: 87,000-111,000в‚Ѕ/РіРѕРґ.</strong> РџР»СЋСЃ: РЅРё РѕРґРёРЅ Р»РёРґ РЅРµ РїРѕС‚РµСЂСЏРЅ + РєРѕРЅС‚РµРЅС‚ РІС‹С…РѕРґРёС‚ РІРѕРІСЂРµРјСЏ + Р°РЅР°Р»РёС‚РёРєР° Р±РµР· СЂСѓС‡РЅРѕРіРѕ С‚СЂСѓРґР°. n8n РѕРєСѓРїР°РµС‚СЃСЏ РІ РїРµСЂРІС‹Р№ Р¶Рµ РґРµРЅСЊ.
+    </div>
+
+    <h2>11. РљСЂРёС‚РµСЂРёРё СѓСЃРїРµС…Р° вЂ” РєРѕРіРґР° n8n СЂР°Р±РѕС‚Р°РµС‚ РїСЂР°РІРёР»СЊРЅРѕ</h2>
+
+    <table>
+        <tr><th>РњРµС‚СЂРёРєР°</th><th>Р¦РµР»СЊ РјРµСЃСЏС† 1</th><th>Р¦РµР»СЊ РјРµСЃСЏС† 3</th><th>РљР°Рє РёР·РјРµСЂСЏРµРј</th></tr>
+        <tr><td>Р›РёРґРѕРІ РѕР±СЂР°Р±РѕС‚Р°РЅРѕ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё</td><td>20+</td><td>100+</td><td>Google Sheet log</td></tr>
+        <tr><td>Р›РёРґРѕРІ РїРѕС‚РµСЂСЏРЅРѕ</td><td>0</td><td>0</td><td>РЎСЂР°РІРЅРµРЅРёРµ: pre-reg count vs Sheet count</td></tr>
+        <tr><td>AI-РѕС‚РІРµС‚РѕРІ С‡РµСЂРµР· Р±РѕС‚Р°</td><td>50+</td><td>500+</td><td>PostgreSQL log</td></tr>
+        <tr><td>РљРѕРЅС‚РµРЅС‚ РѕРїСѓР±Р»РёРєРѕРІР°РЅ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё</td><td>4 СЃС‚Р°С‚СЊРё</td><td>16 СЃС‚Р°С‚РµР№</td><td>VK + Telegram posts count</td></tr>
+        <tr><td>РђРЅР°Р»РёС‚РёРєР° РґР°Р№РґР¶РµСЃС‚РѕРІ РѕС‚РїСЂР°РІР»РµРЅРѕ</td><td>4</td><td>12</td><td>Telegram admin messages</td></tr>
+        <tr><td>Uptime n8n</td><td>99%+</td><td>99.5%+</td><td>Self-monitoring workflow</td></tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Р“Р»Р°РІРЅРѕРµ:</strong> n8n = РЅРµ Р·Р°РјРµРЅР° СЂР°Р·СЂР°Р±РѕС‚РєРё, Р° СѓСЃРєРѕСЂРёС‚РµР»СЊ. Р‘РѕС‚ = СЏРґСЂРѕ (Р±С‹СЃС‚СЂРѕ, Р»РѕРєР°Р»СЊРЅРѕ). n8n = Р°РІС‚РѕРјР°С‚РёР·Р°С†РёСЏ (РєСЂРѕРЅС‹, РІРµР±С…СѓРєРё, РёРЅС‚РµРіСЂР°С†РёРё, AI). Р’РјРµСЃС‚Рµ = СЃРёСЃС‚РµРјР°, РєРѕС‚РѕСЂР°СЏ СЂР°Р±РѕС‚Р°РµС‚ 24/7 Р±РµР· СЂСѓС‡РЅРѕРіРѕ СѓС‡Р°СЃС‚РёСЏ. РћСЃРЅРѕРІР°С‚РµР»СЊ = CEO, Р° РЅРµ РѕРїРµСЂР°С‚РѕСЂ.
+    </div>
+
+    <div class="footer-text">
+        &copy; 2026 RenovaVia. n8n Automation Plan. renovavia.ru
+    </div>
+</div>
+
+</main>
+</body>
+</html>

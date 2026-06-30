@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Блог и интервью">
+    <meta property="og:description" content="Интервью с пациентами, врачами, профессорами и сотрудниками RenovaVia. Живые истории восстановления и экспертные мнения.">
+    <meta property="og:url" content="https://renovavia.ru/blog.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Блог и интервью">
+    <meta name="twitter:description" content="Интервью с пациентами, врачами, профессорами и сотрудниками RenovaVia. Живые истории восстановления и экспертные мнения.">
+    <link rel="canonical" href="https://renovavia.ru/blog.html">
+    <title>Блог — RenovaVia</title>
+    <meta name="description" content="Блог RenovaVia: статьи о реабилитации, упражнениях, питании и жизни после инсульта.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Blog",
+          "name": "Блог и интервью — RenovaVia",
+          "url": "https://renovavia.ru/blog.html",
+          "description": "Интервью с пациентами, врачами, профессорами и сотрудниками RenovaVia. Живые истории восстановления и экспертные мнения.",
+          "publisher": {"@type": "Organization", "name": "RenovaVia", "url": "https://renovavia.ru"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://renovavia.ru/blog.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Блог</span></li></ol></nav>
+        <h1>Блог и интервью RenovaVia</h1>
+        <p>Живые истории восстановления. Экспертные мнения врачей и профессоров. Внутренний взгляд на проект. Каждое интервью — шаг к пониманию инсульта и реабилитации.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Площадки</div>
+        <h2 class="section-title">Смотрите и слушайте где удобно</h2>
+
+        <div class="cards-grid">
+            <div class="card red-border">
+                <div class="card-icon">&#127909;</div>
+                <h3>YouTube — RenovaVia</h3>
+                <p>Видео-интервью, документальные истории восстановления, экспертные разборы. Субтитры для пациентов с нарушениями слуха.</p>
+                <span class="tag">Видео · Интервью · Документалки</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#127911;</div>
+                <h3>Яндекс Музыка / Подкасты</h3>
+                <p>Аудио-формат интервью. Слушайте в машине, на прогулке, во время упражнений. Удобно для пациентов с нарушениями зрения.</p>
+                <span class="tag">Подкаст · Аудио · На ходу</span>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon">&#128172;</div>
+                <h3>Telegram-канал</h3>
+                <p>Короткие выдержки из интервью, анонсы, обсуждения. Голосовые сообщения для тех, кто не может набирать текст.</p>
+                <span class="tag">Коротко · Обсуждение · Анонсы</span>
+                <div class="card-action"><a href="https://t.me/RenovaVia" target="_blank" rel="noopener" class="btn btn-primary card-btn-sm">Открыть в Telegram ></a></div>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128240;</div>
+                <h3>Яндекс.Дзен</h3>
+                <p>Статьи, истории пациентов, гайды по реабилитации. Алгоритмическая лента — нас находят даже те, кто не искал. Аудитория 40-70 = наше ядро.</p>
+                <span class="tag">Статьи · Истории · SEO</span>
+                <div class="card-action"><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener" class="btn btn-primary card-btn-sm">Читать в Дзене</a></div>
+            </div>
+            <div class="card" style="border-color:#4C75A3">
+                <div class="card-icon">&#127470;&#127486;</div>
+                <h3>ВКонтакте</h3>
+                <p>Сообщество пациентов, родственников и врачей. Карусели, опросы, обсуждения. Прямой контакт — мы отвечаем.</p>
+                <span class="tag">Сообщество · Обсуждения · Контакты</span>
+                <div class="card-action"><a href="https://vk.com/renovavia" target="_blank" rel="noopener" class="btn btn-primary card-btn-sm">Вступить в группу ВК</a></div>
+            </div>
+            <div class="card" style="border-color:var(--blue)">
+                <div class="card-icon">&#127470;&#127486;</div>
+                <h3>Блог Bulat99 — Молдова</h3>
+                <p>Реабилитация после инсульта глазами партнёра из Молдовы. Видео на YouTube, опыт восстановления, адаптация для пациентов СНГ.</p>
+                <div class="card-action"><a href="bulat99.html" class="btn btn-outline" style="font-size:0.82rem;padding:6px 14px;border-color:var(--gold);color:var(--gold)">Страница Bulat99</a> <a href="http://www.youtube.com/@bulat99" target="_blank" rel="noopener" class="btn btn-primary card-btn-sm">YouTube</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-label">Интервью</div>
+        <h2 class="section-title">Живые голоса реабилитации</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">&#129504;</div>
+                <h3>Истории пациентов</h3>
+                <p>Люди, пережившие инсульт, рассказывают о своём пути восстановления. Без приукрашивания — как есть. Каждый этап, каждый кризис, каждая победа.</p>
+                <span class="tag">Личный опыт · Честно · Без фильтра</span>
+                <div class="card-action"><a href="#patient-stories" class="btn btn-outline card-btn-sm">Смотреть интервью</a></div>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon">&#129658;</div>
+                <h3>Мнения врачей</h3>
+                <p>Неврологи, реабилитологи, логопеды делятся опытом. Что работает, а что — нет. Как выбрать врача. Чего ждать от реабилитации реально.</p>
+                <span class="tag">Эксперт · Практика · Рекомендации</span>
+                <div class="card-action"><a href="#doctor-interviews" class="btn btn-outline card-btn-sm">Смотреть интервью</a></div>
+            </div>
+            <div class="card red-border">
+                <div class="card-icon">&#128218;</div>
+                <h3>Разговоры с профессорами</h3>
+                <p>Ведущие учёные — о нейропластичности, новых методах, перспективах. Доступным языком о сложном. Научные прорывы, которые уже меняют практику.</p>
+                <span class="tag">Наука · Нейронаука · Перспективы</span>
+                <div class="card-action"><a href="#professor-talks" class="btn btn-outline card-btn-sm">Смотреть интервью</a></div>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128106;</div>
+                <h3>Голоса родственников</h3>
+                <p>Те, кто рядом каждый день. Как не сгореть. Как найти силы. Как помочь, не навредив. Опекуны говорят о том, о чём обычно молчат.</p>
+                <span class="tag">Уход · Выгорание · Поддержка</span>
+                <div class="card-action"><a href="#relative-voices" class="btn btn-outline card-btn-sm">Смотреть интервью</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="articles">
+    <div class="container">
+        <div class="section-label">Статьи</div>
+        <h2 class="section-title">Практические руководства</h2>
+
+        <div class="blog-list">
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Гайд</span>
+                    <span class="blog-date">06.05.2026</span>
+                </div>
+                <h3><a href="blog-insult-chto-delat.html">Инсульт: что делать в первые часы — пошаговая инструкция</a></h3>
+                <p>Как распознать инсульт по FAST, что делать до приезда скорой, чего делать категорически нельзя. Терапевтическое окно и тромболизис.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Гайд</span>
+                    <span class="blog-date">06.05.2026</span>
+                </div>
+                <h3><a href="blog-uprazhneniya-ruka.html">Упражнения для руки после инсульта — 10 упражнений для восстановления мелкой моторики</a></h3>
+                <p>От пассивных движений до бытовых задач и зеркальной терапии. 100-300 повторений в день — ключ к нейропластичности.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Гайд</span>
+                    <span class="blog-date">06.05.2026</span>
+                </div>
+                <h3><a href="blog-rodstvennik-uhod.html">Уход за пациентом после инсульта: руководство для родственников</a></h3>
+                <p>Организация дома, профилактика пролежней, общение с врачами, финансовые льготы. И как не выгореть, если вы — единственный опекун.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Мотивация</span>
+                    <span class="blog-date">09.05.2026</span>
+                </div>
+                <h3><a href="blog-first-step.html">Первый шаг — с чего начинается восстановление</a></h3>
+                <p>Инсульт приходит без предупреждения. Страх и паника — это нормально. Первый шаг к восстановлению начинается не с упражнений, а с решения вставать каждый день.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Старт</span>
+                    <span class="blog-date">09.05.2026</span>
+                </div>
+                <h3><a href="blog-launch.html">RenovaVia запущен — история старта</a></h3>
+                <p>7 мая 2026 года RenovaVia вышел в свет. Как пациент после инсульта начал строить площадку для таких же, как он. Без инвестиций, без команды — на одном упорстве.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Мотивация</span>
+                    <span class="blog-date">09.05.2026</span>
+                </div>
+                <h3><a href="blog-small-victories.html">Маленькие победы — как их замечать и ценить</a></h3>
+                <p>После инсульта мир сужается. Но каждая попытка — это победа. Ложка в дрожащей руке — больше, чем марафон. Записывайте свои маленькие победы.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Родственники</span>
+                    <span class="blog-date">09.05.2026</span>
+                </div>
+                <h3><a href="blog-who-is-nearby.html">Тот, кто рядом — о родственниках и опекунах</a></h3>
+                <p>Инсульт — не только про пациента. Тот, кто рядом — супруг, мама, ребёнок — тоже нуждается в поддержке. Невидимые герои восстановления.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Гайд</span>
+                    <span class="blog-date">18.05.2026</span>
+                </div>
+                <h3><a href="blog-spasticity.html">Спастичность после инсульта: почему руку «зажимает» и что с этим делать</a></h3>
+                <p>Повышенный мышечный тонус у 30-40% пациентов. Растяжка, позиционирование, ортезы, ботулотоксин — что помогает и чего делать нельзя.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Гайд</span>
+                    <span class="blog-date">18.05.2026</span>
+                </div>
+                <h3><a href="blog-sleep.html">Сон после инсульта: почему не спится и как наладить отдых</a></h3>
+                <p>Нарушения сна у 50-70% пациентов. Апноэ увеличивает риск повторного инсульта в 2 раза. 8 бесплатных советов для лучшего сна.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-date">21.05.2026</span>
+                </div>
+                <h3><a href="blog-depression.html">Депрессия после инсульта: почему это не «просто грусть» и как себе помочь</a></h3>
+                <p>Постинсультная депрессия у 30-50% пациентов. Замедляет восстановление на 30-50%. 8 советов родственникам. Красные флаги для срочной помощи.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-date">23.05.2026</span>
+                </div>
+                <h3><a href="blog-nutrition.html">Питание после инсульта: дисфагия, соль, DASH-диета</a></h3>
+                <p>Дисфагия у 30-50% пациентов — вода самый опасный напиток. Соль максимум 2-3 г/день. DASH-диета снижает давление на 8-14 мм рт. ст. Полный гид.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="patient-stories">
+    <div class="container">
+        <div class="section-label">Пациенты</div>
+        <h2 class="section-title">Истории восстановления</h2>
+
+        <div class="blog-list">
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Пациент</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Я не мог поднять ложку. Через 6 месяцев — сам одеваюсь»</h3>
+                <p>Алексей, 54 года. Геморрагический инсульт. Рассказ о первых днях, кризисе мотивации и постепенном возвращении к самостоятельности.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Пациент</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Речь вернулась через 4 месяца. Но сначала я плакал каждый день»</h3>
+                <p>Марина, 47 лет. Ишемический инсульт, афазия. О логопеде, который не сдался, и о том, как заново училась говорить.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Пациент</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Мне 32. Инсульт не спрашивает возраст»</h3>
+                <p>Дмитрий, 32 года. Инсульт после COVID. О том, как молодость не гарантирует защиту, и как возвращаться к работе после реабилитации.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="doctor-interviews">
+    <div class="container">
+        <div class="section-label">Врачи</div>
+        <h2 class="section-title">Экспертные мнения</h2>
+
+        <div class="blog-list">
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag gold-border" style="border-left-color:var(--gold)">Врач</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Окно нейропластичности не закрывается никогда»</h3>
+                <p>Невролог, к.м.н., 15 лет практики. О том, почему надежда есть всегда, почему интенсивность важнее длительности, и как выбрать реабилитолога.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag gold-border" style="border-left-color:var(--gold)">Врач</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Логопед после инсульта — не уроки речи, а переподключение мозга»</h3>
+                <p>Логопед-афазиолог, 10 лет с постинсультными пациентами. О методах, сроках, и почему родственники — лучшие логопеды между сеансами.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag gold-border" style="border-left-color:var(--gold)">Врач</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Массаж после инсульта — не расслабление, а работа со спастичностью»</h3>
+                <p>Массажист-реабилитолог. О разнице между обычным и реабилитационным массажем, о методике PNF и почему колоть ботулотоксин недостаточно.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="professor-talks">
+    <div class="container">
+        <div class="section-label">Профессора</div>
+        <h2 class="section-title">Наука простым языком</h2>
+
+        <div class="blog-list">
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag red-border" style="border-left-color:var(--red)">Профессор</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Нейропластичность — не теория. Это наблюдаемый факт»</h3>
+                <p>Профессор неврологии, д.м.н. О доказательствах нейропластичности, fMRI-исследованиях и почему мозг продолжает восстанавливаться спустя годы после инсульта.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag red-border" style="border-left-color:var(--red)">Профессор</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Телемедицина в реабилитации — не замена, а мост»</h3>
+                <p>Профессор телемедицины. О том, как цифровые платформы закрывают дефицит специалистов на периферии, и что показывает мировой опыт.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="relative-voices">
+    <div class="container">
+        <div class="section-label">Родственники</div>
+        <h2 class="section-title">Те, кто рядом</h2>
+
+        <div class="blog-list">
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Родственник</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Первый месяц я думала, что не справлюсь. Восьмой — я справляюсь»</h3>
+                <p>Елена, жена пациента. О том, как стать опекуном, не потеряв себя. О помощи, которую не стыдно просить, и о границах своих сил.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#127911; Подкаст</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+            <div class="blog-item">
+                <div class="blog-meta">
+                    <span class="blog-tag tag">Родственник</span>
+                    <span class="blog-date">Скоро</span>
+                </div>
+                <h3>«Дети спрашивают: когда бабушка снова будет ходить?»</h3>
+                <p>Дочь пациентки. Об инсульте у пожилых родителей, о разговоре с детьми и о том, как семья меняется после диагноза.</p>
+                <div class="blog-platforms">
+                    <span class="blog-pl">&#127909; YouTube</span>
+                    <span class="blog-pl">&#128240; Текст</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container container-sm">
+        <div class="section-label">Предложить героя</div>
+        <h2 class="section-title">Станьте героем интервью</h2>
+        <div class="section-subtitle">Если вы пережили инсульт, ухаживаете за близким, или вы врач — ваша история может помочь тысячам людей.</div>
+
+        <div class="info-box">
+            <h4>Что мы гарантируем</h4>
+            <ul class="list-left">
+                <li>Полный контроль — вы утверждаете финальный вариант перед публикацией</li>
+                <li>Анонимность — если хотите, имя и фото не используются</li>
+                <li>Уважение — никаких провокационных вопросов, только ваш рассказ</li>
+                <li>Формат на выбор — видео, аудио, текст, или только текстовая расшифровка</li>
+                <li>Продвижение — ваше интервью увидят на YouTube, Яндекс, Telegram</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-24">
+            <a href="contacts.html" class="btn btn-primary">Предложить героя для интервью</a>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

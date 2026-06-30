@@ -1,0 +1,1 @@
+bin/plausible eval "Plausible.Auth.User.register(%{name: \"Konstantin Emelyanov\", email: \"info@renovavia.ru\", password: \"R3n0vaV1a2026Secure\", password_confirmation: \"R3n0vaV1a2026Secure\"}) |> case do {:ok, u} -> IO.puts(\"OK: #{u.email}\"); {:error, c} -> IO.puts(\"ERR: #{inspect(c.errors)}\") end"

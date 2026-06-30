@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="50%" stop-color="#152838"/>
+      <stop offset="100%" stop-color="#1b3a4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b998b"/>
+      <stop offset="100%" stop-color="#2ec4b6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e9c46a"/>
+      <stop offset="100%" stop-color="#f4d98c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1b998b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1b998b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="580" width="1200" height="50" fill="url(#accent)" opacity="0.8"/>
+  <path d="M60,520 L60,480 Q60,460 80,460 L180,460 Q200,460 200,480 L200,520 Q200,540 180,540 L80,540 Q60,540 60,520 Z" fill="url(#accent)" opacity="0.6"/>
+  <path d="M200,440 L200,380 Q200,360 220,360 L340,360 Q360,360 360,380 L360,440 Q360,460 340,460 L220,460 Q200,460 200,440 Z" fill="url(#accent)" opacity="0.75"/>
+  <path d="M360,340 L360,260 Q360,240 380,240 L520,240 Q540,240 540,260 L540,340 Q540,360 520,360 L380,360 Q360,360 360,340 Z" fill="url(#accent)" opacity="0.9"/>
+  <polygon points="540,200 560,140 580,200 640,220 580,240 560,300 540,240 480,220" fill="url(#gold)" opacity="0.9"/>
+  <text x="80" y="180" font-family="Arial,Helvetica,sans-serif" font-size="96" font-weight="800" fill="white" letter-spacing="2">RenovaVia</text>
+  <text x="80" y="240" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="400" fill="#2ec4b6">Путь к восстановлению</text>
+  <text x="80" y="310" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="300" fill="white" opacity="0.8">Доказательная цифровая платформа</text>
+  <text x="80" y="345" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="300" fill="white" opacity="0.8">реабилитации после инсульта</text>
+  <rect x="80" y="380" width="260" height="50" rx="25" fill="url(#accent)"/>
+  <text x="210" y="412" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" fill="white" text-anchor="middle">renovavia.ru</text>
+  <text x="80" y="490" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="white" opacity="0.5">ВОЗ · AHA · Cochrane · Доказательная медицина</text>
+  <text x="600" y="610" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="white" text-anchor="middle">Каждый шаг — нейронная победа</text>
+</svg>

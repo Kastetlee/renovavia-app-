@@ -1,0 +1,136 @@
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://stats.renovavia.ru https://api-maps.yandex.ru https://yastatic.net https://unpkg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://yastatic.net https://api-maps.yandex.ru; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.yandex.ru https://*.yandex.net https://*.yastatic.net https://challenges.cloudflare.com; media-src 'self'; connect-src 'self' https://stats.renovavia.ru wss://stats.renovavia.ru https://*.tile.openstreetmap.org https://challenges.cloudflare.com https://*.yandex.ru https://*.yandex.net https://yastatic.net https://api-maps.yandex.ru https://renovavia.ru; frame-src https://challenges.cloudflare.com https://www.openstreetmap.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self' blob:;"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    Header set Cross-Origin-Opener-Policy "same-origin"
+    Header set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^www\.renovavia\.ru$ [NC]
+RewriteRule ^(.*)$ https://renovavia.ru/$1 [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.renovavia\.com$ [NC]
+RewriteRule ^(.*)$ https://renovavia.com/$1 [L,R=301]
+
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} ^(.+)$
+RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+RewriteRule ^channel\.html$ /blog.html [R=301,L]
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+ErrorDocument 500 "Internal Server Error"
+
+<FilesMatch "\.(css|svg|png|jpg|ico|webmanifest)$">
+    FileETag None
+    <IfModule mod_headers.c>
+        Header unset ETag
+        Header set Cache-Control "max-age=604800, public"
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(js)$">
+    FileETag None
+    <IfModule mod_headers.c>
+        Header unset ETag
+        Header set Cache-Control "max-age=3600, public, stale-while-revalidate=60"
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(html)$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "max-age=300, public, must-revalidate"
+    </IfModule>
+</FilesMatch>
+
+AddDefaultCharset UTF-8
+
+<IfModule mod_dir.c>
+    DirectoryIndex index.html
+</IfModule>
+
+Options -Indexes
+ServerSignature Off
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^lib\.php$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.tbank-keys">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(log|db|sql|sqlite|bak|old|orig|swp|tmp)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^bp-.*\.pdf$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.md$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.php$">
+    <IfModule mod_headers.c>
+        Header set X-Robots-Tag "noindex, nofollow"
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(action-plan|action-plan-current|business-plan|weekly-plan|weekly-plan-print|partnership-email|customer-discovery|support-letter-umnik|content-guide|doctor-scenario|presentation|financial-model|content-maker-plan|pilot-doctor|contract-neurologist|contract-massage|contract-insurance|contract-insurance-agent|letter-bulat|letter-neurologist|letter-surgeon|rkn-notification|channel|plan-may-june|plan-content|plan-may-9-11|plan-smooth-road|pilot-patient-algo|pilot-doctor-algo|pilot-neurologist-release|consent|video-scripts-12ep|plan-week-11-17may|bulat-contract|bulat-scripts|articles-preview|bp-neurologist|MARKETING-Y1-PDF|n8n-automation-plan|n8n-agents-guide-june|calendar|tbank-business-plan|tbank-partnership-offer|b2b-offer|b2b-demo-cabinet|b2b-cold-call|b2b-admin-script|b2b-emails|b2b-email-day13|b2b-clinic-list|b2b-5-phrases|b2b-designer-brief|b2b-tax-reference|ooo-requisites|vds-ops-guide|partnership-algorithm)\.html$">
+    <IfModule mod_headers.c>
+        Header set X-Robots-Tag "noindex, nofollow"
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(send-prereg|send-form|csp-nonce|pay|callback|auth|gate)\.php$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-store, no-cache, must-revalidate"
+        Header set Pragma "no-cache"
+    </IfModule>
+    <IfModule mod_ratelimit.c>
+        SetOutputFilter RATE_LIMIT
+        LimitRate 0 0
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_reqtimeout.c>
+    RequestReadTimeout header=10,body=20
+</IfModule>
+
+<IfModule mod_evasive20.c>
+    DOSHashTableSize 3097
+    DOSPageCount 5
+    DOSSiteCount 20
+    DOSPageInterval 2
+    DOSSiteInterval 2
+    DOSBlockingPeriod 60
+</IfModule>
+
+<FilesMatch "^(rv_prereg|rv_form|payment)\.log$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.ps1$">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^(?:bot|\.git|\.claude|content|skills|prereg_data|progress)/ - [F,L]
+RewriteRule ^\.git/ - [F,L]
+RewriteRule ^\.claude/ - [F,L]

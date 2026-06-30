@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Bulat99 — Партнёр RenovaVia в Молдове</title>
+    <meta name="description" content="Bulat99 — наш партнёр в Молдове. Реабилитация после инсульта доступна и в СНГ.">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Bulat99 — Партнёр RenovaVia в Молдове">
+    <meta property="og:description" content="Bulat99 — наш партнёр в Молдове. Реабилитация после инсульта доступна и в СНГ.">
+    <meta property="og:url" content="https://renovavia.ru/bulat99.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bulat99 — Партнёр RenovaVia в Молдове">
+    <meta name="twitter:description" content="Bulat99 — наш партнёр в Молдове. Реабилитация после инсульта доступна и в СНГ.">
+    <link rel="canonical" href="https://renovavia.ru/bulat99.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><a href="about.html">Команда</a></li><li><span>Bulat99</span></li></ol></nav>
+    </div>
+</header>
+
+<section class="section" style="padding-top:20px">
+    <div class="container" style="max-width:600px">
+
+        <div style="text-align:center;margin-bottom:24px">
+            <div style="width:140px;height:140px;border-radius:50%;background:var(--bg-alt);margin:0 auto 16px;overflow:hidden;border:3px solid var(--teal)"><img src="bulat.png" alt="Bulat99" style="width:100%;height:100%;object-fit:cover"></div>
+            <h1 style="margin-bottom:4px">Bulat99</h1>
+            <div style="color:var(--teal);font-weight:600;font-size:1.05rem;margin-bottom:8px">Партнёр RenovaVia в Молдове</div>
+            <div style="font-size:0.88rem;color:var(--text-light)">Кишинёв, Республика Молдова</div>
+        </div>
+
+        <div class="info-box" style="text-align:left;margin-bottom:20px">
+            <h4>Добро пожаловать, Булат!</h4>
+            <p>RenovaVia открыт. Сегодня, 7 мая 2026 года, наша площадка вышла в свет. Ты — первый партнёр за пределами России. Это значит, что реабилитация после инсульта становится доступнее не только у нас, но и в Молдове.</p>
+            <p>Твоя страница здесь — это твоя визитка на площадке. Пациенты из Кишинёва и всей Молдовы смогут найти тебя, увидеть твой контент, связаться. Твои права на контент остаются за тобой — всегда.</p>
+            <p>Вместе мы делаем то, чего не хватает тысячам пациентов — связываем людей с помощью. Шаг за шагом.</p>
+        </div>
+
+        <div class="info-box" style="text-align:left;margin-bottom:20px">
+            <h4>О партнёре</h4>
+            <p>Bulat — реабилитолог из Молдовы, специалист по восстановлению после инсульта и травм. Создаёт контент о реабилитации на русском языке, доступный пациентам в СНГ.</p>
+            <p>В составе RenovaVia — адаптирует платформу для молдавских пациентов, снимает видео о реабилитации, делится опытом восстановления.</p>
+        </div>
+
+        <div class="info-box" style="text-align:left;margin-bottom:20px">
+            <h4>Видео от Булата</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+                <div><video controls preload="metadata" style="width:100%;border-radius:8px" poster="bulat.png"><source src="bulat-odevanie.mp4" type="video/mp4"></video><p style="font-size:0.82rem;margin-top:4px;color:var(--text-light)">Одевание</p></div>
+                <div><video controls preload="metadata" style="width:100%;border-radius:8px" poster="bulat.png"><source src="bulat-hodba.mp4" type="video/mp4"></video><p style="font-size:0.82rem;margin-top:4px;color:var(--text-light)">Процесс ходьбы</p></div>
+                <div><video controls preload="metadata" style="width:100%;border-radius:8px" poster="bulat.png"><source src="bulat-palcy.mp4" type="video/mp4"></video><p style="font-size:0.82rem;margin-top:4px;color:var(--text-light)">Сгибание пальцев</p></div>
+                <div><video controls preload="metadata" style="width:100%;border-radius:8px" poster="bulat.png"><source src="bulat-oshibka.mp4" type="video/mp4"></video><p style="font-size:0.82rem;margin-top:4px;color:var(--text-light)">Самая большая ошибка</p></div>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:24px">
+            <a href="http://www.youtube.com/@bulat99" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1rem;padding:12px 32px;border-radius:24px">
+                YouTube канал Bulat99
+            </a>
+        </div>
+
+        <div class="cards-grid" style="margin-bottom:24px">
+            <div class="card">
+                <h3>Роль в RenovaVia</h3>
+                <ul style="text-align:left;margin-top:8px">
+                    <li>Партнёр по СНГ (Молдова)</li>
+                    <li>Адаптация контента для румыноязычных пациентов</li>
+                    <li>Видео о реабилитации на YouTube</li>
+                    <li>Локализация лицензии для Молдовы</li>
+                </ul>
+            </div>
+            <div class="card gold-border">
+                <h3>Контакт</h3>
+                <ul style="text-align:left;margin-top:8px">
+                    <li><strong>YouTube:</strong> <a href="http://www.youtube.com/@bulat99" target="_blank" rel="noopener">@bulat99</a></li>
+                    <li><strong>Telegram:</strong> @Bullat10</li>
+                    <li><strong>Локация:</strong> Кишинёв, Молдова</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-box" style="text-align:center;margin-bottom:20px">
+            <h4>Ваша партнёрская ссылка</h4>
+            <p style="font-size:0.88rem;color:var(--text-light);margin-bottom:8px">Делитесь этой ссылкой — каждый, кто зарегистрируется через неё, будет привязан к вам.</p>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap">
+                <code id="refLink" style="background:var(--bg-alt);padding:8px 14px;border-radius:8px;font-size:0.92rem;word-break:break-all;user-select:all">https://renovavia.ru/?ref=bulat99</code>
+                <button onclick="navigator.clipboard.writeText(document.getElementById('refLink').textContent);this.textContent='Скопировано!';setTimeout(()=>this.textContent='Копировать',1500)" class="btn btn-outline" style="font-size:0.82rem;padding:6px 14px">Копировать</button>
+            </div>
+        </div>
+
+        <div class="highlight" style="text-align:center">
+            <strong>RenovaVia + Bulat99</strong> = реабилитация после инсульта доступна пациентам в России и Молдове. Вместе — шире охват, больше историй восстановления.
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="doctors.html">Специалистам</a></li><li><a href="rehab-centers.html">Центры</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions" style="margin-top:14px">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

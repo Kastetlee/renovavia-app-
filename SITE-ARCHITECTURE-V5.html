@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RenovaVia — Архитектура сайта v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'PT Sans',sans-serif;background:#0d1b2a;color:#e0e1dd;overflow-x:hidden}
+:root{--teal:#1b998b;--tl:#2ED3A5;--gold:#e9c46a;--navy:#0d1b2a;--nm:#16213e;--green:#22c55e;--amber:#f59e0b;--rose:#f43f5e;--sky:#0ea5e9;--silver:#c0c0c0;--warm-bg:#f8f6f3;--warm-card:#ffffff;--warm-text:#1a1a2e;--warm-muted:#6b7280;--warm-border:#e5e7eb;--warm-accent:#1b998b;--warm-accent-l:#2ED3A5;--warm-gold:#d4a843;--warm-soft:#f0ebe3}
+
+.slide{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 24px;position:relative}
+.slide-number{position:absolute;top:20px;right:24px;font-size:10px;font-weight:700;color:rgba(255,255,255,.12);letter-spacing:2px}
+.slide-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--tl);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.slide-title{font-family:'PT Serif',serif;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700;color:#fff;line-height:1.15;text-align:center;margin-bottom:14px;max-width:800px}
+.slide-title em{font-style:normal;color:var(--tl)}
+.slide-sub{font-size:clamp(.9rem,1.8vw,1.1rem);color:rgba(255,255,255,.55);line-height:1.7;text-align:center;max-width:600px;margin-bottom:30px}
+
+.sitemap{display:flex;flex-direction:column;gap:16px;max-width:900px;width:100%}
+.sitemap-level{padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015)}
+.sitemap-level-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sitemap-level-icon{font-size:20px}
+.sitemap-level-name{font-size:.92rem;font-weight:700;color:#fff}
+.sitemap-level-url{font-size:.72rem;color:rgba(255,255,255,.3);margin-left:auto}
+.sitemap-pages{display:flex;flex-wrap:wrap;gap:8px}
+.sitemap-page{padding:6px 14px;border-radius:8px;font-size:.78rem;font-weight:600;border:1px solid}
+.sitemap-page.public{background:rgba(27,153,139,.05);border-color:rgba(27,153,139,.15);color:var(--tl)}
+.sitemap-page.patient{background:rgba(233,196,106,.05);border-color:rgba(233,196,106,.15);color:var(--gold)}
+.sitemap-page.family{background:rgba(14,165,233,.05);border-color:rgba(14,165,233,.15);color:var(--sky)}
+.sitemap-page.specialist{background:rgba(244,63,94,.05);border-color:rgba(244,63,94,.15);color:var(--rose)}
+
+.phone{width:375px;max-width:90vw;border-radius:36px;border:3px solid rgba(255,255,255,.1);background:var(--warm-bg);overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.phone-status{height:44px;background:var(--warm-card);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--warm-border)}
+.phone-status-text{font-size:.68rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase}
+.phone-screen{min-height:580px;background:var(--warm-bg);overflow-y:auto;padding:0}
+.phone-nav{position:absolute;bottom:0;left:0;right:0;height:64px;background:var(--warm-card);border-top:1px solid var(--warm-border);display:flex;align-items:center;justify-content:space-around;z-index:10}
+.phone-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:8px}
+.phone-nav-item.active{background:rgba(27,153,139,.06)}
+.phone-nav-icon{font-size:20px}
+.phone-nav-label{font-size:.58rem;font-weight:700;letter-spacing:.3px}
+.phone-nav-item.active .phone-nav-label{color:var(--warm-accent)}
+.phone-nav-item:not(.active) .phone-nav-label{color:var(--warm-muted)}
+
+.w{background:var(--warm-card);border-radius:14px;border:1px solid var(--warm-border);overflow:hidden}
+.w-header{padding:16px 18px;border-bottom:1px solid var(--warm-border);display:flex;align-items:center;justify-content:space-between}
+.w-title{font-size:.88rem;font-weight:700;color:var(--warm-text)}
+.w-subtitle{font-size:.68rem;color:var(--warm-muted)}
+.w-badge{font-size:.58rem;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(27,153,139,.08);color:var(--warm-accent);letter-spacing:.3px}
+.w-body{padding:14px 18px}
+.w-index{display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;background:rgba(27,153,139,.04);border:1px solid rgba(27,153,139,.08);margin-bottom:12px}
+.w-index-num{font-size:2rem;font-weight:800;color:var(--warm-accent);line-height:1}
+.w-index-of{font-size:.82rem;color:var(--warm-muted);font-weight:600}
+.w-index-bar{flex:1;height:8px;background:var(--warm-border);border-radius:4px;overflow:hidden}
+.w-index-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--warm-accent),var(--warm-accent-l))}
+.w-index-trend{font-size:.72rem;color:var(--green);font-weight:700}
+.w-risk{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:rgba(34,197,94,.04);border:1px solid rgba(34,197,94,.1);margin-bottom:10px;font-size:.78rem;color:var(--green);font-weight:700}
+.w-micro{padding:8px 12px;border-radius:8px;background:rgba(212,168,67,.04);border:1px solid rgba(212,168,67,.1);margin-bottom:10px;font-size:.75rem;color:var(--warm-gold);line-height:1.4}
+.w-micro strong{color:var(--warm-gold)}
+.w-nextstep{padding:8px 12px;border-radius:8px;background:rgba(14,165,233,.04);border:1px solid rgba(14,165,233,.1);margin-bottom:10px;font-size:.75rem;color:var(--sky);line-height:1.4}
+.w-nextstep strong{color:var(--sky)}
+.w-section{margin-bottom:10px}
+.w-section-title{font-size:.68rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.w-todo-item{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:7px;margin-bottom:4px;background:var(--warm-bg)}
+.w-todo-item.done{background:rgba(34,197,94,.03)}
+.w-todo-chk{width:18px;height:18px;border-radius:5px;border:2px solid var(--warm-border);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent}
+.w-todo-item.done .w-todo-chk{border-color:var(--green);background:rgba(34,197,94,.08);color:var(--green)}
+.w-todo-name{font-size:.75rem;color:var(--warm-text);line-height:1.3}
+.w-todo-item.done .w-todo-name{text-decoration:line-through;color:var(--warm-muted)}
+.w-todo-why{font-size:.65rem;color:var(--warm-accent);font-style:italic;margin-top:1px}
+.w-remaining{font-size:.72rem;color:var(--warm-accent);font-weight:700;margin-top:4px}
+.w-weekly{padding:10px 12px;border-radius:8px;background:rgba(27,153,139,.03);border:1px solid rgba(27,153,139,.06);margin-bottom:10px}
+.w-weekly-row{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--warm-muted);margin-bottom:3px}
+.w-weekly-row.done{color:var(--green)}
+.w-weekly-pct{font-size:.68rem;color:var(--warm-accent);font-weight:700;margin-top:4px}
+.w-goal{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.w-goal-icon{font-size:.92rem}
+.w-goal-name{font-size:.72rem;color:var(--warm-text);flex:1}
+.w-goal-bar{height:4px;background:var(--warm-border);border-radius:2px;overflow:hidden;margin-top:2px}
+.w-goal-fill{height:100%;border-radius:2px;background:var(--warm-accent)}
+.w-goal-pct{font-size:.65rem;color:var(--warm-accent);font-weight:700;min-width:30px;text-align:right}
+.w-lifemap{padding:10px 12px;border-radius:8px;background:var(--warm-bg);border:1px solid var(--warm-border);margin-bottom:10px}
+.w-lifemap-item{font-size:.7rem;color:var(--warm-muted);margin-bottom:3px}
+.w-lifemap-item.checked{color:var(--warm-accent)}
+.w-tree-mini{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:rgba(27,153,139,.03);border:1px solid rgba(27,153,139,.06);font-size:.72rem;color:var(--warm-accent);font-weight:600;margin-bottom:8px}
+.w-streak{font-size:.68rem;color:var(--amber);font-weight:700;text-align:right}
+.w-disclaimer{font-size:.55rem;color:var(--warm-muted);line-height:1.3;margin-top:4px;text-align:center}
+
+.w-diary-date{font-size:.82rem;font-weight:700;color:var(--warm-text);margin-bottom:12px}
+.w-diary-entry{display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--warm-border)}
+.w-diary-entry:last-child{border-bottom:none}
+.w-diary-time{font-size:.62rem;font-weight:700;color:var(--warm-accent);min-width:50px;text-align:center;padding-top:2px}
+.w-diary-val{font-size:.72rem;color:var(--warm-text);font-weight:700}
+.w-diary-sub{font-size:.62rem;color:var(--warm-muted)}
+
+.w-route-header{text-align:center;margin-bottom:16px}
+.w-route-icon{font-size:48px;margin-bottom:8px}
+.w-route-name{font-size:1.1rem;font-weight:800;color:var(--warm-text)}
+.w-route-day{font-size:.78rem;color:var(--warm-muted);margin-top:4px}
+.w-levels-list{display:flex;flex-direction:column;gap:8px}
+.w-level{display:flex;gap:10px;padding:12px;border-radius:10px;border:1px solid var(--warm-border);background:var(--warm-card)}
+.w-level.active{border-color:var(--warm-accent);background:rgba(27,153,139,.02)}
+.w-level.done{border-color:rgba(34,197,94,.2);background:rgba(34,197,94,.02)}
+.w-level-icon{font-size:22px;flex-shrink:0}
+.w-level-name{font-size:.78rem;font-weight:700;color:var(--warm-text)}
+.w-level-sub{font-size:.62rem;color:var(--warm-muted)}
+.w-level.badge-next{font-size:.58rem;font-weight:700;color:var(--sky);background:rgba(14,165,233,.06);padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px}
+.w-milestones-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.w-milestone{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--warm-bg);border:1px solid var(--warm-border)}
+.w-milestone.done{border-color:rgba(34,197,94,.15);background:rgba(34,197,94,.02)}
+.w-milestone-icon{font-size:18px}
+.w-milestone-name{font-size:.75rem;font-weight:700;color:var(--warm-text)}
+.w-milestone.done .w-milestone-name{color:var(--green)}
+.w-tree-visual{text-align:center;padding:16px}
+.w-tree-svg{width:180px;height:200px;margin:0 auto}
+.w-tree-stats{display:flex;justify-content:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.w-tree-stat{text-align:center;padding:6px 10px;border-radius:8px;background:var(--warm-bg);border:1px solid var(--warm-border)}
+.w-tree-stat-val{font-size:.85rem;font-weight:800;color:var(--warm-accent)}
+.w-tree-stat-lbl{font-size:.55rem;color:var(--warm-muted)}
+.w-tree-stat-val.gold{color:var(--warm-gold)}
+.w-tree-stat-val.silver{color:var(--silver)}
+
+.w-story-entry{display:flex;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--warm-border)}
+.w-story-entry:last-child{border-bottom:none}
+.w-story-day{font-size:.62rem;font-weight:700;color:var(--warm-accent);min-width:45px;text-align:center}
+.w-story-icon{font-size:18px;text-align:center}
+.w-story-title{font-size:.75rem;font-weight:700;color:var(--warm-text);margin-bottom:1px}
+.w-story-desc{font-size:.65rem;color:var(--warm-muted);line-height:1.3}
+.w-story-input{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--warm-border)}
+.w-story-field{flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--warm-border);background:var(--warm-bg);font-size:.72rem;color:var(--warm-muted);font-family:'PT Sans',sans-serif}
+.w-story-btn{padding:8px 14px;border-radius:8px;background:var(--warm-accent);color:#fff;font-size:.72rem;font-weight:700;border:none}
+
+.w-lifemap-check{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.w-lifemap-chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--warm-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:transparent}
+.w-lifemap-check.checked .w-lifemap-chk{border-color:var(--warm-accent);background:rgba(27,153,139,.08);color:var(--warm-accent)}
+.w-lifemap-text{font-size:.78rem;color:var(--warm-text)}
+.w-lifemap-check.checked .w-lifemap-text{color:var(--warm-accent);font-weight:600}
+
+.w-family-ind{padding:12px;border-radius:10px;text-align:center;border:1px solid var(--warm-border);background:var(--warm-card)}
+.w-family-ind.green{border-color:rgba(34,197,94,.15)}
+.w-family-ind-icon{font-size:20px;margin-bottom:3px}
+.w-family-ind-lbl{font-size:.58rem;color:var(--warm-muted)}
+.w-family-ind-val{font-size:.78rem;font-weight:700;color:var(--green)}
+.w-family-help{padding:10px;border-radius:8px;background:rgba(212,168,67,.03);border:1px solid rgba(212,168,67,.08);font-size:.72rem;color:var(--warm-text);margin-bottom:6px}
+
+.w-capsule-q{font-size:.85rem;font-weight:700;color:var(--warm-text);text-align:center;margin-bottom:12px;line-height:1.4}
+.w-capsule-input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--warm-border);background:var(--warm-bg);font-size:.75rem;color:var(--warm-muted);min-height:60px;resize:none;font-family:'PT Sans',sans-serif;margin-bottom:8px}
+.w-capsule-btn{width:100%;padding:10px;border-radius:10px;background:var(--sky);color:#fff;font-size:.78rem;font-weight:700;border:none;text-align:center}
+
+.w-passport{text-align:center}
+.w-passport-name{font-size:1.1rem;font-weight:800;color:var(--warm-accent);margin-bottom:12px}
+.w-passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.w-passport-stat{padding:8px;border-radius:8px;background:var(--warm-bg);border:1px solid var(--warm-border);text-align:left}
+.w-passport-lbl{font-size:.55rem;color:var(--warm-muted)}
+.w-passport-val{font-size:.72rem;font-weight:700;color:var(--warm-text)}
+.w-passport-val.accent{color:var(--warm-accent)}
+.w-passport-val.gold{color:var(--warm-gold)}
+.w-passport-section{margin-bottom:10px;text-align:left}
+.w-passport-section-title{font-size:.62rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.w-passport-ms{font-size:.68rem;color:var(--warm-muted);margin-bottom:2px}
+.w-passport-ms.done{color:var(--green)}
+.w-passport-footer{margin-top:10px;padding-top:8px;border-top:1px solid var(--warm-border)}
+.w-passport-brand{font-size:.62rem;font-weight:700;color:var(--warm-accent)}
+.w-passport-sub{font-size:.52rem;color:var(--warm-muted)}
+
+.wheel-mini{width:140px;height:140px;margin:0 auto 12px}
+
+.principle{padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015);margin-bottom:10px;max-width:700px;width:100%}
+.principle-num{font-size:.68rem;font-weight:700;color:var(--tl);margin-bottom:4px}
+.principle-text{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.5}
+.principle-text strong{color:#fff}
+
+.desktop-frame{border-radius:16px;border:2px solid rgba(255,255,255,.08);overflow:hidden;max-width:1000px;width:100%;background:var(--warm-bg)}
+.desktop-header{height:56px;background:var(--warm-card);border-bottom:1px solid var(--warm-border);display:flex;align-items:center;padding:0 24px;gap:20px}
+.desktop-logo{font-size:.82rem;font-weight:800;color:var(--warm-accent);letter-spacing:.5px}
+.desktop-nav{display:flex;gap:16px;margin-left:auto}
+.desktop-nav-item{font-size:.72rem;font-weight:600;color:var(--warm-muted);padding:6px 10px;border-radius:6px}
+.desktop-nav-item.active{color:var(--warm-accent);background:rgba(27,153,139,.06)}
+.desktop-hero{padding:48px 32px;text-align:center;background:linear-gradient(135deg,rgba(27,153,139,.05),rgba(212,168,67,.03))}
+.desktop-hero h1{font-family:'PT Serif',serif;font-size:1.8rem;font-weight:700;color:var(--warm-text);margin-bottom:10px;line-height:1.15}
+.desktop-hero h1 em{font-style:normal;color:var(--warm-accent)}
+.desktop-hero p{font-size:.88rem;color:var(--warm-muted);line-height:1.6;max-width:500px;margin:0 auto 20px}
+.desktop-hero-cta{display:inline-flex;padding:12px 32px;border-radius:12px;background:var(--warm-accent);color:#fff;font-size:.88rem;font-weight:700;text-decoration:none}
+.desktop-formula{display:flex;justify-content:center;gap:20px;margin:20px 0;flex-wrap:wrap}
+.desktop-formula-item{text-align:center;padding:12px 16px;border-radius:10px;background:var(--warm-card);border:1px solid var(--warm-border);min-width:120px}
+.desktop-formula-who{font-size:.72rem;font-weight:700;margin-bottom:3px}
+.desktop-formula-what{font-size:.62rem;color:var(--warm-muted);font-style:italic}
+.desktop-sections{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px 32px}
+@media(max-width:640px){.desktop-sections{grid-template-columns:1fr}}
+.desktop-section{padding:18px;border-radius:12px;background:var(--warm-card);border:1px solid var(--warm-border)}
+.desktop-section h3{font-size:.82rem;font-weight:700;color:var(--warm-text);margin-bottom:8px}
+.desktop-section p{font-size:.72rem;color:var(--warm-muted);line-height:1.5}
+.desktop-footer{padding:16px 32px;border-top:1px solid var(--warm-border);text-align:center;font-size:.62rem;color:var(--warm-muted)}
+</style>
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+
+<!-- SLIDE 1: ARCHITECTURE OVERVIEW -->
+<section class="slide">
+<div class="slide-number">01</div>
+<div class="slide-label">Архитектура сайта</div>
+<h2 class="slide-title">Единый сайт. <em>Нижние вкладки</em>. Тёплый минимализм.</h2>
+<p class="slide-sub">renovavia.ru — публичные страницы + платформа. Пациент 55+ — мобильный. Родственник — десктоп. Партнёр — десктоп.</p>
+<div class="sitemap">
+<div class="sitemap-level">
+<div class="sitemap-level-header"><span class="sitemap-level-icon">🌐</span><span class="sitemap-level-name">Публичные страницы</span><span class="sitemap-level-url">renovavia.ru/*</span></div>
+<div class="sitemap-pages">
+<div class="sitemap-page public">Главная</div>
+<div class="sitemap-page public">Методология</div>
+<div class="sitemap-page public">Тарифы</div>
+<div class="sitemap-page public">Партнёрам</div>
+<div class="sitemap-page public">Специалистам</div>
+<div class="sitemap-page public">Регистрация</div>
+<div class="sitemap-page public">Вход</div>
+<div class="sitemap-page public">Политика</div>
+<div class="sitemap-page public">Оферта</div>
+</div>
+</div>
+<div class="sitemap-level">
+<div class="sitemap-level-header"><span class="sitemap-level-icon">🚶</span><span class="sitemap-level-name">Пациент</span><span class="sitemap-level-url">renovavia.ru/me</span></div>
+<div class="sitemap-pages">
+<div class="sitemap-page patient">Кабинет</div>
+<div class="sitemap-page patient">Сегодня</div>
+<div class="sitemap-page patient">Дневник</div>
+<div class="sitemap-page patient">Мой путь</div>
+<div class="sitemap-page patient">Ещё</div>
+</div>
+</div>
+<div class="sitemap-level">
+<div class="sitemap-level-header"><span class="sitemap-level-icon">👨‍👩‍👦</span><span class="sitemap-level-name">Родственник</span><span class="sitemap-level-url">renovavia.ru/family</span></div>
+<div class="sitemap-pages">
+<div class="sitemap-page family">Панель семьи</div>
+<div class="sitemap-page family">Настройки</div>
+</div>
+</div>
+<div class="sitemap-level">
+<div class="sitemap-level-header"><span class="sitemap-level-icon">🩺</span><span class="sitemap-level-name">Специалист (MVP 2.0)</span><span class="sitemap-level-url">renovavia.ru/doctor</span></div>
+<div class="sitemap-pages">
+<div class="sitemap-page specialist">Динамика пациента</div>
+<div class="sitemap-page specialist">Колесо восстановления</div>
+<div class="sitemap-page specialist">Комментарии</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 2: BOTTOM TABS -->
+<section class="slide">
+<div class="slide-number">02</div>
+<div class="slide-label">Нижние вкладки</div>
+<h2 class="slide-title">5 вкладок — <em>всё под рукой</em></h2>
+<p class="slide-sub">Как в мобильных приложениях. Пациент 55+ не ищет меню — он видит 5 кнопок внизу.</p>
+<div class="phone">
+<div class="phone-status"><span class="phone-status-text">RenovaVia · Кабинет</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div style="padding:14px 18px">
+<div style="font-size:1.05rem;font-weight:700;color:var(--warm-text);margin-bottom:4px">Здравствуйте, <span style="color:var(--warm-accent)">Константин</span></div>
+<div style="font-size:.72rem;color:var(--warm-muted)">День №42 · Маршрут Б 🦵</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item active"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: TAB 1 — КАБИНЕТ -->
+<section class="slide">
+<div class="slide-number">03</div>
+<div class="slide-label">Вкладка «Кабинет»</div>
+<h2 class="slide-title">Главная — <em>одно число</em> и следующий шаг</h2>
+<p class="slide-sub">Индекс восстановления → Риск → Микропобеда → Следующий шаг → План недели → Цели → Карта жизни → Дерево → Стрик</p>
+<div class="phone">
+<div class="phone-status"><span class="phone-status-text">Кабинет</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div><div class="w-title">Здравствуйте, <span style="color:var(--warm-accent)">Константин</span></div><div class="w-subtitle">День №42 · Маршрут Б 🦵</div></div><div class="w-badge">72/100</div></div>
+<div class="w-body">
+<div class="w-index"><div><div class="w-index-num">72</div><div class="w-index-of">/100</div></div><div class="w-index-bar"><div class="w-index-fill" style="width:72%"></div></div><div class="w-index-trend">▲ +4</div></div>
+<div class="w-risk">✅ Риск повторного инсульта: под контролем</div>
+<div class="w-micro">☀ <strong>Давление лучше, чем неделю назад.</strong></div>
+<div class="w-nextstep"><strong>Следующий шаг:</strong> До уровня 3 осталось 4 задания</div>
+<div class="w-section"><div class="w-section-title">Неделя 8</div>
+<div class="w-weekly">
+<div class="w-weekly-row done">✓ 5 прогулок (4/5)</div>
+<div class="w-weekly-row done">✓ Давление 7 дней (5/7)</div>
+<div class="w-weekly-row">□ 3 тренировки (2/3)</div>
+<div class="w-weekly-row">□ Дневник (6/7)</div>
+<div class="w-weekly-pct">Прогресс: 82%</div>
+</div></div>
+<div class="w-section"><div class="w-section-title">Мои цели</div>
+<div class="w-goal"><span class="w-goal-icon">🚶</span><div><div class="w-goal-name">Гулять 30 минут</div><div class="w-goal-bar"><div class="w-goal-fill" style="width:60%"></div></div></div><span class="w-goal-pct">18/30</span></div>
+<div class="w-goal"><span class="w-goal-icon">🍳</span><div><div class="w-goal-name">Приготовить ужин сам</div><div class="w-goal-bar"><div class="w-goal-fill" style="width:60%"></div></div></div><span class="w-goal-pct">3/5</span></div>
+</div>
+<div class="w-lifemap"><div class="w-section-title">Карта жизни</div>
+<div class="w-lifemap-item checked">☑ Самостоятельные прогулки</div>
+<div class="w-lifemap-item">☐ Поездки на дачу</div>
+<div class="w-lifemap-item">☐ Рыбалка</div>
+</div>
+<div class="w-tree-mini">🌿 28 листьев · 1 плод · 2 вехи ⭐</div>
+<div class="w-streak">🔥 12 дней подряд</div>
+<div class="w-disclaimer">RenovaVia не заменяет консультацию врача</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item active"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: TAB 2 — СЕГОДНЯ -->
+<section class="slide">
+<div class="slide-number">04</div>
+<div class="slide-label">Вкладка «Сегодня»</div>
+<h2 class="slide-title">«Что делать сегодня» + <em>«Зачем»</em></h2>
+<p class="slide-sub">Не думать — открыть и видеть. 5 миссий, каждая с объяснением смысла. Выполнил — зелёная галочка.</p>
+<div class="phone">
+<div class="phone-status"><span class="phone-status-text">Сегодня</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div><div class="w-title">Что делать сегодня</div><div class="w-subtitle">День №42 · Осталось 2 действия</div></div></div>
+<div class="w-body">
+<div class="w-todo-item done"><div class="w-todo-chk">✓</div><div><div class="w-todo-name">Измерить давление</div><div class="w-todo-why">Зачем: контроль давления — ключевой фактор профилактики</div></div></div>
+<div class="w-todo-item done"><div class="w-todo-chk">✓</div><div><div class="w-todo-name">Отметить самочувствие</div><div class="w-todo-why">Зачем: вы и врач увидите реальный прогресс</div></div></div>
+<div class="w-todo-item"><div class="w-todo-chk"></div><div><div class="w-todo-name">Упражнения 15 мин</div><div class="w-todo-why">Зачем: активность связана с улучшением кровообращения</div></div></div>
+<div class="w-todo-item"><div class="w-todo-chk"></div><div><div class="w-todo-name">Прогулка 10 мин</div><div class="w-todo-why">Зачем: даже 10 мин связаны с улучшением кровообращения</div></div></div>
+<div class="w-todo-item"><div class="w-todo-chk"></div><div><div class="w-todo-name">Записать в дневник</div><div class="w-todo-why">Зачем: дневник — ваша карта. Без записей путь не виден</div></div></div>
+<div class="w-remaining">Осталось 2 действия</div>
+<div style="margin-top:14px;padding:10px;border-radius:8px;background:rgba(212,168,67,.03);border:1px solid rgba(212,168,67,.08)">
+<div style="font-size:.68rem;font-weight:700;color:var(--warm-gold);margin-bottom:4px">☀ Микропобеда</div>
+<div style="font-size:.75rem;color:var(--warm-text)">Сегодня давление лучше, чем неделю назад. <strong style="color:var(--warm-gold)">Вы контролируете ситуацию.</strong></div>
+</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: TAB 3 — ДНЕВНИК -->
+<section class="slide">
+<div class="slide-number">05</div>
+<div class="slide-label">Вкладка «Дневник»</div>
+<h2 class="slide-title">Давление + самочувствие +<br><em>упражнения</em></h2>
+<p class="slide-sub">Три вкладки внутри дневника. Запись давления — большой кнопкой. Самочувствие — 5 смайлов.</p>
+<div class="phone">
+<div class="phone-status"><span class="phone-status-text">Дневник</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div><div class="w-title">Дневник</div><div class="w-subtitle">17 июня 2026</div></div>
+<div style="display:flex;gap:6px"><span style="font-size:.62rem;font-weight:700;padding:4px 10px;border-radius:6px;background:var(--warm-accent);color:#fff">Давление</span><span style="font-size:.62rem;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--warm-bg);color:var(--warm-muted);border:1px solid var(--warm-border)">Самочувствие</span><span style="font-size:.62rem;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--warm-bg);color:var(--warm-muted);border:1px solid var(--warm-border)">Упражнения</span></div></div>
+<div class="w-body">
+<div style="text-align:center;padding:16px 0">
+<div style="font-size:.82rem;color:var(--warm-muted);margin-bottom:12px">Записать давление</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px">
+<div style="text-align:center"><div style="font-size:2.2rem;font-weight:800;color:var(--warm-accent)">132</div><div style="font-size:.62rem;color:var(--warm-muted)">систолическое</div></div>
+<div style="font-size:1.4rem;color:var(--warm-border)">/</div>
+<div style="text-align:center"><div style="font-size:2.2rem;font-weight:800;color:var(--warm-accent)">84</div><div style="font-size:.62rem;color:var(--warm-muted)">диастолическое</div></div>
+</div>
+<div style="display:inline-flex;padding:12px 32px;border-radius:12px;background:var(--warm-accent);color:#fff;font-size:.92rem;font-weight:700;border:none;cursor:pointer">Записать</div>
+</div>
+<div style="margin-top:10px;border-top:1px solid var(--warm-border);padding-top:14px">
+<div style="font-size:.68rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">Сегодня</div>
+<div class="w-diary-entry"><div class="w-diary-time">08:15</div><div><div class="w-diary-val">132/84</div><div class="w-diary-sub">Утренний замер · Пульс 72</div></div></div>
+</div>
+<div style="border-top:1px solid var(--warm-border);padding-top:14px">
+<div style="font-size:.68rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">Вчера</div>
+<div class="w-diary-entry"><div class="w-diary-time">08:30</div><div><div class="w-diary-val">128/82</div><div class="w-diary-sub">Утро · Пульс 68</div></div></div>
+<div class="w-diary-entry"><div class="w-diary-time">20:00</div><div><div class="w-diary-val">135/86</div><div class="w-diary-sub">Вечер · Пульс 74</div></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: TAB 4 — МОЙ ПУТЬ -->
+<section class="slide">
+<div class="slide-number">06</div>
+<div class="slide-label">Вкладка «Мой путь»</div>
+<h2 class="slide-title">Маршрут + Уровни + Вехи +<br>Дерево + История + Карта жизни</h2>
+<p class="slide-sub">6 подвкладок. Главная — дерево восстановления. Визуальный прогресс «я расту».</p>
+<div class="phone">
+<div class="phone-status"><span class="phone-status-text">Мой путь</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div><div class="w-title">Мой путь</div><div class="w-subtitle">Маршрут Б · Двигательное 🦵</div></div>
+<div style="display:flex;gap:4px;flex-wrap:wrap"><span style="font-size:.58rem;font-weight:700;padding:3px 7px;border-radius:5px;background:var(--warm-accent);color:#fff">Дерево</span><span style="font-size:.58rem;font-weight:600;padding:3px 7px;border-radius:5px;background:var(--warm-bg);color:var(--warm-muted);border:1px solid var(--warm-border)">Уровни</span><span style="font-size:.58rem;font-weight:600;padding:3px 7px;border-radius:5px;background:var(--warm-bg);color:var(--warm-muted);border:1px solid var(--warm-border)">Вехи</span><span style="font-size:.58rem;font-weight:600;padding:3px 7px;border-radius:5px;background:var(--warm-bg);color:var(--warm-muted);border:1px solid var(--warm-border)">История</span></div></div>
+<div class="w-body">
+<div class="w-tree-visual">
+<svg class="w-tree-svg" viewBox="0 0 200 220" fill="none">
+<ellipse cx="100" cy="210" rx="70" ry="7" fill="rgba(27,153,139,.06)"/>
+<path d="M97 208 C94 180 92 150 95 120 C97 95 99 75 100 55" stroke="#2ED3A5" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<path d="M103 208 C106 180 108 150 105 120 C103 95 101 75 100 55" stroke="#1b998b" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<path d="M98 130 C85 118 70 112 55 108" stroke="#2ED3A5" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+<path d="M102 115 C115 103 130 97 145 94" stroke="#1b998b" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+<path d="M99 85 C88 75 78 70 65 66" stroke="#2ED3A5" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+<path d="M101 75 C112 65 125 60 135 58" stroke="#1b998b" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+<circle cx="55" cy="105" r="10" fill="rgba(46,211,165,.1)" stroke="rgba(46,211,165,.15)" stroke-width="1"/>
+<circle cx="145" cy="91" r="10" fill="rgba(27,153,139,.1)" stroke="rgba(27,153,139,.15)" stroke-width="1"/>
+<circle cx="100" cy="52" r="16" fill="rgba(46,211,165,.08)" stroke="rgba(46,211,165,.12)" stroke-width="1"/>
+<circle cx="50" cy="100" r="3" fill="rgba(233,196,106,.25)" stroke="rgba(233,196,106,.35)" stroke-width="1"/>
+<circle cx="72" cy="74" r="3" fill="rgba(192,192,192,.2)" stroke="rgba(192,192,192,.3)" stroke-width="1"/>
+</svg>
+</div>
+<div class="w-tree-stats">
+<div class="w-tree-stat"><div class="w-tree-stat-val">28</div><div class="w-tree-stat-lbl">Листьев</div></div>
+<div class="w-tree-stat"><div class="w-tree-stat-val gold">1</div><div class="w-tree-stat-lbl">Плод</div></div>
+<div class="w-tree-stat"><div class="w-tree-stat-val silver">2</div><div class="w-tree-stat-lbl">Вехи ⭐</div></div>
+<div class="w-tree-stat"><div class="w-tree-stat-val">4</div><div class="w-tree-stat-lbl">Ветки</div></div>
+</div>
+<div style="margin-top:14px;font-size:.72rem;font-weight:700;color:var(--warm-muted);margin-bottom:6px">Следующая веха</div>
+<div style="padding:8px 12px;border-radius:8px;background:rgba(192,192,192,.04);border:1px solid rgba(192,192,192,.1)">
+<div style="font-size:.78rem;font-weight:700;color:var(--silver)">🎯 Первый выход из дома</div>
+<div style="font-size:.65rem;color:var(--warm-muted)">Уровень 2 · Самоотметка</div>
+</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: TAB 4 — МОЙ ПУТЬ (УРОВНИ) -->
+<section class="slide">
+<div class="slide-number">07</div>
+<div class="slide-label">Мой путь → Уровни + Вехи</div>
+<h2 class="slide-title">Уровни — по достижениям.<br>Вехи — <em>по жизни</em>.</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+<div class="phone" style="width:340px">
+<div class="phone-status"><span class="phone-status-text">Уровни</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div class="w-title">5 уровней пути</div></div>
+<div class="w-body">
+<div class="w-levels-list">
+<div class="w-level done"><span class="w-level-icon">🌱</span><div><div class="w-level-name">1. Первые шаги</div><div class="w-level-sub">✅ Достигнут · День 14</div></div></div>
+<div class="w-level active"><span class="w-level-icon">🌿</span><div><div class="w-level-name">2. Стабильность</div><div class="w-level-sub">Текущий уровень</div><span class="level badge-next">До уровня 3: 4 задания</span></div></div>
+<div class="w-level"><span class="w-level-icon">🌳</span><div><div class="w-level-name">3. Возвращение активности</div><div class="w-level-sub">🔒 Закрыт</div></div></div>
+<div class="w-level"><span class="w-level-icon">🌳</span><div><div class="w-level-name">4. Независимость</div><div class="w-level-sub">🔒 Закрыт</div></div></div>
+<div class="w-level"><span class="w-level-icon">🌲</span><div><div class="w-level-name">5. Новый маршрут</div><div class="w-level-sub">🔒 Закрыт</div></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+<div class="phone" style="width:340px">
+<div class="phone-status"><span class="phone-status-text">Вехи</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div class="w-title">Вехи жизни ⭐</div></div>
+<div class="w-body">
+<div class="w-milestones-list">
+<div class="w-milestone done"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Понял, что со мной</div></div>
+<div class="w-milestone done"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Первое измерение давления</div></div>
+<div class="w-milestone done"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Первая прогулка</div></div>
+<div class="w-milestone done"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Попросил помощи</div></div>
+<div class="w-milestone"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Самостоятельно оделся</div></div>
+<div class="w-milestone"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Первый поход в магазин</div></div>
+<div class="w-milestone"><span class="w-milestone-icon">🎯</span><div class="w-milestone-name">Вернулся к хобби</div></div>
+</div>
+<div style="margin-top:12px;padding:8px 12px;border-radius:8px;background:rgba(27,153,139,.04);border:1px solid rgba(27,153,139,.08)">
+<div style="font-size:.68rem;font-weight:700;color:var(--warm-accent)">Отметить веху</div>
+<div style="font-size:.62rem;color:var(--warm-muted)">Сегодня я впервые...</div>
+<div style="display:flex;gap:6px;margin-top:6px"><input type="text" style="flex:1;padding:6px 10px;border-radius:6px;border:1px solid var(--warm-border);background:var(--warm-bg);font-size:.68rem;font-family:'PT Sans',sans-serif"><button style="padding:6px 12px;border-radius:6px;background:var(--warm-accent);color:#fff;font-size:.68rem;font-weight:700;border:none">Записать</button></div>
+</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: TAB 4 — МОЙ ПУТЬ (ИСТОРИЯ + КАРТА ЖИЗНИ) -->
+<section class="slide">
+<div class="slide-number">08</div>
+<div class="slide-label">Мой путь → История + Карта жизни</div>
+<h2 class="slide-title">Цифровая биография + <em>К чему вернуться</em></h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+<div class="phone" style="width:340px">
+<div class="phone-status"><span class="phone-status-text">Моя история</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div class="w-title">Моя история</div></div>
+<div class="w-body">
+<div class="w-story-entry"><div style="min-width:45px"><div class="w-story-day">День 42</div><div class="w-story-icon">⭐</div></div><div><div class="w-story-title">Впервые вышел на улицу</div><div class="w-story-desc">Веха жизни · Самостоятельно</div></div></div>
+<div class="w-story-entry"><div style="min-width:45px"><div class="w-story-day">День 30</div><div class="w-story-icon">🌿</div></div><div><div class="w-story-title">Прогулял 15 минут</div><div class="w-story-desc">Маршрут Б · Уровень 2</div></div></div>
+<div class="w-story-entry"><div style="min-width:45px"><div class="w-story-day">День 14</div><div class="w-story-icon">📊</div></div><div><div class="w-story-title">Месяц под контролем</div><div class="w-story-desc">Давление стабильно 14 дней</div></div></div>
+<div class="w-story-entry"><div style="min-width:45px"><div class="w-story-day">День 1</div><div class="w-story-icon">🌱</div></div><div><div class="w-story-title">Первый день на пути</div><div class="w-story-desc">Начало маршрута Б</div></div></div>
+<div class="w-story-input"><input type="text" class="w-story-field" placeholder="Сегодня я впервые..."><button class="w-story-btn">Записать</button></div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+<div class="phone" style="width:340px">
+<div class="phone-status"><span class="phone-status-text">Карта жизни</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div class="w-title">Моя карта жизни</div></div>
+<div class="w-body">
+<div class="w-lifemap-check checked"><div class="w-lifemap-chk">✓</div><div class="w-lifemap-text">Самостоятельные прогулки</div></div>
+<div class="w-lifemap-check checked"><div class="w-lifemap-chk">✓</div><div class="w-lifemap-text">Поездки на дачу</div></div>
+<div class="w-lifemap-check"><div class="w-lifemap-chk"></div><div class="w-lifemap-text">Рыбалка</div></div>
+<div class="w-lifemap-check"><div class="w-lifemap-chk"></div><div class="w-lifemap-text">Работа</div></div>
+<div class="w-lifemap-check"><div class="w-lifemap-chk"></div><div class="w-lifemap-text">Вождение</div></div>
+<div class="w-lifemap-check"><div class="w-lifemap-chk"></div><div class="w-lifemap-text">Путешествия</div></div>
+<div class="w-lifemap-check"><div class="w-lifemap-chk"></div><div class="w-lifemap-text">Игра с внуками на полу</div></div>
+<div class="w-lifemap-check"><div class="w-lifemap-chk"></div><div class="w-lifemap-text">Приготовление любимых блюд</div></div>
+<div style="margin-top:14px;padding:10px;border-radius:8px;background:rgba(27,153,139,.04);border:1px solid rgba(27,153,139,.08);text-align:center">
+<div style="font-size:.72rem;font-weight:700;color:var(--warm-accent)">+ Добавить свою цель</div>
+</div>
+<div style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--warm-border);font-size:.68rem;color:var(--warm-muted);font-style:italic;line-height:1.4;text-align:center">«Не давление ради. Жизнь ради.»</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: TAB 5 — ЕЩЁ -->
+<section class="slide">
+<div class="slide-number">09</div>
+<div class="slide-label">Вкладка «Ещё»</div>
+<h2 class="slide-title">Паспорт · Капсула · Семья ·<br><em>Настройки</em></h2>
+<p class="slide-sub">Все остальные функции — в пятой вкладке. Список с иконками — просто и понятно.</p>
+<div class="phone">
+<div class="phone-status"><span class="phone-status-text">Ещё</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div style="padding:14px 18px">
+<div style="font-size:1.05rem;font-weight:700;color:var(--warm-text);margin-bottom:14px">Ещё</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border-bottom:1px solid var(--warm-border)"><span style="font-size:20px">🪪</span><div><div style="font-size:.82rem;font-weight:700;color:var(--warm-text)">Паспорт восстановления</div><div style="font-size:.65rem;color:var(--warm-muted)">Визитная карточка вашего пути</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border-bottom:1px solid var(--warm-border)"><span style="font-size:20px">⏳</span><div><div style="font-size:.82rem;font-weight:700;color:var(--warm-text)">Капсула времени</div><div style="font-size:.65rem;color:var(--warm-muted)">Книга вашего восстановления</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border-bottom:1px solid var(--warm-border)"><span style="font-size:20px">👨‍👩‍👦</span><div><div style="font-size:.82rem;font-weight:700;color:var(--warm-text)">Семья</div><div style="font-size:.65rem;color:var(--warm-muted)">Индекс семьи 84% · Елена активна</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border-bottom:1px solid var(--warm-border)"><span style="font-size:20px">🎯</span><div><div style="font-size:.82rem;font-weight:700;color:var(--warm-text)">Боссы рисков</div><div style="font-size:.65rem;color:var(--warm-muted)">4 риска · 2 побеждены</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border-bottom:1px solid var(--warm-border)"><span style="font-size:20px">⚙️</span><div><div style="font-size:.82rem;font-weight:700;color:var(--warm-text)">Настройки</div><div style="font-size:.65rem;color:var(--warm-muted)">Профиль · Уведомления · Тариф</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border-bottom:1px solid var(--warm-border)"><span style="font-size:20px">❓</span><div><div style="font-size:.82rem;font-weight:700;color:var(--warm-text)">Помощь</div><div style="font-size:.65rem;color:var(--warm-muted)">Частые вопросы · Контакты</div></div></div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: ПАСПОРТ + КАПСУЛА -->
+<section class="slide">
+<div class="slide-number">10</div>
+<div class="slide-label">Паспорт + Капсула</div>
+<h2 class="slide-title">Из «Ещё» → <em>Паспорт</em> и <em>Капсула</em></h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+<div class="phone" style="width:340px">
+<div class="phone-status"><span class="phone-status-text">Паспорт</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-body w-passport">
+<div style="font-size:.58rem;font-weight:700;color:var(--warm-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">RenovaVia</div>
+<div style="font-family:'PT Serif',serif;font-size:1.05rem;font-weight:700;color:var(--warm-text);margin-bottom:10px">Паспорт восстановления</div>
+<div style="border-top:2px solid var(--warm-accent);margin-bottom:10px"></div>
+<div class="w-passport-name">Константин</div>
+<div class="w-passport-grid">
+<div class="w-passport-stat"><div class="w-passport-lbl">Маршрут</div><div class="w-passport-val accent">⚡ Комплексное</div></div>
+<div class="w-passport-stat"><div class="w-passport-lbl">День пути</div><div class="w-passport-val">127</div></div>
+<div class="w-passport-stat"><div class="w-passport-lbl">Уровень</div><div class="w-passport-val gold">🌳 Независимость</div></div>
+<div class="w-passport-stat"><div class="w-passport-lbl">Индекс</div><div class="w-passport-val accent">78/100</div></div>
+</div>
+<div class="w-passport-section"><div class="w-passport-section-title">Вехи</div>
+<div class="w-passport-ms done">✅ Понял, что со мной</div>
+<div class="w-passport-ms done">✅ Первый выход из дома</div>
+<div class="w-passport-ms done">✅ Самостоятельно оделся</div>
+<div class="w-passport-ms">□ Вернулся к хобби</div>
+</div>
+<div class="w-passport-section"><div class="w-passport-section-title">Семья</div>
+<div class="w-passport-stat"><div class="w-passport-lbl">Индекс семьи</div><div class="w-passport-val gold">84%</div></div>
+</div>
+<div class="w-passport-footer"><div class="w-passport-brand">RenovaVia Recovery Path™</div><div class="w-passport-sub">Цифровая система маршрутизации</div></div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+<div class="phone" style="width:340px">
+<div class="phone-status"><span class="phone-status-text">Капсула</span></div>
+<div class="phone-screen" style="padding-bottom:72px">
+<div class="w">
+<div class="w-header"><div class="w-title">Капсула времени</div></div>
+<div class="w-body">
+<div style="text-align:center;margin-bottom:12px"><div style="font-size:.72rem;font-weight:700;color:var(--sky);margin-bottom:4px">Прошёл 90 дней</div><div class="w-capsule-q">Какое событие этого месяца было самым важным?</div></div>
+<textarea class="w-capsule-input" placeholder="2-3 предложения..."></textarea>
+<button class="w-capsule-btn">Записать в капсулу</button>
+<div style="margin-top:14px;border-top:1px solid var(--warm-border);padding-top:12px">
+<div style="font-size:.68rem;font-weight:700;color:var(--warm-gold);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase">Мои записи</div>
+<div style="padding:8px;border-left:2px solid rgba(14,165,233,.2);margin-bottom:8px;padding-left:10px"><div style="font-size:.58rem;font-weight:700;color:var(--sky)">День 365</div><div style="font-size:.68rem;color:var(--warm-muted);font-style:italic">«Год назад я не мог ходить. Сегодня гуляю 30 минут.»</div></div>
+<div style="padding:8px;border-left:2px solid rgba(14,165,233,.2);margin-bottom:8px;padding-left:10px"><div style="font-size:.58rem;font-weight:700;color:var(--sky)">День 90</div><div style="font-size:.68rem;color:var(--warm-muted);font-style:italic">«Важнее всего — первый выход на улицу.»</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="phone-nav">
+<div class="phone-nav-item"><span class="phone-nav-icon">🏠</span><span class="phone-nav-label">Кабинет</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">✅</span><span class="phone-nav-label">Сегодня</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">📊</span><span class="phone-nav-label">Дневник</span></div>
+<div class="phone-nav-item"><span class="phone-nav-icon">🌿</span><span class="phone-nav-label">Мой путь</span></div>
+<div class="phone-nav-item active"><span class="phone-nav-icon">☰</span><span class="phone-nav-label">Ещё</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: СЕМЕЙНАЯ ПАНЕЛЬ -->
+<section class="slide">
+<div class="slide-number">11</div>
+<div class="slide-label">Родственник</div>
+<h2 class="slide-title">Панель семьи — <em>десктоп</em></h2>
+<p class="slide-sub">Родственник чаще заходит с компьютера. Широкий экран — 4 индикатора + Индекс семьи + Выгорание + Помощь.</p>
+<div class="desktop-frame">
+<div class="desktop-header">
+<div class="desktop-logo">RenovaVia</div>
+<div class="desktop-nav">
+<div class="desktop-nav-item active">Панель семьи</div>
+<div class="desktop-nav-item">Настройки</div>
+<div class="desktop-nav-item">Выход</div>
+</div>
+</div>
+<div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div style="padding:18px;border-radius:12px;background:var(--warm-card);border:1px solid var(--warm-border)">
+<div style="font-size:.72rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">Индекс семьи</div>
+<div style="display:flex;align-items:center;gap:12px"><div style="font-size:2rem;font-weight:800;color:var(--warm-gold)">84</div><div style="font-size:.82rem;color:var(--warm-muted)">/100</div><div style="flex:1;height:8px;background:var(--warm-border);border-radius:4px;overflow:hidden"><div style="height:100%;width:84%;background:linear-gradient(90deg,var(--warm-gold),var(--green));border-radius:4px"></div></div></div>
+</div>
+<div style="padding:18px;border-radius:12px;background:var(--warm-card);border:1px solid var(--warm-border)">
+<div style="font-size:.72rem;font-weight:700;color:var(--warm-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">Ваше самочувствие</div>
+<div style="font-size:1.2rem;font-weight:800;color:var(--sky)">14/20</div>
+<div style="font-size:.72rem;color:var(--warm-muted)">⚠ Сон хуже на этой неделе. Не забывайте о себе, Елена.</div>
+</div>
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+<div class="w-family-ind green"><div class="w-family-ind-icon">💚</div><div class="w-family-ind-lbl">Давление</div><div class="w-family-ind-val">НОРМА ✅</div></div>
+<div class="w-family-ind green"><div class="w-family-ind-icon">💚</div><div class="w-family-ind-lbl">Активность</div><div class="w-family-ind-val">80%</div></div>
+<div class="w-family-ind green"><div class="w-family-ind-icon">💚</div><div class="w-family-ind-lbl">Настроение</div><div class="w-family-ind-val">ХОРОШЕЕ</div></div>
+<div class="w-family-ind green"><div class="w-family-ind-icon">💚</div><div class="w-family-ind-lbl">Пропущено</div><div class="w-family-ind-val">0 ✅</div></div>
+</div>
+<div style="padding:14px;border-radius:10px;background:var(--warm-card);border:1px solid var(--warm-border)">
+<div style="font-size:.72rem;font-weight:700;color:var(--warm-gold);margin-bottom:8px">Помогите сегодня</div>
+<div class="w-family-help">Проверить давление (вечерний замер)</div>
+<div class="w-family-help">Помочь с прогулкой (10 мин)</div>
+</div>
+<div style="padding:14px;border-radius:10px;background:var(--warm-card);border:1px solid var(--warm-border)">
+<div style="font-size:.72rem;font-weight:700;color:var(--warm-accent);margin-bottom:8px">Колесо восстановления</div>
+<div style="font-size:.72rem;color:var(--warm-muted);line-height:1.5">🏃 Движение 70% · 🗣 Речь 60% ⚠ · 🧠 Память 80% · 😊 Настроение 75% · 🏠 Самостоятельность 65%</div>
+</div>
+</div>
+<div class="desktop-footer">RenovaVia не заменяет консультацию врача · renovavia.ru</div>
+</div>
+</section>
+
+<!-- SLIDE 12: PUBLIC SITE -->
+<section class="slide">
+<div class="slide-number">12</div>
+<div class="slide-label">Публичный сайт</div>
+<h2 class="slide-title">Главная — <em>формула бренда</em></h2>
+<p class="slide-sub">renovavia.ru — первое впечатление. Формула + модель + тарифы + CTA. Тёплый минимализм, не клиника.</p>
+<div class="desktop-frame">
+<div class="desktop-header">
+<div class="desktop-logo">RenovaVia</div>
+<div class="desktop-nav">
+<div class="desktop-nav-item active">Главная</div>
+<div class="desktop-nav-item">Методология</div>
+<div class="desktop-nav-item">Тарифы</div>
+<div class="desktop-nav-item">Партнёрам</div>
+<div class="desktop-nav-item" style="background:var(--warm-accent);color:#fff;border-radius:8px">Начать путь</div>
+</div>
+</div>
+<div class="desktop-hero">
+<h1>Вы не болеете.<br>Вы <em>проходите путь</em>.</h1>
+<p>Цифровая система маршрутизации восстановления после инсульта. Жизнь → Путь → Семья → Прогресс → Новая жизнь.</p>
+<div class="desktop-formula">
+<div class="desktop-formula-item"><div class="desktop-formula-who" style="color:var(--warm-accent)">Пациент</div><div class="desktop-formula-what">видит путь</div></div>
+<div class="desktop-formula-item"><div class="desktop-formula-who" style="color:var(--warm-gold)">Родственник</div><div class="desktop-formula-what">видит контроль</div></div>
+<div class="desktop-formula-item"><div class="desktop-formula-who" style="color:var(--sky)">Специалист</div><div class="desktop-formula-what">видит динамику</div></div>
+<div class="desktop-formula-item"><div class="desktop-formula-who" style="color:var(--rose)">Система</div><div class="desktop-formula-what">видит риски</div></div>
+</div>
+<a class="desktop-hero-cta">Начать свой путь →</a>
+<div style="font-size:.62rem;color:var(--warm-muted);margin-top:8px">Бесплатный старт · Без привязки карты</div>
+</div>
+<div class="desktop-sections">
+<div class="desktop-section"><h3>5 маршрутов</h3><p>5 вопросов → ваш маршрут. А-Д. Разные пути восстановления.</p></div>
+<div class="desktop-section"><h3>Индекс восстановления</h3><p>Одно число 0-100. Вчера 68, сегодня 72 — пациент растёт.</p></div>
+<div class="desktop-section"><h3>Карта жизни</h3><p>«Вернуться к рыбалке» — не давление ради. Жизнь ради.</p></div>
+<div class="desktop-section"><h3>Семья рядом</h3><p>4 индикатора + Индекс семьи. Восстанавливается семья.</p></div>
+</div>
+<div class="desktop-footer">RenovaVia не заменяет консультацию врача и не оказывает медицинские услуги · ИНН 5029299978</div>
+</div>
+</section>
+
+<!-- SLIDE 13: PRINCIPLES -->
+<section class="slide">
+<div class="slide-number">13</div>
+<div class="slide-label">Принципы дизайна</div>
+<h2 class="slide-title">7 правил <em>для 55+</em></h2>
+<div class="principle"><div class="principle-num">01</div><div class="principle-text"><strong>Шрифт ≥16px.</strong> Ключевые числа — 32-48px. Пациент не щурится.</div></div>
+<div class="principle"><div class="principle-num">02</div><div class="principle-text"><strong>Контраст ≥4.5:1.</strong> Бирюзовый на белом, не серый на сером. Каждый текст читается.</div></div>
+<div class="principle"><div class="principle-num">03</div><div class="principle-text"><strong>Кнопки ≥44×44px.</strong> Палец попадает с первого раза. Без точного прицеливания.</div></div>
+<div class="principle"><div class="principle-num">04</div><div class="principle-text"><strong>Один экран — одна задача.</strong> Не 10 действий. 2-3. «Осталось 2 действия» — и всё.</div></div>
+<div class="principle"><div class="principle-num">05</div><div class="principle-text"><strong>Нижние вкладки — всегда видны.</strong> Не прячутся. Не скроллятся. 5 кнопок — 5 миров.</div></div>
+<div class="principle"><div class="principle-num">06</div><div class="principle-text"><strong>Тёплый, не клинический.</strong> Бирюзовый + белый + золотой. Не «больница», а «дом».</div></div>
+<div class="principle"><div class="principle-num">07</div><div class="principle-text"><strong>Дисклеймер на каждом экране.</strong> Юридическая защита. Мелкий текст внизу — но всегда есть.</div></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "Webhook": {
+    "main": [
+      [
+        {"node": "Telegram Notify", "type": "main", "index": 0},
+        {"node": "Add to Google Sheet", "type": "main", "index": 0},
+        {"node": "Welcome Email", "type": "main", "index": 0}
+      ]
+    ]
+  },
+  "Welcome Email": {
+    "main": [
+      [
+        {"node": "Wait 24h", "type": "main", "index": 0}
+      ]
+    ]
+  },
+  "Wait 24h": {
+    "main": [
+      [
+        {"node": "Reminder Email", "type": "main", "index": 0}
+      ]
+    ]
+  }
+}

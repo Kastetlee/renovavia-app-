@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Отчёты — RenovaVia</title>
+<meta property="og:title" content="Отчёты — RenovaVia">
+<meta property="og:url" content="https://renovavia.ru/reports.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="local-fonts.css">
+<link rel="preload" href="style.css?v=55" as="style">
+<link rel="stylesheet" href="style.css?v=55">
+<style>
+.rep-wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.rep-hero{text-align:center;padding:40px 0 30px}
+.rep-hero h1{font-size:32px;font-weight:900;color:#e9c46a;margin-bottom:6px}
+.rep-subtitle{font-size:18px;color:#2dd4bf;font-weight:700;margin-bottom:10px}
+.rep-hero p{font-size:15px;color:rgba(240,236,226,0.7);font-weight:600}
+.section-banner{background:rgba(233,196,106,0.9);border:2px solid #e9c46a;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.section-banner h2{color:#0d1b2a;font-size:22px;font-weight:900;margin:0 0 4px}
+.section-banner p{color:#1b3a4b;font-size:15px;margin:0;font-weight:700}
+.rep-section{background:#0d1b2a;border:1px solid rgba(45,212,191,0.4);border-radius:12px;padding:24px;margin-bottom:20px}
+.rep-section h3{color:#2dd4bf;font-size:20px;font-weight:800;margin-bottom:12px}
+.rep-section p,.rep-section li{font-size:15px;line-height:1.6;color:#f0ece2;font-weight:600}
+.flag-card{background:#0a1628;border:2px solid rgba(248,113,113,0.5);border-radius:12px;padding:20px;margin-bottom:14px}
+.flag-card h4{color:#f87171;font-size:17px;font-weight:800;margin:0 0 8px}
+.flag-card p{color:#f0ece2;font-size:15px;line-height:1.6;margin:0;font-weight:600}
+.flag-urgent{background:rgba(248,113,113,0.12);border:2px solid #f87171;border-radius:10px;padding:16px 20px;margin-top:16px;text-align:center}
+.flag-urgent h4{color:#f87171;font-size:18px;font-weight:900;margin:0 0 6px}
+.flag-urgent p{color:#f0ece2;font-size:15px;font-weight:700;margin:0}
+.rel-history-row{display:grid;grid-template-columns:90px 80px 60px 90px 100px 90px 90px;gap:6px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px;color:#f0ece2;font-weight:600}
+.rel-history-row.header{color:#2dd4bf;font-weight:800;font-size:13px}
+@media(max-width:700px){.rel-history-row{grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:13px}}
+.rel-export-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-size:16px;font-weight:700;background:rgba(233,196,106,0.15);color:#e9c46a;border:2px solid rgba(233,196,106,0.5);border-radius:8px;cursor:pointer;transition:all .2s;margin-top:12px}
+.rel-export-btn:hover{background:rgba(233,196,106,0.25);border-color:#e9c46a}
+.lock-msg{text-align:center;padding:60px 20px}
+.lock-msg h2{color:#e9c46a;font-size:24px;margin-bottom:10px}
+.lock-msg p{color:rgba(240,236,226,0.7);font-size:16px}
+</style>
+</head>
+<body style="visibility:hidden">
+<nav style="position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(13,27,42,0.95);border-bottom:1px solid rgba(233,196,106,0.3);padding:12px 20px;display:flex;align-items:center;justify-content:space-between">
+    <a href="me.php" style="color:#e9c46a;font-size:16px;font-weight:700;text-decoration:none">&#8592; Личный кабинет</a>
+    <a href="index.html" style="color:#2dd4bf;font-size:14px;font-weight:600;text-decoration:none">RenovaVia</a>
+</nav>
+<div class="rep-wrap" id="repContent" style="margin-top:80px">
+
+<div class="rep-hero">
+<h1>?? Отчёты</h1>
+<div class="rep-subtitle">Красные флаги и наблюдение для родственников</div>
+<p>Контроль состояния пациента и рекомендации для близких</p>
+</div>
+
+<div class="section-banner">
+<h2>?? Блок 9 — Красные флаги</h2>
+<p>Признаки, требующие немедленного обращения за медицинской помощью</p>
+</div>
+
+<div class="rep-section">
+<div class="flag-card">
+<h4>?? Внезапная слабость в руке или ноге</h4>
+<p>Если одна рука или нога вдруг стала слабой, «не слушается» — немедленно вызывайте скорую. Это может быть признаком повторного инсульта.</p>
+</div>
+<div class="flag-card">
+<h4>?? Нарушение речи</h4>
+<p>Речь стала невнятной, человек не может подобрать слова, или не понимает обращённую к нему речь — вызывайте скорую помощь.</p>
+</div>
+<div class="flag-card">
+<h4>?? Перекос лица</h4>
+<p>Если одна сторона лица «провисла», уголок рта опустился, улыбка асимметрична — это классический признак инсульта. Не ждите — вызывайте 103.</p>
+</div>
+<div class="flag-card">
+<h4>?? Онемение руки или ноги</h4>
+<p>Внезапное онемение или потеря чувствительности с одной стороны тела — повод для экстренного обращения.</p>
+</div>
+<div class="flag-card">
+<h4>?? Сильная головная боль</h4>
+<p>Внезапная очень сильная головная боль, «как удар», особенно если сопровождается другими симптомами — вызывайте скорую.</p>
+</div>
+<div class="flag-card">
+<h4>?? Потеря сознания</h4>
+<p>Даже кратковременная потеря сознания, головокружение, нарушение координации — немедленно вызывайте скорую помощь.</p>
+</div>
+<div class="flag-urgent">
+<h4>?? При любом из этих признаков — вызывайте скорую: 103</h4>
+<p>Каждая минута счёта. Не ждите, что «пройдёт само». Лучше перестраховаться, чем опоздать.</p>
+</div>
+</div>
+
+<div class="section-banner" style="margin-top:24px">
+<h2>?? Блок 10 — Для родственников</h2>
+<p>Данные из суточного контроля ФЛАГМАНа</p>
+</div>
+
+<div class="rep-section">
+<p style="margin-bottom:16px;font-size:17px;color:#e9c46a;font-weight:700">?? Заполняйте суточный контроль в ФЛАГМАНе — данные автоматически появятся здесь.</p>
+<a href="care.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;margin-bottom:16px;background:rgba(233,196,106,0.12);border:1px solid rgba(233,196,106,0.4);border-radius:8px;color:#e9c46a;font-weight:700;text-decoration:none;font-size:15px">?? Инструкции по уходу — 8 статей для родственников ></a>
+<div id="relHistory"></div>
+<button class="rel-export-btn" onclick="exportRelData()">?? Скачать отчёт для врача</button>
+</div>
+
+</div>
+
+<script src="main.js?v=55"></script>
+<script>
+function esc(s){if(!s)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function loadRoadmapDays(){
+    var days=[];
+    for(var i=0;i<30;i++){
+        var d=new Date();
+        d.setDate(d.getDate()-i);
+        var mm=String(d.getMonth()+1).padStart(2,'0');
+        var dd=String(d.getDate()).padStart(2,'0');
+        var key=d.getFullYear()+'-'+mm+'-'+dd;
+        try{
+            var data=JSON.parse(localStorage.getItem('rv_daily_'+key));
+            if(data&&Object.keys(data).length>0){
+                data._date=key;
+                data._display=dd+'.'+mm+'.'+d.getFullYear();
+                days.push(data);
+            }
+        }catch(e){}
+    }
+    return days;
+}
+
+function renderRelHistory(){
+    var days=loadRoadmapDays();
+    var el=document.getElementById('relHistory');
+    if(!el)return;
+    if(!days.length){
+        el.innerHTML='<div style="text-align:center;padding:30px"><p style="color:#e9c46a;font-size:18px;font-weight:700">Пока нет записей</p><p style="color:rgba(240,236,226,0.7);font-size:15px">Заполняйте суточный контроль в <a href="roadmap.html" style="color:#2dd4bf;font-weight:700">ФЛАГМАНе</a> — данные появятся здесь автоматически</p></div>';
+        return;
+    }
+    var html='<h4 style="color:#e9c46a;font-size:18px;margin:0 0 16px">?? Записи суточного контроля ('+days.length+' дн.)</h4>';
+    html+='<div class="rel-history-row header"><span>Дата</span><span>Давление</span><span>Пульс</span><span>Настроение</span><span>Самочувст.</span><span>Упражнения</span><span>Лекарства</span></div>';
+    days.forEach(function(r){
+        html+='<div class="rel-history-row">';
+        html+='<span>'+esc(r._display)+'</span>';
+        html+='<span>'+(r.bp||'—')+'</span>';
+        html+='<span>'+(r.pulse||'—')+'</span>';
+        html+='<span>'+(r.mood!=null?r.mood+'/10':'—')+'</span>';
+        html+='<span>'+(r.wellbeing!=null?r.wellbeing+'/10':'—')+'</span>';
+        html+='<span>'+(r.exercises===true?'?':r.exercises===false?'?':'—')+'</span>';
+        html+='<span>'+(r.meds===true?'?':r.meds===false?'?':'—')+'</span>';
+        html+='</div>';
+    });
+    el.innerHTML=html;
+}
+
+function exportRelData(){
+    var days=loadRoadmapDays();
+    if(!days.length){alert('Нет данных для экспорта');return}
+    var text='ОТЧЁТ ДЛЯ ВРАЧА — RenovaVia\n';
+    text+='Дата формирования: '+new Date().toLocaleDateString('ru-RU')+'\n\n';
+    text+='Дата\tДавление\tПульс\tНастроение\tСамочувствие\tУпражнения\tЛекарства\tСон\tВес\tБоль\tГоловокружение\tРечь\tПамять\n';
+    days.forEach(function(r){
+        text+=r._display+'\t'+(r.bp||'')+'\t'+(r.pulse||'')+'\t'+(r.mood!=null?r.mood:'')+'\t'+(r.wellbeing!=null?r.wellbeing:'')+'\t'+(r.exercises===true?'Да':r.exercises===false?'Нет':'')+'\t'+(r.meds===true?'Да':r.meds===false?'Нет':'')+'\t'+(r.sleep||'')+'\t'+(r.weight||'')+'\t'+(r.pain!=null?r.pain:'')+'\t'+(r.dizziness||'')+'\t'+(r.speech!=null?r.speech:'')+'\t'+(r.memory!=null?r.memory:'')+'\n';
+    });
+    var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='renovavia-report-'+new Date().toLocaleDateString('ru-RU').replace(/\./g,'-')+'.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function checkAccess(){
+    fetch('/auth.php?action=me',{credentials:'same-origin'})
+    .then(function(r){
+        if(r.status===401){showLock('Необходима авторизация');return null}
+        return r.json();
+    })
+    .then(function(data){
+        if(!data)return;
+        if(!data.ok){showLock('Ошибка авторизации');return}
+        var sub=data.subscription;
+        if(!sub||!sub.active){showLock('Нужна активная подписка');return}
+        var allowed=['support','yearly'];
+        if(allowed.indexOf(sub.service)===-1){showLock('Отчёты доступны с тарифом RenovaVia Восстановление');return}
+        document.body.style.visibility='visible';
+        document.body.classList.add('rv-access-granted');
+        renderRelHistory();
+    })
+    .catch(function(){showLock('Ошибка проверки доступа')});
+}
+
+function showLock(msg){
+    var c=document.getElementById('repContent');
+    if(!c)return;
+    c.innerHTML='<div class="lock-msg"><h2>?? '+esc(msg)+'</h2><p><a href="me.php" style="color:#2dd4bf;font-weight:700">Перейти в личный кабинет</a></p></div>';
+    document.body.style.visibility='visible';
+}
+
+checkAccess();
+</script>
+</body>
+</html>

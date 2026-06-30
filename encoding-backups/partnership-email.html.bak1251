@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Шаблон письма о сотрудничестве — RenovaVia</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><a href="services.html">Услуги</a></li><li><span>Шаблон письма</span></li></ol></nav>
+        <h1>Шаблоны писем о сотрудничестве</h1>
+        <p>Готовые тексты для рассылки партнёрам. Копируйте, подставляйте свои данные, отправляйте с info@renovavia.ru.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:800px">
+
+        <div class="section-label">Диагностические центры</div>
+        <h2 class="section-title">МРТ / КТ / УЗИ / Анализы</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Сотрудничество с платформой реабилитации RenovaVia — целевые пациенты на МРТ/КТ
+
+Здравствуйте, [Имя руководителя]!
+
+Меня зовут Емельянов Константин Александрович, я основатель платформы RenovaVia (renovavia.ru) — цифровой платформы реабилитации после инсульта.
+
+Мы объединяем пациентов, перенёсших инсульт, и их родственников. На платформе — индивидуальные программы реабилитации, чат-бот поддержки, каталог оборудования и блоги с историями восстановления.
+
+Нам нужны партнёры-диагностические центры, которым мы будем направлять пациентов на:
+• МРТ и КТ головного мозга (контроль после инсульта)
+• УЗИ сосудов шеи (дуплексное сканирование)
+• Лабораторные анализы (коагулограмма, липидный профиль, биохимия)
+
+Что даёт партнёрство с RenovaVia:
+1. Целевые пациенты — люди, которым нужна именно ваша услуга, уже сейчас
+2. Площадка для размещения — ваш центр с рейтингом, отзывами, скидкой для наших пользователей
+3. Без абонентской платы — аффилиатная модель: 5–15% от сделки через платформу
+4. Аналитика — вы видите, сколько переходов, сколько записей, какая конверсия
+
+Скидка для пользователей RenovaVia — по вашему выбору. Чем выше скидка — тем выше ваш центр в выдаче.
+
+Мы готовы начать с пилотного периода 3 месяца без комиссии — чтобы вы оценили поток пациентов.
+
+Буду рад обсудить детали по телефону или в Zoom.
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="section-label">Аптеки и доставка лекарств</div>
+        <h2 class="section-title">Доставка препаратов и поиск наличия</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Партнёрство RenovaVia ? [Название аптеки] — доставка лекарств пациентам после инсульта
+
+Здравствуйте, [Имя]!
+
+Я основатель RenovaVia — платформы реабилитации после инсульта (renovavia.ru). Наши пользователи — пациенты и их родственники, которые регулярно нуждаются в рецептурных препаратах (антикоагулянты, статины, антигипертензивные).
+
+Предлагаем сотрудничество:
+
+Пациент на платформе > вводит название препарата > видит вашу аптеку с наличием и ценой > заказывает доставку
+
+Что вы получаете:
+• Целевые заказы — пациенты после инсульта — постоянные клиенты (лекарства на долгосрочный приём)
+• Размещение в каталоге — аптека с бейджем «Партнёр RenovaVia»
+• Аффилиатная модель: 5–10% от заказа через платформу, без абонентской платы
+• Или фиксированное размещение: 3,000?/мес — без комиссии
+
+Скидка пользователям RenovaVia (даже 5%) ставит вас выше конкурентов в выдаче.
+
+Готовы запустить пилот без комиссии на 2 месяца.
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="section-label">Социальное такси</div>
+        <h2 class="section-title">Транспорт для маломобильных</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Сотрудничество — социальное такси для пациентов RenovaVia
+
+Здравствуйте, [Имя]!
+
+Я основатель RenovaVia — платформы реабилитации после инсульта (renovavia.ru). Многие наши пользователи — маломобильные люди на колясках или с ходунками. Им регулярно нужно:
+• Добраться до МРТ/КТ и приёмов врача
+• Доехать до реабилитационного центра
+• Транспорт «от двери до двери» с помощью водителя
+
+Предлагаем партнёрство: ваши автомобили с подъёмником для коляски — в нашем каталоге услуг.
+
+Пациент на платформе > выбирает «Социальное такси» > видит вашу компанию > заказывает поездку
+
+Модель:
+• Аффилиатная: 5–10% от поездки через платформу
+• Или фиксированная: 3,000?/мес за размещение
+
+Для пациентов после инсульта — это не разовая поездка, а регулярная потребность. Средний пациент ездит 2–4 раза в месяц.
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="section-label">Сиделки и медсёстры</div>
+        <h2 class="section-title">Уход на дому</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Сотрудничество с RenovaVia — пациенты после инсульта нуждаются в сиделках и медсёстрах
+
+Здравствуйте, [Имя]!
+
+RenovaVia (renovavia.ru) — платформа реабилитации после инсульта. Наши пациенты — лежачие и маломобильные люди, которым нужны:
+• Сиделка на дому (почасовая или суточная)
+• Медсестра для уколов, капельниц, перевязок
+• Логопед-афазиолог для восстановления речи
+
+Предлагаем размещение ваших специалистов в нашем каталоге:
+
+Пациент > выбирает «Сиделка» или «Медсестра на дом» > видит ваших специалистов с рейтингом > заказывает
+
+Модель:
+• Аффилиатная: 10% от первого заказа (далее пациент работает с специалистом напрямую)
+• Или подписка: 3,000?/мес за размещение профиля
+
+Мы проверяем каждого специалиста — лицензия, отзывы, опыт работы после инсульта.
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="section-label">Реабилитационные центры</div>
+        <h2 class="section-title">Центры и санатории</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Партнёрство RenovaVia ? [Название центра] — направление пациентов на реабилитацию
+
+Здравствуйте, [Имя руководителя]!
+
+Я основатель RenovaVia (renovavia.ru) — цифровой платформы реабилитации после инсульта, разработанной на основе протоколов ВОЗ и рекомендаций AHA/ASA.
+
+Наши пациенты — люди после инсульта, которые ищут реабилитационный центр с мультидисциплинарной бригадой (невролог, физиотерапевт, логопед, психолог).
+
+Что мы предлагаем:
+1. Размещение вашего центра в каталоге RenovaVia — с описанием бригады, условий, фото
+2. Направление пациентов — мы рекомендуем центры-партнёры в городе пациента
+3. Отзывы пациентов — после курса реабилитации пациент оставляет отзыв = бесплатное продвижение
+4. Скидка для пользователей — вы устанавливаете размер, больше скидка = выше в выдаче
+
+Модель:
+• Аффилиатная: 5–10% от курса реабилитации, направленного через платформу
+• Или фиксированная: 5,000?/мес за приоритетное размещение + бейдж «Партнёр RenovaVia»
+
+Мы готовы к пилоту без комиссии на 2 месяца — чтобы вы увидели поток пациентов.
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="section-label">B2B — Реабилитационные центры</div>
+        <h2 class="section-title">Холодное письмо для клиник (тариф/CPA)</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Целевые пациенты после инсульта > [Название центра] — партнёрство с RenovaVia
+
+Здравствуйте, [Имя руководителя]!
+
+Меня зовут Емельянов Константин Александрович, я основатель RenovaVia (renovavia.ru) — платформы реабилитации после инсульта.
+
+Мы объединяем пациентов, перенёсших инсульт, и направляем их в реабилитационные центры-партнёры. Сейчас на карте 28 центров РФ.
+
+Что предлагаем:
+1. Профиль вашего центра на renovavia.ru — описание, бригада, фото, отзывы
+2. Целевые заявки — пациенты после инсульта, которые ищут реабилитацию именно сейчас
+3. Онлайн-запись — форма + уведомление в Telegram
+4. Аналитика — сколько просмотров, сколько заявок, какая конверсия
+
+Тарифы:
+• «Старт» — 15 000?/мес (до 30 заявок, бейдж «Партнёр»)
+• «Профессионал» — 30 000?/мес (безлимит + дашборд + экспорт лидов)
+• CPA — 500? за заявку или 1 500? за запись на консультацию (без абонентской платы)
+
+14 дней бесплатно — тестируете поток заявок без обязательств.
+
+Один пациент после инсульта (курс 80-200K?) окупает 5-10 месяцев тарифа «Старт».
+
+Подробнее: renovavia.ru/b2b-offer.html
+
+Буду рад обсудить по телефону или в Zoom. Когда удобно?
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="section-label">B2B — Письмо прогрева День 3</div>
+        <h2 class="section-title">Follow-up после холодного письма</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Re: Целевые пациенты после инсульта — RenovaVia ? [Название центра]
+
+Здравствуйте, [Имя]!
+
+Пишу повторно — возможно, моё письмо затерялось.
+
+Кратко: мы направляем пациентов после инсульта в центры-партнёры. 14 дней бесплатно. Если за тест не будет заявок — вы ничего не платите.
+
+Сейчас у нас 28 центров на карте. В [Город] пока нет ни одного партнёра — ваш центр будет первым в выдаче по городу.
+
+Для подключения нужна анкета (15 минут):
+1. Название центра, город, адрес
+2. Состав бригады
+3. Условия (стационар/дневной/амбулаторный)
+4. Цена курса
+5. Скидка для пользователей RenovaVia (5-10%)
+6. Контактное лицо
+
+Готов ответить на вопросы в удобное время.
+
+С уважением,
+Емельянов Константин Александрович
+RenovaVia | info@renovavia.ru | @RenovaVia</div>
+        </div>
+
+        <div class="section-label">B2B — Письмо прогрева День 7</div>
+        <h2 class="section-title">Последнее письмо с цифрами</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: 450 000 инсультов в год — сколько пациентов теряет [Название центра]?
+
+Здравствуйте, [Имя]!
+
+Последнее письмо — не буду больше беспокоить.
+
+Факты:
+• 450 000 инсультов в РФ ежегодно
+• 2.5 млн человек живут с последствиями
+• В [Город] — около [X] пациентов после инсульта прямо сейчас ищут реабилитацию
+• Стоимость лида через Директ: 5-15K?, 80% нецелевых
+• Стоимость лида через RenovaVia: 500?, 100% после инсульта
+
+Если ваш центр готов принимать пациентов после инсульта — мы готовы их направлять.
+
+14 дней бесплатно. Полное коммерческое предложение: renovavia.ru/b2b-offer.html
+
+Если не интересно — просто не отвечайте, я понял.
+
+С уважением,
+Емельянов Константин Александрович
+RenovaVia | info@renovavia.ru | @RenovaVia</div>
+        </div>
+
+        <div class="section-label">B2B — Скрипт холодного звонка</div>
+        <h2 class="section-title">Телефонный разговор (2-3 мин)</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">[Открытие — 15 сек]
+Здравствуйте, [Имя]! Меня зовут Константин Емельянов, платформа RenovaVia. Мы направляем пациентов после инсульта в реабилитационные центры. У вас есть 2 минуты?
+
+[Если «нет»] > Когда удобнее перезвонить? Завтра в 10?
+
+[Если «да» — проблема — 30 сек]
+Я знаю, что привлечь пациента после инсульта сложно — Директ стоит 5-15K за лид, и 80% звонков нецелевые. Мы решаем это: к нам приходят только пациенты после инсульта.
+
+[Решение — 30 сек]
+Ваш центр на нашей карте + профиль + онлайн-запись. Пациент ищет «реабилитация после инсульта [город]» > находит вас > записывается > заявка в Telegram. 14 дней бесплатно.
+
+[Цифры — 15 сек]
+Один курс реабилитации — 80-200 тысяч. Один пациент окупает 5-10 месяцев тарифа «Старт» — 15K в месяц.
+
+[Закрытие — 15 сек]
+Могу отправить коммерческое предложение на почту? На какой email лучше?
+
+[После звонка — отправить b2b-offer.html + холодное письмо]</div>
+        </div>
+
+        <div class="section-label">Универсальный</div>
+        <h2 class="section-title">Шаблон для любой категории</h2>
+
+        <div class="card" style="text-align:left;margin-bottom:24px">
+            <div style="background:var(--bg-alt);padding:16px;border-radius:12px;font-size:0.92rem;line-height:1.7;white-space:pre-wrap">Тема: Сотрудничество с RenovaVia — [категория услуги] для пациентов после инсульта
+
+Здравствуйте, [Имя]!
+
+Меня зовут Емельянов Константин Александрович, я основатель RenovaVia (renovavia.ru) — цифровой платформы реабилитации после инсульта.
+
+Ежегодно в России происходит более 450,000 инсультов. Выжившие пациенты и их родственники ищут: [описание нужной услуги — например, массаж на дому / аренду коляски / логопеда / психолога / физиотерапевта].
+
+Предлагаем партнёрство:
+1. Размещение вашей [услуги/компании] в каталоге RenovaVia
+2. Направление целевых пациентов — людей, которым нужна именно ваша услуга
+3. Отзывы и рейтинг — бесплатное продвижение через обратную связь
+4. Аналитика — переходы, заказы, конверсия
+
+Модель сотрудничества:
+• Аффилиатная: [5–15]% от сделки через платформу (без абонентской платы)
+• Или размещение: [3,000–5,000]?/мес (без комиссии)
+
+Пилотный период — [2–3] месяца без комиссии.
+
+С уважением,
+Емельянов Константин Александрович
+Основатель RenovaVia
+renovavia.ru | info@renovavia.ru
+Telegram: @RenovaVia</div>
+        </div>
+
+        <div class="info-box" style="margin-top:24px">
+            <h4>Советы по рассылке</h4>
+            <ul style="text-align:left;margin-top:8px">
+                <li><strong>Отправляйте с info@renovavia.ru</strong> — не с личной почты. Профессионально</li>
+                <li><strong>Тема письма = конкретная выгода</strong> — «целевые пациенты», «поток заказов», «без абонентской платы»</li>
+                <li><strong>Персонализируйте</strong> — имя руководителя, название компании, город. Не массовая рассылка</li>
+                <li><strong>Пилот без комиссии</strong> — главный аргумент. «Попробуйте бесплатно» снимает барьер</li>
+                <li><strong>Follow-up через 3 дня</strong> — если не ответили: «Хочу уточнить — готов ответить на вопросы в удобное время»</li>
+                <li><strong>Не более 5 писем в день</strong> — качественно, а не массово. Каждое — индивидуально</li>
+                <li><strong>Цель письма = звонок/встреча</strong> — не подписать договор в письме, а договориться на разговор</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Внутренний документ.</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

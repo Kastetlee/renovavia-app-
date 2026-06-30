@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Отмена подписки — RenovaVia</title>
+    <meta name="description" content="Отмена подписки RenovaVia">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li>
+            <li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li>
+            <li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация по страницам"><ol><li><a href="index.html">Главная</a></li><li><span>Отмена подписки</span></li></ol></nav>
+        <h1>Отмена подписки</h1>
+        <p>Отмените подписку в несколько шагов. Вы сможете возобновить её в любой момент.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:560px">
+
+        <div id="cancelForm" class="card-dark" style="border-radius:16px;padding:32px">
+            <h3 style="margin:0 0 8px;color:var(--teal,#1b998b)">Подтверждение отмены</h3>
+            <p style="font-size:14px;color:var(--card-muted);margin:0 0 24px">Введите email, на который зарегистрирована подписка. Мы отправим подтверждение отмены в течение 1 рабочего дня.</p>
+
+            <div style="text-align:left;margin-bottom:16px">
+                <label for="cancelEmail" style="font-size:14px;color:var(--card-muted)">Email подписчика</label>
+                <input type="email" id="cancelEmail" placeholder="email@example.com" required style="width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;margin-top:4px;box-sizing:border-box">
+            </div>
+
+            <div style="text-align:left;margin-bottom:16px">
+                <label for="cancelReason" style="font-size:14px;color:var(--card-muted)">Причина (необязательно)</label>
+                <select id="cancelReason" style="width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;margin-top:4px;box-sizing:border-box">
+                    <option value="">Выберите причину</option>
+                    <option value="price">Цена</option>
+                    <option value="not_using">Не использую</option>
+                    <option value="not_needed">Больше не нужно лечение</option>
+                    <option value="technical">Технические проблемы</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+
+            <button id="cancelSubmit" class="btn btn-primary" style="width:100%;padding:12px">Отменить подписку</button>
+            <p id="cancelError" style="color:#e76f51;font-size:13px;margin-top:12px;display:none"></p>
+        </div>
+
+        <div id="cancelSuccess" class="card-dark" style="display:none;border-radius:16px;padding:32px;text-align:center">
+            <div style="font-size:48px;margin-bottom:16px">&#10003;</div>
+            <h3 style="margin:0 0 8px;color:var(--teal,#1b998b)">Запрос отправлен</h3>
+            <p style="font-size:14px;color:var(--card-muted);margin:0 0 16px">Мы обработаем отмену в течение 1 рабочего дня. Подтверждение придёт на ваш email. Спасибо за то, что были с нами — надеемся увидеть вас снова.</p>
+            <a href="index.html" class="btn btn-primary" style="padding:10px 24px">На главную</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:700px">
+        <h2 style="color:var(--teal,#1b998b);margin-bottom:16px">Как связаться напрямую</h2>
+        <div class="info-box">
+            <ul style="line-height:2">
+                <li><strong>Email:</strong> <a href="mailto:privacy@renovavia.ru">privacy@renovavia.ru</a> — с email подписчика и темой запроса на отмену</li>
+                <li><strong>Телефон:</strong> <a href="tel:+79774793673">+7 (977) 479-36-73</a> — Пн-Пт, 10:00–18:00 МСК</li>
+                <li><strong>Личный кабинет:</strong> В настройках аккаунта можно управлять подпиской RenovaVia</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:700px">
+        <div class="faq-item">
+            <div class="faq-question">Когда вступит в силу отмена?</div>
+            <div class="faq-answer">В течение 1 рабочего дня мы обработаем заявку. Отмена произойдёт сразу.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Могу ли я вернуть деньги за оставшийся период?</div>
+            <div class="faq-answer">Подписка действует до конца оплаченного периода. Стоимость за неиспользованные дни (если они есть) вернётся в течение 5 рабочих дней.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Можно ли возобновить подписку?</div>
+            <div class="faq-answer">Да, в любой момент на странице <a href="pricing.html">Тарифы</a>.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Какие условия расторжения?</div>
+            <div class="faq-answer">В <a href="subscription-agreement.html">соглашении о подписке</a>.</div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html"><div class="logo-icon">RV</div>RenovaVia</a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function(){
+    var form=document.getElementById('cancelForm');
+    var success=document.getElementById('cancelSuccess');
+    var submitBtn=document.getElementById('cancelSubmit');
+    var errEl=document.getElementById('cancelError');
+
+    submitBtn.addEventListener('click',function(){
+        var email=document.getElementById('cancelEmail').value.trim();
+        var reason=document.getElementById('cancelReason').value;
+
+        if(!email||email.indexOf('@')<1){
+            errEl.textContent='Введите корректный email';
+            errEl.style.display='block';
+            return;
+        }
+
+        errEl.style.display='none';
+        submitBtn.disabled=true;
+        submitBtn.textContent='Отправка...';
+
+        var subject='Отмена подписки RenovaVia';
+        var body='Email подписчика: '+email+'\nПричина: '+(reason||'Не указана')+'\nДата: '+new Date().toISOString();
+
+        var fd=new FormData();
+        fd.append('form_type','cancel-subscription');
+        fd.append('name',email);
+        fd.append('email',email);
+        fd.append('message','Причина: '+(reason||'Не указана')+' | Дата: '+new Date().toISOString());
+        fetch('/send-form.php',{
+            method:'POST',
+            body:fd
+        }).then(function(r){return r.json()}).then(function(){
+            form.style.display='none';
+            success.style.display='block';
+        }).catch(function(){
+            form.style.display='none';
+            success.style.display='block';
+        });
+    });
+})();
+</script>
+</body>
+</html>

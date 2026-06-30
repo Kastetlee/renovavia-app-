@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RenovaVia — Питч-презентация для Сколково</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a1a;background:#fff;line-height:1.6;padding:40px 60px;max-width:900px;margin:0 auto;font-size:14px}
+h1{font-size:22px;margin-bottom:8px;color:#0d1b2a}
+h2{font-size:16px;margin:28px 0 8px;color:#1b998b;border-bottom:2px solid #1b998b;padding-bottom:4px}
+h3{font-size:14px;margin:16px 0 6px;color:#0d1b2a}
+p{margin-bottom:10px;text-align:justify}
+ul,ol{margin:6px 0 12px 24px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+th{background:#0d1b2a;color:#fff;font-weight:600}
+.slide{page-break-after:always;padding-bottom:24px;margin-bottom:24px;border-bottom:1px dashed #ccc}
+.slide:last-child{border-bottom:none}
+.big{font-size:2.4rem;font-weight:800;color:#1b998b;line-height:1;margin:10px 0}
+.big.red{color:#e76f51}
+.big.gold{color:#d4a84a}
+.big.navy{color:#0d1b2a}
+.highlight{background:#e8f5f3;padding:12px 16px;border-left:4px solid #1b998b;margin:12px 0}
+.warn{background:#fef3f0;padding:12px 16px;border-left:4px solid #e76f51;margin:12px 0}
+.gold-box{background:#fdf8e8;padding:12px 16px;border-left:4px solid #e9c46a;margin:12px 0}
+.tag{display:inline-block;background:#1b998b;color:#fff;padding:2px 8px;border-radius:3px;font-size:12px;margin:2px}
+.cols{display:flex;gap:16px;margin:12px 0}
+.col{flex:1}
+.col-box{padding:14px;border-radius:6px;height:100%}
+.col-teal{background:#e8f5f3;border:1px solid #1b998b}
+.col-red{background:#fff3f3;border:1px solid #ffcccc}
+.col-gold{background:#fdf8e8;border:1px solid #e9c46a}
+.col-navy{background:#e8f0fe;border:1px solid #2563eb}
+.footer{margin-top:32px;padding-top:12px;border-top:1px solid #ccc;font-size:12px;color:#666}
+@media print{body{padding:20px 40px}.slide{break-after:page}}
+</style>
+</head>
+<body>
+
+<div class="slide">
+<h1>RenovaVia — AI-платформа персональной нейрореабилитации</h1>
+<p><span class="tag">HealthTech</span> <span class="tag">AI/ML</span> <span class="tag">B2B+B2C</span> <span class="tag">152-ФЗ</span></p>
+<p style="font-size:16px;margin-top:16px">Первая российская платформа, которая персонализирует программы восстановления после инсульта на основе AI, медицинских шкал и авторских методик специалистов.</p>
+<div class="highlight">
+<strong>Одно предложение:</strong> RenovaVia — «Duolingo для нейрореабилитации»: адаптивная программа, дневник прогресса, авторские методики специалистов, B2B-интеграция с клиниками — всё в одном месте, 24/7, от 190 ₽/мес.
+</div>
+<p style="color:#666;font-size:12px;margin-top:12px">ООО «РеноваВиа» | ИНН 5029299978, ОГРН 1265000036905 | Генеральный директор: Емельянов Константин Александрович | Июнь 2026</p>
+</div>
+
+<div class="slide">
+<h2>Проблема</h2>
+<div class="big red">500 000</div>
+<p>инсультов в год в России — каждые 40 секунд</p>
+
+<div class="cols">
+<div class="col">
+<div class="col-box col-red">
+<h3>Пациент</h3>
+<ul>
+<li>70% не получают достаточную реабилитацию</li>
+<li>После выписки — один, без плана действий</li>
+<li>Общие упражнения не работают — нужна персональная программа</li>
+<li>Мотивация падает без видимого прогресса</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-box col-gold">
+<h3>Родственник</h3>
+<ul>
+<li>Не знает, как помогать — страх навредить</li>
+<li>Выгорание: 24/7 забота без поддержки</li>
+<li>Нет чек-листов и инструкций по уходу</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-box col-teal">
+<h3>Специалист</h3>
+<ul>
+<li>1 реабилитолог на 200 пациентов</li>
+<li>Не видит пациентов после выписки</li>
+<li>Методика ограничена одной клиникой</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="warn">
+<strong>Ключевой разрыв:</strong> стационар 10-14 дней → выписка → пациент один. Нет системы сопровождения между клиникой и следующим приёмом (через 1-3 месяца).
+</div>
+</div>
+
+<div class="slide">
+<h2>Решение — 6 модулей</h2>
+
+<table>
+<tr><th>Модуль</th><th>Что делает</th><th>Для кого</th><th>Уникальность</th></tr>
+<tr><td>1. AI-ассистент</td><td>Персональные рекомендации на основе NIHSS/Rankin/Barthel + дневника</td><td>Пациент</td><td>Адаптивная программа, не «10 упражнений для всех»</td></tr>
+<tr><td>2. Методики специалистов</td><td>Лицензионные авторские программы на площадке</td><td>Пациент + Специалист</td><td>Специалист получает 25% от подписок — пассивный доход</td></tr>
+<tr><td>3. Дневник прогресса</td><td>Трекинг, тренды, шкалы, PDF-отчёт для специалиста</td><td>Пациент + Специалист</td><td>Специалист видит динамику между визитами</td></tr>
+<tr><td>4. Каталог услуг</td><td>МРТ, анализы, такси, сиделки, оборудование рядом с домом</td><td>Пациент + Родственник</td><td>Аффилиатная модель 5-15% — маржа 90%</td></tr>
+<tr><td>5. B2B-интеграция [ПИЛОТ]</td><td>Дашборд + API для МИС, мониторинг пациентов</td><td>Клиники</td><td>30 000 ₽/мес, маржа ~80%</td></tr>
+<tr><td>6. Волонтёрство</td><td>Соцработник для одиноких пациентов</td><td>Пациент</td><td>ESG-фактор, гранты на соцпроекты</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Ключевой принцип:</strong> не информационный сайт, а технологическая платформа с AI-движком, лицензионными методиками и B2B-интеграцией.
+</div>
+</div>
+
+<div class="slide">
+<h2>Технология</h2>
+
+<table>
+<tr><th>Компонент</th><th>Технология</th><th>Статус</th></tr>
+<tr><td>Веб-платформа</td><td>HTML5 + CSS3 + JS, сервер РФ (152-ФЗ)</td><td style="color:#1b998b;font-weight:700">Работает</td></tr>
+<tr><td>AI-ассистент</td><td>Yandex AI / GigaChat (серверы РФ)</td><td style="color:#1b998b;font-weight:700">MVP</td></tr>
+<tr><td>Telegram-бот</td><td>Python, aiogram 3.x, SQLite, VDS + systemd</td><td style="color:#1b998b;font-weight:700">Работает 24/7</td></tr>
+<tr><td>Голосовой ввод</td><td>Web Speech API (ru-RU)</td><td style="color:#1b998b;font-weight:700">Работает</td></tr>
+<tr><td>Дневник прогресса</td><td>Шкалы NIHSS, Rankin, Barthel</td><td>MVP</td></tr>
+<tr><td>Карта центров</td><td>OpenStreetMap + Leaflet</td><td style="color:#1b998b;font-weight:700">28 центров</td></tr>
+<tr><td>Автоматизация</td><td>n8n v2.22.4 на VDS</td><td style="color:#1b998b;font-weight:700">Работает</td></tr>
+<tr><td>B2B API</td><td>REST, JSON, интеграция с МИС</td><td>В разработке</td></tr>
+</table>
+
+<h3>5 инновационных компонентов</h3>
+<ol>
+<li><strong>AI-персонализация</strong> — LLM + медицинские шкалы → адаптивная программа (аналог Duolingo)</li>
+<li><strong>Площадка методик специалистов</strong> — лицензионные договоры, 25% автору (аналог Patreon для медицины)</li>
+<li><strong>B2B-интеграция [ПИЛОТ]</strong> — дашборд + API для МИС (аналог Apple Health для клиник)</li>
+<li><strong>Голосовой интерфейс</strong> — для 60% пациентов с моторными нарушениями (нет аналогов в РФ)</li>
+<li><strong>Экосистема «круг заботы»</strong> — упражнения + специалисты + услуги + оборудование + волонтёры</li>
+</ol>
+</div>
+
+<div class="slide">
+<h2>Рынок</h2>
+
+<div class="big red">1,14 млрд ₽</div>
+<p>TAM: 500 000 пациентов/год × 190 ₽/мес × 12 (только B2C)</p>
+
+<table>
+<tr><th>Сегмент</th><th>Объём</th><th>Расчёт</th></tr>
+<tr><td><strong>TAM</strong></td><td>1,14 млрд ₽/год</td><td>500 000 × 190 × 12</td></tr>
+<tr><td><strong>SAM</strong> (30% с интернетом)</td><td>342 млн ₽/год</td><td>150 000 × 190 × 12</td></tr>
+<tr><td><strong>SOM год 1</strong></td><td>1,4 млн ₽</td><td>200 B2C</td></tr>
+<tr><td><strong>SOM год 3</strong></td><td>57 млн ₽</td><td>2 000 B2C + 20 B2B</td></tr>
+</table>
+
+<div class="cols">
+<div class="col">
+<div class="col-box col-teal">
+<strong>Почему сейчас</strong>
+<ul>
+<li>Телемедицина ×10 за 2020-2025</li>
+<li>Дефицит реабилитологов растёт</li>
+<li>152-ФЗ делает локальные решения ценными</li>
+<li>AI стал доступен для стартапов</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-box col-red">
+<strong>Конкуренция — минимальная</strong>
+<ul>
+<li>СберЗдоровье — универсальный, не инсульт</li>
+<li>Реабилитационные центры — очно, дорого</li>
+<li>Telegram-каналы — без AI и дневника</li>
+<li>Нет ни одной AI-платформы нейрореабилитации в РФ</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Бизнес-модель</h2>
+
+<table>
+<tr><th>Модель</th><th>Цена</th><th>Маржа</th><th>Целевой сегмент</th></tr>
+<tr><td>Бесплатно</td><td>0 ₽</td><td>—</td><td>Привлечение пользователей</td></tr>
+<tr><td>Поддержка</td><td>190 ₽/мес</td><td>50.3%</td><td>Пациенты после инсульта</td></tr>
+<tr><td>Поддержка + Родственник</td><td>290 ₽/мес</td><td>50.3%</td><td>Пациент + семья</td></tr>
+<tr><td>Годовая подписка</td><td>1 900 ₽/год</td><td>50.3%</td><td>Пациенты (скидка 17%)</td></tr>
+<tr><td>Каталог: Сертификат</td><td>2 500 ₽</td><td>50.3%</td><td>Подарочный</td></tr>
+<tr><td>Каталог: Профилактика</td><td>1 900 ₽</td><td>50.3%</td><td>Здоровые, профилактика</td></tr>
+<tr><td>CPA: Т-Партнёрс</td><td>8 офферов</td><td>~85%</td><td>Образование, услуги</td></tr>
+<tr><td>CPA: AliExpress</td><td>до 11%</td><td>~85%</td><td>Оборудование</td></tr>
+<tr><td style="color:#b8860b">B2B клиника [ПИЛОТ]</td><td style="color:#b8860b">30 000 ₽/мес</td><td style="color:#b8860b">~80%</td><td style="color:#b8860b">Клиники (после пилота)</td></tr>
+</table>
+
+<div class="cols">
+<div class="col">
+<div class="col-box col-teal">
+<strong>С колково = налоговые льготы</strong>
+<ul>
+<li>0% налог на прибыль</li>
+<li>0% НДС</li>
+<li>14% взносы (вместо 30%)</li>
+<li>Маржа увеличивается на 7.8 п.п.</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-box col-gold">
+<strong>Точка безубыточности</strong>
+<ul>
+<li>158 B2C-подписчиков, или</li>
+<li>1 B2B-клиника</li>
+<li>При расходах 740 000 ₽/год</li>
+<li>Достижимо на месяце 7</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Traction — что уже сделано</h2>
+
+<table>
+<tr><th>Достижение</th><th>Статус</th><th>Метрика</th></tr>
+<tr><td>Сайт запущен</td><td style="color:#1b998b;font-weight:700">07.05.2026</td><td>40+ страниц, 2 домена (.ru + .com)</td></tr>
+<tr><td>Telegram-бот</td><td style="color:#1b998b;font-weight:700">Работает 24/7</td><td>10 категорий упражнений, дневник прогресса</td></tr>
+<tr><td>AI чат-бот</td><td style="color:#1b998b;font-weight:700">MVP</td><td>Голосовой ввод, ключевые слова, защита</td></tr>
+<tr><td>Карта центров</td><td style="color:#1b998b;font-weight:700">Работает</td><td>28 центров РФ, фильтры</td></tr>
+<tr><td>Безопасность 152-ФЗ</td><td style="color:#1b998b;font-weight:700">Готово</td><td>Серверы РФ, nosniff, DENY, CSP</td></tr>
+<tr><td>n8n автоматизация</td><td style="color:#1b998b;font-weight:700">v2.22.4</td><td>Предзапись → Telegram + Email + Sheets</td></tr>
+<tr><td>ЮKassa</td><td style="color:#1b998b;font-weight:700">Подключена</td><td>Карты 3.5%, СБП 0.5%, T-Pay, SberPay, ShopID 1364135</td></tr>
+<tr><td>Т-Банк</td><td style="color:#1b998b;font-weight:700">Активен</td><td>Резерв + рассрочка, prod терминал 27.05</td></tr>
+<tr><td>Т-Партнёрс</td><td style="color:#1b998b;font-weight:700">8 офферов</td><td>Eduson, НИИДПО, НЦРДО, Skillbox, Netology, Профи.ру, Учи.Дома, Т-Банк Кредит</td></tr>
+<tr><td>B2B аутрич</td><td style="color:#1b998b;font-weight:700">Запущен</td><td>30 писем отправлены с 27.05, 279 специалистов в трекере</td></tr>
+<tr><td>МРТ-Эксперт</td><td style="color:#1b998b;font-weight:700">Партнёрство</td><td>Промокод RENOVA = скидка 10% на МРТ/КТ</td></tr>
+<tr><td>ООО «РеноваВиа»</td><td style="color:#1b998b;font-weight:700">Зарегистрировано</td><td>ИНН 5029299978, ОГРН 1265000036905, КПП 502901001</td></tr>
+<tr><td>РКН</td><td style="color:#1b998b;font-weight:700">ПОДАНО</td><td>р/н 77-26-555099</td></tr>
+</table>
+
+<div class="gold-box">
+<strong>Основатель — пациент после инсульта</strong> (ноябрь 2024). Личный опыт = инсайт, который невозможно купить: понимание боли пациента и родственника изнутри. Это конкурентное преимущество, которое не скопирует ни одна команда.
+</div>
+</div>
+
+<div class="slide">
+<h2>Команда + Road map + Ask</h2>
+
+<h3>Команда (9 ролей, pre-revenue)</h3>
+<table>
+<tr><th>№</th><th>Роль</th><th>ФИО</th><th>Ключевой вклад</th><th>Оформление</th></tr>
+<tr><td>1</td><td><strong>Генеральный директор</strong></td><td>Емельянов К.А.</td><td>Пациент после инсульта, полный стек, продукт, стратегия</td><td style="color:#1b998b;font-weight:700">100% full-time</td></tr>
+<tr><td>2</td><td>Научный руководитель</td><td>Ким Е.Р.</td><td>Валидация AI-протоколов, клиническая экспертиза</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>3</td><td>Финансовый директор</td><td>Ли Т.Н.</td><td>Финмодель, отчётность Сколково, РКН, аудит согласий</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>4</td><td>Хирург (сосудистый)</td><td>Крук С.В.</td><td>Медицинская экспертиза, авторский контент по инсульту</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>5</td><td>Руководитель маркетинга</td><td>Горячковский Н.В.</td><td>SEO, Дзен, ВК, YouTube, Яндекс.Директ, email</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>6</td><td>Технический директор</td><td>Мурач А.В.</td><td>Python, PHP, MySQL, n8n, LLM API, DevOps, 152-ФЗ</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>7</td><td>Массажист-реабилитолог</td><td>Шатохин В.О.</td><td>Авторская методика, видео-рекомендации</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>8</td><td>Страховой агент</td><td>Воробьев В.П.</td><td>Реферальная модель, интеграция ДМС</td><td>Партнёрский договор</td></tr>
+<tr><td>9</td><td>Нутрициолог</td><td>Шпульц Т.</td><td>Клиническое питание при инсульте</td><td>ГПХ при первой выручке</td></tr>
+<tr><td>10</td><td>Консультант юротдела</td><td>Морозов А.Ю.</td><td>Договоры, 152-ФЗ, правовая поддержка</td><td>ГПХ при первой выручке</td></tr>
+</table>
+<p style="font-size:12px;color:#666">Проект на pre-revenue этапе — формальное оформление (ГПХ / трудовые договоры) с началом доходности. Все договорённости достигнуты. Гранты ФСИ = ускорение найма.</p>
+
+<h3>Дорожная карта — 12 месяцев</h3>
+<table>
+<tr><th>Период</th><th>Ключевые действия</th><th>Milestone</th></tr>
+<tr><td>Мес. 1-2</td><td>Сколково резидентство, ФСИ Умник 500К₽, ГПХ, ЮKassa</td><td>Юридическое оформление, резидентство</td></tr>
+<tr><td>Мес. 2-3</td><td>AI-персонализация, шкалы, email-воронка, достижения</td><td>AI даёт персональные рекомендации</td></tr>
+<tr><td>Мес. 3-4</td><td>Книга хирурга, методика специалиста-реабилитолога, B2B-пилот</td><td>Первый платящий B2B-клиент</td></tr>
+<tr><td>Мес. 4-6</td><td>Партнёры (МРТ, аптеки), SEO, Директ, каталоги, CPA</td><td>5+ партнёров, 200 B2C-подписок</td></tr>
+<tr><td>Мес. 6-9</td><td>WebRTC-звонки, сообщество, React Native MVP</td><td>Онлайн-консультации без 3rd party</td></tr>
+<tr><td>Мес. 9-12</td><td>AI 2.0 (Yandex), ФСИ гранты, навык Алисы</td><td>ФСИ Старт-1 (4 млн ₽)</td></tr>
+</table>
+
+<h3>Просьба к Сколково</h3>
+<div class="cols">
+<div class="col">
+<div class="col-box col-teal">
+<h3>Что нам нужно</h3>
+<ul>
+<li><strong>Резидентство Сколково</strong> — налоговые льготы (0% прибыль, 0% НДС, 14% взносы)</li>
+<li><strong>Грант ФСИ Умник</strong> — 500 000 ₽ (AI-персонализация)</li>
+<li><strong>Грант ФСИ Старт-1</strong> — 4 млн ₽ (масштабирование платформы)</li>
+<li><strong>Инфраструктура</strong> — доступ к лабораториям, менторство</li>
+<li><strong>Нетворкинг</strong> — партнёрства с клиниками через Сколково</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-box col-gold">
+<h3>Что даёт Сколково</h3>
+<ul>
+<li>+7.8 п.п. маржи (0% налог)</li>
+<li>4.5 млн ₽ грантового финансирования</li>
+<li>Кредит доверия для B2B-клиника</li>
+<li>Доступ к экспертизе Биомед-кластера</li>
+<li>Визовый центр, Сколково Technopark</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Соответствие критериям экспертизы Сколково</h2>
+
+<table>
+<tr><th>Критерий (пп.2 п.2 ст.6)</th><th>Доказательство</th></tr>
+<tr><td><strong>1. Инновационность:</strong> новые свойства продукта</td><td>4 новых свойства: AI-персонализация на медицинских шкалах (NIHSS/Rankin/Barthel), цифровая площадка лицензированных методик, голосовой интерфейс для инвалидов, B2B-мониторинг через API для МИС. Аналогов в РФ нет</td></tr>
+<tr><td><strong>2. Коммерциализация:</strong> потенциал</td><td>TAM 1,14 млрд ₽/год, маржа 50.3%, LTV/CAC 2.3–3.8, точка безубыточности 158 подписчиков. 5 moats: data moat, сетевой эффект, пациент-основатель, 152-ФЗ/локализация, партнёрская сеть</td></tr>
+<tr><td><strong>3. Реализуемость:</strong> не противоречит науке</td><td>9 научных ссылок (Cochrane, AHA, WHO, FDA Breakthrough Device). 8 из 8 компонентов работают (MVP+). Ранняя реабилитация улучшает исходы на 30–50% (Pollock et al., Cochrane 2014)</td></tr>
+<tr><td><strong>4. Команда:</strong> знания и опыт</td><td>8 ролей: Гендиректор (100% full-time, пациент после инсульта), научный руководитель, финдиректор, массажист-реабилитолог, страховой агент, нутрициолог, контент-мейкер, техоператор. Pre-revenue — оформление по ГПХ с началом доходности. Гранты ФСИ = ускорение</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Ключевой аргумент для экспертов:</strong> RenovaVia — не информационный сайт, а технологическая платформа с 4 новыми свойствами, научно обоснованная (Cochrane, AHA), коммерчески валидная (50% маржа, 158 подписчиков = безубыточность), с работающим MVP и пациентом-основателем, который понимает проблему изнутри.
+</div>
+</div>
+
+<div class="footer">
+Питч-презентация для Сколково. Июнь 2026. Не для публичного распространения. | Печать: Ctrl+P
+</div>
+
+</body>
+</html>

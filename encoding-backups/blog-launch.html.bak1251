@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="RenovaVia запущен — история старта">
+    <meta property="og:description" content="7 мая 2026 года RenovaVia вышел в свет. Как пациент после инсульта начал строить площадку для таких же, как он. Без инвестиций, без команды — на одном упорстве.">
+    <meta property="og:url" content="https://renovavia.ru/blog-launch.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="RenovaVia запущен — история старта">
+    <meta name="twitter:description" content="7 мая 2026 года RenovaVia вышел в свет. Как пациент после инсульта начал строить площадку для таких же, как он.">
+    <link rel="canonical" href="https://renovavia.ru/blog-launch.html">
+    <title>RenovaVia запуск — RenovaVia</title>
+    <meta name="description" content="Запуск RenovaVia: платформа реабилитации после инсульта начинает работу.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "RenovaVia запущен — история старта",
+          "datePublished": "2026-05-07",
+          "author": {"@type": "Person", "name": "Константин Емельянов"},
+          "publisher": {"@type": "Organization", "name": "RenovaVia", "url": "https://renovavia.ru"},
+          "url": "https://renovavia.ru/blog-launch.html",
+          "description": "7 мая 2026 года RenovaVia вышел в свет. Как пациент после инсульта начал строить площадку для таких же, как он."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://renovavia.ru/blog.html"},
+            {"@type": "ListItem", "position": 3, "name": "RenovaVia запущен", "item": "https://renovavia.ru/blog-launch.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><a href="blog.html">Блог</a></li><li><span>RenovaVia запущен</span></li></ol></nav>
+        <h1>RenovaVia запущен</h1>
+        <p>7 мая 2026 года площадка для пациентов после инсульта вышла в свет. Как это было — честно и без прикрас.</p>
+        <time class="article-date" datetime="2026-05-07">7 мая 2026</time><span class='article-reading-time'> · 5 мин</span>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:780px">
+        <div class="article-body">
+
+            <h2>Как всё началось</h2>
+            <p>Меня зовут Константин. Мне 36. В 2024 году я перенёс инсульт. Один день — и жизнь разделилась на «до» и «после».</p>
+            <p>В больнице было ясно: выживешь. А дальше — что? Реабилитационный центр — если повезёт и если есть деньги. Врач — если повезёт и если есть связь. Упражнения — если знаешь какие. Информация — если знаешь где искать.</p>
+            <p>Я не знал. И понял: я не один такой.</p>
+
+            <h2>Почему RenovaVia</h2>
+            <p>После выписки я искал всё сам. Центры, врачи, упражнения, оборудование — по крупицам, на форумах, в Telegram-чатах, у знакомых знакомых. Потратил месяцы. Большинство пациентов тратят больше. Некоторые просто сдаются.</p>
+            <p>RenovaVia — это то, чего мне не хватело. Площадка, где пациент, родственник или врач может найти реабилитационный центр рядом, узнать о методиках, связаться со специалистом. Не медицинское изделие. Не замена врачу. Соединяющее звено.</p>
+
+            <h2>Первый день</h2>
+            <p>7 мая 2026 года. Сайт работает. SSL зелёный. Почта принимает письма. Яндекс.Метрика считает первых посетителей. Код на GitHub. Бэкап на всякий случай.</p>
+            <p>Нет инвесторов. Нет команды. Нет офиса. Есть один человек, который после инсульта решил: если не я — то кто?</p>
+            <p>Это не история успеха. Это история старта. Дальше — работа. Искать врачей. Договариваться с центрами. Писать письма. Получать отказы. Пробовать снова.</p>
+
+            <h2>Что дальше</h2>
+            <p>Маленькие шаги. Один в день. Пять в неделю. Не гореть, не сжигать себя. Достатство, не скорость.</p>
+            <p>Если вы читаете это — вы уже часть пути. Будем рады видеть вас на RenovaVia.</p>
+
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:780px">
+        <h3>Читайте также</h3>
+        <div class="cards-grid-3">
+            <a href="blog-first-step.html" class="card">
+                <div class="card-body">
+                    <h4>Первый шаг</h4>
+                    <p>С чего начинается восстановление после инсульта</p>
+                </div>
+            </a>
+            <a href="blog-small-victories.html" class="card">
+                <div class="card-body">
+                    <h4>Маленькие победы</h4>
+                    <p>Как замечать и ценить каждый прогресс</p>
+                </div>
+            </a>
+            <a href="blog-who-is-nearby.html" class="card">
+                <div class="card-body">
+                    <h4>Тот, кто рядом</h4>
+                    <p>О родственниках и опекунах после инсульта</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="doctors.html">Специалистам</a></li><li><a href="rehab-centers.html">Центры</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="about.html">Проект</a></li><li><a href="about.html#charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. <a href="privacy.html#cookies">Подробнее</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

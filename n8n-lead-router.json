@@ -1,0 +1,136 @@
+{
+  "name": "Lead Router",
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {"node": "Add to Google Sheet", "type": "main", "index": 0},
+          {"node": "Telegram Notify", "type": "main", "index": 0},
+          {"node": "Welcome Email", "type": "main", "index": 0}
+        ]
+      ]
+    },
+    "Welcome Email": {
+      "main": [
+        [
+          {"node": "Wait 24h", "type": "main", "index": 0}
+        ]
+      ]
+    },
+    "Wait 24h": {
+      "main": [
+        [
+          {"node": "Reminder Email", "type": "main", "index": 0}
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prereg",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "webhookId": "32d6b316-cdf3-47f3-b294-30dd1b15f7cf"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": "__GOOGLE_SHEET_ID__",
+        "sheetName": "__SHEET_NAME__",
+        "options": {}
+      },
+      "id": "gsheet-1",
+      "name": "Add to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [250, -200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__CRED_ID__",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "429236485",
+        "text": "={{ '🆕 Предзапись: ' + $json.body.name + '\\n📞 ' + $json.body.phone + '\\n📧 ' + $json.body.email + '\\n🏷 Роль: ' + $json.body.role + '\\n🔑 Код: ' + $json.body.refCode + '\\n📍 От: ' + ($json.body.ref || 'прямой') }}",
+        "additionalFields": {}
+      },
+      "id": "tg-1",
+      "name": "Telegram Notify",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [250, 0],
+      "credentials": {
+        "telegramApi": {
+          "id": "cdKa6tRfMQ10VvsY",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@renovavia.ru",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "={{ 'RenovaVia — Ваша предзапись принята (' + $json.body.refCode + ')' }}",
+        "text": "={{ 'Здравствуйте, ' + $json.body.name + '!\\n\\nВаша предзапись на RenovaVia принята.\\n\\nРоль: ' + $json.body.role + '\\nВаш код: ' + $json.body.refCode + '\\n\\nМы свяжемся с вами при запуске платформы.\\n\\nСайт: renovavia.ru\\nTelegram: t.me/RenovaVia\\n\\nС заботой,\\nКоманда RenovaVia' }}",
+        "options": {}
+      },
+      "id": "email-1",
+      "name": "Welcome Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [250, 200],
+      "credentials": {
+        "smtp": {
+          "id": "__SMTP_CRED_ID__",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 24,
+        "unit": "hours"
+      },
+      "id": "wait-1",
+      "name": "Wait 24h",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@renovavia.ru",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "RenovaVia — Как ваши дела? Напоминаем о платформе",
+        "text": "={{ 'Здравствуйте, ' + $json.body.name + '!\\n\\nВы записались на RenovaVia 24 часа назад.\\n\\nПока мы готовим запуск, вы можете:\\n— Изучить блог: renovavia.ru/blog\\n— Найти центр реабилитации: renovavia.ru/rehab-centers\\n— Задать вопрос боту: @RenovaViaBot\\n\\nЕсли у вас есть вопросы — пишите: support@renovavia.ru\\n\\nС заботой,\\nКоманда RenovaVia' }}",
+        "options": {}
+      },
+      "id": "email-2",
+      "name": "Reminder Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [750, 200],
+      "credentials": {
+        "smtp": {
+          "id": "__SMTP_CRED_ID__",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ]
+}

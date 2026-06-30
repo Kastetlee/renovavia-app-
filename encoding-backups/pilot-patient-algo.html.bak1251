@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Пилотный проект — Алгоритм пациента</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <style>
+        .algo-step { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; position: relative; }
+        .algo-step::before { content: attr(data-step); position: absolute; top: -14px; left: 24px; background: var(--teal); color: var(--white); font-weight: 800; font-size: 0.85rem; padding: 4px 16px; border-radius: 20px; }
+        .algo-step h3 { font-family: 'PT Serif', serif; font-size: 1.15rem; color: var(--navy); margin-top: 8px; margin-bottom: 8px; }
+        .algo-step p, .algo-step li { font-size: 0.95rem; line-height: 1.75; }
+        .algo-step ul { margin: 8px 0 12px 24px; }
+        .algo-step li { margin-bottom: 6px; }
+        .algo-path { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+        .algo-path-card { background: var(--cream); border-radius: 10px; padding: 16px; text-align: center; }
+        .algo-path-card .num { font-size: 1.8rem; font-weight: 800; color: var(--teal); display: block; }
+        .algo-path-card .lbl { font-size: 0.85rem; color: var(--muted); }
+        .algo-warn { background: var(--danger-bg); border-left: 4px solid var(--red); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+        .algo-note { background: var(--teal-soft); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+        .algo-folder { background: var(--navy); color: var(--white); padding: 10px 16px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; margin: 8px 0; display: inline-block; }
+        .algo-arrow { text-align: center; font-size: 1.5rem; color: var(--teal); margin: 8px 0; }
+        @media print { .algo-step { break-inside: avoid; } }
+    </style>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html"><img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">RenovaVia</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<main id="main-content">
+<header class="page-header">
+    <div class="container">
+        <h1>Пилотный проект — Алгоритм пациента</h1>
+        <p>Полный путь от регистрации до выздоровления. Пошагово, подробно, честно.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+
+        <div class="algo-warn">
+            <strong>Важно:</strong> RenovaVia — не медицинское изделие. Мы не ставим диагнозы и не назначаем лечение. Все рекомендации носят информационный характер. Консультации проводят лицензированные врачи. При остром состоянии — звоните <a href="tel:103"><strong>103</strong></a> или <a href="tel:112"><strong>112</strong></a>.
+        </div>
+
+        <div class="algo-path">
+            <div class="algo-path-card"><span class="num">1</span><span class="lbl">Регистрация</span></div>
+            <div class="algo-path-card"><span class="num">2</span><span class="lbl">Профиль</span></div>
+            <div class="algo-path-card"><span class="num">3</span><span class="lbl">Поиск услуг</span></div>
+            <div class="algo-path-card"><span class="num">4</span><span class="lbl">Врач</span></div>
+            <div class="algo-path-card"><span class="num">5</span><span class="lbl">Дневник</span></div>
+            <div class="algo-path-card"><span class="num">6</span><span class="lbl">Восстановление</span></div>
+        </div>
+
+        <!-- ШАГ 1 -->
+        <div class="algo-step" data-step="Шаг 1">
+            <h3>Регистрация на площадке</h3>
+            <p>Вы заходите на <strong>renovavia.ru/register.html</strong> и создаёте аккаунт.</p>
+            <ul>
+                <li><strong>Выбираете роль:</strong> пациент, родственник, врач</li>
+                <li><strong>Email + пароль</strong> — для входа</li>
+                <li><strong>Телефон (SMS подтверждение)</strong> — для безопасности и связи</li>
+                <li><strong>Согласие на обработку ПД</strong> — двухуровневое: необходимое + аналитическое (152-ФЗ)</li>
+                <li><strong>Cloudflare Turnstile</strong> — защита от ботов (автоматическая проверка)</li>
+            </ul>
+            <div class="algo-note">
+                <strong>Куда идут данные:</strong> Серверы Timeweb (Санкт-Петербург, РФ). Зашифрованы (SSL/TLS). Доступны только вам и вашему врачу (если подписаны). Никто третий не видит.
+            </div>
+            <p><span class="algo-folder">renovavia.ru/register.html</span></p>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 2 -->
+        <div class="algo-step" data-step="Шаг 2">
+            <h3>Заполнение профиля пациента</h3>
+            <p>После регистрации — заполняете медицинскую анкету. Это НЕ диагноз — это информация для врача, чтобы он понимал вашу ситуацию.</p>
+            <ul>
+                <li><strong>Тип инсульта:</strong> ишемический / геморрагический / не знаю</li>
+                <li><strong>Дата инсульта:</strong> когда случился</li>
+                <li><strong>Сторона поражения:</strong> левая / правая / обе</li>
+                <li><strong>Нарушения:</strong> моторика (рука/нога), речь (афазия/дизартрия), глотание (дисфагия), когнитика, зрение</li>
+                <li><strong>Шкала при выписке:</strong> NIHSS, Rankin, Barthel — если есть в выписке</li>
+                <li><strong>Сопутствующие:</strong> гипертония, диабет, аритмия и т.д.</li>
+                <li><strong>Лекарства:</strong> что принимаете сейчас</li>
+                <li><strong>Цель реабилитации:</strong> ходить, говорить, рука, самостоятельность</li>
+            </ul>
+            <div class="algo-note">
+                <strong>Где хранится профиль:</strong> В вашей учётной записи. Вы можете редактировать в любой момент. Врач видит только то, что вы разрешили.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 3 -->
+        <div class="algo-step" data-step="Шаг 3">
+            <h3>Поиск услуг и помощи</h3>
+            <p>Не ждите врача — ищите помощь прямо сейчас. Бесплатно, без регистрации.</p>
+            <ul>
+                <li><strong><a href="services.html">Каталог услуг</a></strong> — МРТ/КТ, анализы, УЗИ, соц. такси, доставка лекарств, сиделки, логопеды, санатории</li>
+                <li><strong><a href="rehab-centers.html">Карта центров</a></strong> — 28 реабилитационных центров РФ, фильтры по региону и ОМС</li>
+                <li><strong><a href="equipment.html">Каталог оборудования</a></strong> — тренажёры, массажёры, поручни, ходунки, тонометры</li>
+                <li><strong><a href="blog.html">Блог</a></strong> — статьи: что делать при инсульте, уход, упражнения для руки</li>
+                <li><strong>Чат-бот</strong> — быстрые ответы на сайте 24/7</li>
+                <li><strong><a href="volunteer.html">Волонтёры</a></strong> — доставка лекарств, уход, координация (бесплатно)</li>
+            </ul>
+            <div class="algo-warn">
+                <strong>Экстренная помощь:</strong> Если у вас или близкого ОСТРОЕ состояние — звоните <a href="tel:103"><strong>103</strong></a> (скорая) или <a href="tel:112"><strong>112</strong></a> (единый номер). Мы НЕ оказываем экстренную помощь.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 4 -->
+        <div class="algo-step" data-step="Шаг 4">
+            <h3>Подключение к врачу (пилотный проект)</h3>
+            <p>Сейчас пилотный проект — врачей немного. Вы регистрируетесь как пациент, и когда врач подтверждает свой статус и подписывает договор — он становится доступен на площадке.</p>
+
+            <h4 style="margin-top:16px">Почему врач не может принять меня прямо сейчас?</h4>
+            <ul>
+                <li><strong>Только по предварительной записи</strong> — консультация возможна только в определённое время, которое врач выделяет для онлайн-приёма. Врач сам прописывает свои слоты в расписании — когда ему удобно, когда он не на основной работе. Вы выбираете доступное время из его расписания.</li>
+                <li><strong>Врач работает в клинике</strong> — у него приёмные часы, пациенты в отделении. Онлайн-консультация — это его дополнительное время, не рабочие часы клиники.</li>
+                <li><strong>Договор ещё не подписан</strong> — без лицензионного договора или ГПХ врач не может консультировать через площадку (юридическая защита обеих сторон).</li>
+                <li><strong>Верификация</strong> — мы проверяем диплом, лицензию, стаж. Это занимает время.</li>
+                <li><strong>Пилот = ограниченное число</strong> — начинаем с 1-2 врачей, чтобы отработать процесс.</li>
+            </ul>
+
+            <div class="algo-note">
+                <strong>Алгоритм записи к врачу (пошагово):</strong>
+                <ol>
+                    <li>Заходите на страницу врача на площадке</li>
+                    <li>Смотрите расписание — свободные слоты времени (например: Вт 18:00-19:00, Чт 18:00-19:00)</li>
+                    <li>Выбираете удобный слот > нажимаете «Записаться на консультацию»</li>
+                    <li>Оплачиваете 1,000? (ЮKassa — после регистрации ООО)</li>
+                    <li>Получаете подтверждение + ссылку на видео-звонок</li>
+                    <li>В назначенное время заходите по ссылке — 15 мин консультация</li>
+                    <li>Врач отвечает на ваши вопросы, рекомендует дальнейшие шаги</li>
+                    <li>Запись консультации сохраняется в вашем дневнике</li>
+                </ol>
+                <p style="margin-top:8px"><strong>Важно:</strong> Время консультаций определяет врач. Он сам решает, когда ему удобно — это его дополнительный доход, не основная работа. Если слотов нет — значит врач пока не принимает. Подпишитесь на уведомление — мы напишем, когда появится свободное время.</p>
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 5 -->
+        <div class="algo-step" data-step="Шаг 5">
+            <h3>Дневник прогресса</h3>
+            <p>Каждый день вы записываете своё состояние. Это не только для вас — врач видит динамику и корректирует программу.</p>
+
+            <h4 style="margin-top:16px">Как создаётся дневник</h4>
+            <ul>
+                <li><strong>Ежедневная оценка:</strong> рука (0-10), нога (0-10), речь (0-10), настроение (0-10)</li>
+                <li><strong>Выполненные упражнения:</strong> какие сделал, сколько повторений, насколько тяжело</li>
+                <li><strong>Лекарства:</strong> принял / не принял (напоминания)</li>
+                <li><strong>Замеры:</strong> давление, пульс, вес (если есть тонометр/браслет)</li>
+                <li><strong>Заметки:</strong> что болит, что получилось, что не вышло</li>
+            </ul>
+
+            <h4 style="margin-top:16px">Шкалы (профессиональные)</h4>
+            <ul>
+                <li><strong>NIHSS</strong> — тяжесть неврологического дефицита (0-42, меньше = лучше)</li>
+                <li><strong>Rankin</strong> — степень инвалидности (0-6, меньше = лучше)</li>
+                <li><strong>Barthel</strong> — повседневная активность (0-100, больше = лучше)</li>
+            </ul>
+
+            <div class="algo-note">
+                <strong>Графики:</strong> Дневник строит графики — «ваша рука +15% за месяц». Это мотивация и данные для врача.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 6 -->
+        <div class="algo-step" data-step="Шаг 6">
+            <h3>Общение с врачом</h3>
+            <p>Не телефон, не WhatsApp — всё через площадку. Безопасно, структурированно, с историей.</p>
+
+            <h4 style="margin-top:16px">Как общаться</h4>
+            <ul>
+                <li><strong>Сообщения в платформе</strong> — пишете врачу через личный кабинет. Ответ за 24 часа.</li>
+                <li><strong>Онлайн-консультация</strong> — 15 мин видео/аудио. Запись по расписанию.</li>
+                <li><strong>Экстренный вопрос</strong> — красный флаг (симптомы ухудшились) > врач видит первым.</li>
+            </ul>
+
+            <div class="algo-warn">
+                <strong>Красные флаги</strong> — немедленно звоните <a href="tel:103">103</a>:
+                <ul>
+                    <li>Внезапная слабость в руке/ноге</li>
+                    <li>Нарушение речи, которое было нормально</li>
+                    <li>Сильная головная боль, которой не было</li>
+                    <li>Нарушение сознания, спутанность</li>
+                </ul>
+                Пишите врачу ПОСЛЕ вызова скорой — он не заменяет экстренную помощь.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 7 -->
+        <div class="algo-step" data-step="Шаг 7">
+            <h3>Анализы и данные</h3>
+            <p>Как информация доходит от лаборатории до врача.</p>
+
+            <h4 style="margin-top:16px">Прямо сейчас (пилот)</h4>
+            <ul>
+                <li>Вы сдаёте анализы в лаборатории / МРТ-центре (нашли через наш каталог)</li>
+                <li>Получаете результаты на руки или в личном кабинете лаборатории</li>
+                <li><strong>Загружаете в RenovaVia:</strong> фото/скан результатов > в дневник</li>
+                <li>Врач видит результаты в вашем дневнике</li>
+            </ul>
+
+            <h4 style="margin-top:16px">В перспективе (автоматизация)</h4>
+            <ul>
+                <li>Лаборатория-партнёр > API > данные автоматически в ваш дневник</li>
+                <li>Тонометр/браслет > Bluetooth > автоматическая передача давления/пульса</li>
+                <li>Клиника-партнёр > МИС > данные в дашборд врача</li>
+            </ul>
+
+            <div class="algo-note">
+                <strong>Безопасность данных:</strong> Все данные зашифрованы. Передаются только по SSL. Хранятся на серверах в РФ (152-ФЗ). Врач видит только ваши данные — ничьи чужие.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 8 -->
+        <div class="algo-step" data-step="Шаг 8">
+            <h3>Для родственников</h3>
+            <p>Родственник — ключевой человек в восстановлении. Площадка работает и для вас.</p>
+
+            <h4 style="margin-top:16px">Что может родственник</h4>
+            <ul>
+                <li><strong>Регистрация как «Родственник»</strong> — привязка к аккаунту пациента</li>
+                <li><strong>Еженедельный отчёт</strong> — как пациент занимается, динамика, выполнение</li>
+                <li><strong>Инструкции по уходу</strong> — адаптация дома, пролежни, дисфагия, коммуникация</li>
+                <li><strong>Связь с врачом</strong> — задать вопрос врачу от имени пациента</li>
+                <li><strong>Поиск услуг</strong> — такси, сиделки, доставка лекарств — всё через каталог</li>
+                <li><strong>Напоминания</strong> — пациенту о занятиях, вам — о приёме лекарств подопечного</li>
+            </ul>
+
+            <h4 style="margin-top:16px">Тариф «<span style="color:#1b998b;font-weight:700">RenovaVia</span> Сопровождение» — 990 ?/мес</h4>
+            <p>Всё из подписки пациента + еженедельный отчёт + инструкции + связь с врачом опекуна.</p>
+
+            <div class="algo-note">
+                <strong>Профилактика выгорания:</strong> Родственники часто перегорают. Площадка подсказывает: «Сделайте перерыв», «Попросите волонтёра помочь», «Вот контакты группы поддержки». Вы не одни.
+            </div>
+        </div>
+
+        <div class="algo-arrow">&#8595;</div>
+
+        <!-- ШАГ 9 -->
+        <div class="algo-step" data-step="Шаг 9">
+            <h3>Выздоровление — что это значит</h3>
+            <p>«Выздоровление» после инсульта — это не возврат к прежнему состоянию. Это максимальное восстановление функций и качества жизни.</p>
+
+            <h4 style="margin-top:16px">Этапы восстановления</h4>
+            <ul>
+                <li><strong>0-2 недели:</strong> Острый период. Стабилизация. Ранняя мобилизация (по разрешению врача).</li>
+                <li><strong>2-12 недель:</strong> Раннее восстановление. Наибольший прогресс. Интенсивные упражнения.</li>
+                <li><strong>3-6 месяцев:</strong> Позднее восстановление. Прогресс замедляется, но продолжается.</li>
+                <li><strong>6-24 месяца:</strong> Резидуальный период. Медленное улучшение. Адаптация к новому состоянию.</li>
+            </ul>
+
+            <div class="algo-note">
+                <strong>Нейропластичность:</strong> Мозг формирует новые связи. Регулярные упражнения = активация нейропластичности = восстановление. Даже через год после инсульта — прогресс возможен.
+            </div>
+
+            <h4 style="margin-top:16px">Как площадка помогает на каждом этапе</h4>
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;margin-top:12px">
+                <tr style="background:var(--navy);color:var(--white)"><th style="padding:8px 12px;text-align:left">Этап</th><th style="padding:8px 12px;text-align:left">Что даёт площадка</th></tr>
+                <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border)">0-2 нед</td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">Статья «Что делать при инсульте», поиск МРТ/анализов, экстренный номер</td></tr>
+                <tr style="background:var(--cream)"><td style="padding:8px 12px;border-bottom:1px solid var(--border)">2-12 нед</td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">Методика врача, дневник, напоминания, упражнения, связь с врачом</td></tr>
+                <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border)">3-6 мес</td><td style="padding:8px 12px;border-bottom:1px solid var(--border)">Графики прогресса, корректировка программы, отчёт родственнику</td></tr>
+                <tr style="background:var(--cream)"><td style="padding:8px 12px">6-24 мес</td><td style="padding:8px 12px">Адаптация, новые цели, поддерживающие упражнения, сообщество</td></tr>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Готовы начать?</h2>
+        <p>Зарегистрируйтесь — или посмотрите, как работает врач.</p>
+        <div class="hero-buttons" style="justify-content:center;gap:16px">
+            <a href="register.html" class="btn btn-primary">Регистрация пациента</a>
+            <a href="pilot-doctor-algo.html" class="btn btn-outline">Алгоритм врача</a>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js?v=55" defer></script>
+</body>
+</html>

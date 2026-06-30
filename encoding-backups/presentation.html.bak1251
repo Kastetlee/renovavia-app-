@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Презентация RenovaVia</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <style>
+        .pres-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 60px 0; }
+        .pres-block { max-width: 800px; margin: 0 auto; text-align: center; }
+        .pres-block h2 { font-family: 'PT Serif', serif; font-size: 2.2rem; margin-bottom: 16px; }
+        .pres-block .big-num { font-size: 5rem; font-weight: 800; color: var(--teal); line-height: 1; margin: 20px 0; }
+        .pres-block .big-num.red { color: var(--red); }
+        .pres-block .big-num.gold { color: var(--gold); }
+        .pres-block .under { font-size: 1.1rem; color: var(--muted); margin-bottom: 30px; }
+        .pres-block .point { text-align: left; max-width: 600px; margin: 0 auto 20px; padding: 16px 20px; background: var(--white); border-radius: var(--radius); border-left: 4px solid var(--teal); }
+        .pres-block .point.red-border { border-left-color: var(--red); }
+        .pres-block .point.gold-border { border-left-color: var(--gold); }
+        .pres-block .point h4 { margin-bottom: 4px; }
+        .pres-block .point p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+        .pres-cta { margin-top: 30px; }
+        .slide-divider { width: 60px; height: 4px; background: var(--teal); margin: 40px auto; border-radius: 2px; }
+    </style>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<!-- СЛАЙД 1: ДЛЯ ВСЕХ — РИСК -->
+<section class="pres-section section-alt" id="risk">
+    <div class="container pres-block">
+        <div class="section-label">Для каждого</div>
+        <h2>Инсульт — не чужая история</h2>
+        <div class="big-num red">1 из 4</div>
+        <div class="under">людей столкнётся с инсультом в течение жизни</div>
+        <div class="point red-border">
+            <h4>Каждые 40 секунд — один инсульт в России</h4>
+            <p>500,000 случаев в год. Это не только пожилые. 25% — моложе 65 лет.</p>
+        </div>
+        <div class="point red-border">
+            <h4>Никто не застрахован</h4>
+            <p>Давление, стресс, наследственность — вы или ваш близкий можете оказаться на операционном столе завтра.</p>
+        </div>
+        <div class="point red-border">
+            <h4>После операции — вы одни</h4>
+            <p>Стационар 10-14 дней. Реабилитолог на 200 пациентов. После выписки — что делать?</p>
+        </div>
+        <div class="point">
+            <h4 style="color:var(--teal)">RenovaVia — реабилитолог в кармане 24/7</h4>
+            <p>Упражнения, трекинг, врачи, сообщество — всё что нужно после инсульта.</p>
+        </div>
+        <div class="slide-divider"></div>
+        <p style="color:var(--muted)">Листайте дальше > презентация для каждого</p>
+    </div>
+</section>
+
+<!-- СЛАЙД 2: ДЛЯ ПАЦИЕНТОВ -->
+<section class="pres-section section" id="patient">
+    <div class="container pres-block">
+        <div class="section-label">Для пациентов</div>
+        <h2>Вы не одни после инсульта</h2>
+        <div class="big-num">70%</div>
+        <div class="under">пациентов не получают достаточную реабилитацию</div>
+        <div class="point">
+            <h4>Врачи говорят по-разному</h4>
+            <p>Один врач — одно, другой — другое. Нет единого плана. Вы не знаете кому верить.</p>
+        </div>
+        <div class="point">
+            <h4>Упражнений нет или они не подходят</h4>
+            <p>Общие листовки из поликлиники — не персональная программа. Вам нужен план под ваш инсульт.</p>
+        </div>
+        <div class="point">
+            <h4>Мотивация падает</h4>
+            <p>Без видимого прогресса хочется всё бросить. Но прогресс есть — его надо видеть.</p>
+        </div>
+        <div class="point gold-border">
+            <h4 style="color:var(--navy)">RenovaVia решает это</h4>
+            <p>Персональная программа. Дневник прогресса — видишь улучшения. Живой опыт человека который прошёл этот путь. Упражнения дома, когда удобно.</p>
+        </div>
+        <div class="pres-cta">
+            <a href="patients.html" class="btn btn-primary">Начать реабилитацию</a>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 3: ДЛЯ РОДСТВЕННИКОВ -->
+<section class="pres-section section-alt" id="relative">
+    <div class="container pres-block">
+        <div class="section-label">Для родственников</div>
+        <h2>Вы — ключевой фактор восстановления</h2>
+        <div class="big-num gold">60%</div>
+        <div class="under">успеха реабилитации зависит от поддержки близких</div>
+        <div class="point gold-border">
+            <h4>Вы не знаете как помочь</h4>
+            <p>Врач выписал — и что? Как делать упражнения? Сколько? Когда? Что можно, что нельзя?</p>
+        </div>
+        <div class="point gold-border">
+            <h4>Вы выгораете</h4>
+            <p>Каждый день — забота, тревога, бессонница. Кто заботится о вас?</p>
+        </div>
+        <div class="point gold-border">
+            <h4>Вы боитесь сделать хуже</h4>
+            <p>«А может ли он это делать? А не навредит ли?» — без ответов страшно.</p>
+        </div>
+        <div class="point">
+            <h4 style="color:var(--teal)">RenovaVia даёт ответы</h4>
+            <p>Чек-листы для каждого дня. Инструкции по уходу. Гайды — что можно и нельзя. Поддержка сообщества — вы не одни.</p>
+        </div>
+        <div class="pres-cta">
+            <a href="patients.html" class="btn btn-primary">Получить чек-лист</a>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 4: ДЛЯ ВРАЧЕЙ -->
+<section class="pres-section section" id="doctor">
+    <div class="container pres-block">
+        <div class="section-label">Для врачей</div>
+        <h2>Ваш инструмент ведения пациентов</h2>
+        <div class="big-num">1:200</div>
+        <div class="under">реабилитолог на 200 пациентов — это система не работает</div>
+        <div class="point">
+            <h4>Вы не видите пациентов после выписки</h4>
+            <p>Назначили программу — и пациент исчез. Делает ли упражнения? Есть ли прогресс? — вы не знаете.</p>
+        </div>
+        <div class="point">
+            <h4>Нет времени на индивидуальный подход</h4>
+            <p>20 минут на приёме — этого мало для полноценной программы. Нужен инструмент который работает 24/7.</p>
+        </div>
+        <div class="point">
+            <h4>Ваша методика — только в вашей клинике</h4>
+            <p>Пациенты в регионах не могут к вам приехать. Но они могут заниматься по вашей методике через платформу.</p>
+        </div>
+        <div class="point gold-border">
+            <h4 style="color:var(--navy)">RenovaVia для вас</h4>
+            <p>Дашборд — мониторинг всех пациентов в реальном времени. Ваша методика на платформе — 25% от подписок, пассивный доход. Пациенты по всей России, а не только в клинике. Данные для науки и публикаций.</p>
+        </div>
+        <div class="pres-cta">
+            <a href="doctors.html" class="btn btn-primary">Сотрудничать с нами</a>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 5: ИТОГ -->
+<section class="pres-section section-alt">
+    <div class="container pres-block">
+        <h2>RenovaVia — путь к восстановлению</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;margin:30px auto;max-width:600px">
+            <div class="point red-border">
+                <h4>Пациент</h4>
+                <p>Программа, упражнения, трекер — всё в одном месте</p>
+            </div>
+            <div class="point gold-border">
+                <h4>Родственник</h4>
+                <p>Чек-листы, инструкции, поддержка — знаете как помочь</p>
+            </div>
+            <div class="point">
+                <h4>Врач</h4>
+                <p>Дашборд, мониторинг, методика на платформе — 25% дохода</p>
+            </div>
+            <div class="point">
+                <h4>Каждый</h4>
+                <p>1 из 4 рискуют — будьте готовы, а не застигнуты врасплох</p>
+            </div>
+        </div>
+        <div class="pres-cta" style="margin-top:20px">
+            <a href="patients.html" class="btn btn-primary">Начать сейчас</a>
+            <a href="doctors.html" class="btn btn-outline" style="margin-left:12px">Стать партнёром</a>
+        </div>
+        <p style="margin-top:30px;color:var(--muted);font-size:0.85rem">RenovaVia — информационная платформа, не медицинское изделие. Консультации с врачом обязательны.</p>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием.</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

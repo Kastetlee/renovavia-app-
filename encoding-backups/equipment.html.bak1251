@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Оборудование для реабилитации">
+    <meta property="og:description" content="Рекомендованное оборудование и средства реабилитации после инсульта. Тренажёры, массажёры, средства адаптации, мониторинг.">
+    <meta property="og:url" content="https://renovavia.ru/equipment.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Оборудование для реабилитации">
+    <meta name="twitter:description" content="Рекомендованное оборудование и средства реабилитации после инсульта. Тренажёры, массажёры, средства адаптации, мониторинг.">
+    <link rel="canonical" href="https://renovavia.ru/equipment.html">
+    <title>Оборудование для реабилитации — RenovaVia</title>
+    <meta name="description" content="Каталог оборудования для реабилитации: тренажёры, массажёры, средства адаптации. Часть дохода — в фонд «Детям».">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "Оборудование для реабилитации — RenovaVia",
+          "url": "https://renovavia.ru/equipment.html",
+          "description": "Рекомендованное оборудование и средства реабилитации после инсульта. Тренажёры, массажёры, средства адаптации, мониторинг.",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Оборудование", "item": "https://renovavia.ru/equipment.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Оборудование</span></li></ol></nav>
+        <h1>Оборудование и средства реабилитации</h1>
+        <p>Отобранное врачами оборудование для восстановления после инсульта. Партнёрские ссылки на AliExpress — часть дохода направляется в фонд «Детям».</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-label">Тренажёры</div>
+        <h2 class="section-title">Для рук и ног</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Ортез для рук UOSU</h3>
+                <p>Реабилитационный ортез для кисти. Фиксация и поддержка при восстановлении после инсульта.</p>
+                <div style="margin-top:8px"><span class="tag">3 309 ?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/4gu3e1o?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Ручной тренажёр для захвата 5–60 кг</h3>
+                <p>Регулируемый кистевой эспандер. Нагрузка от 5 до 60 кг — от начального уровня до прогресса.</p>
+                <div style="margin-top:8px"><span class="tag">291 ?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/dqw3e13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Hand+trainer" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Электрический педальный тренажёр</h3>
+                <p>Электрический мини-велотренажёр для реабилитации ног и рук. Автоматический режим — используется сидя, безопасно.</p>
+                <div style="margin-top:8px"><span class="tag">2 667 ?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/i9x3e1z?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=pedal+exerciser" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Массажный ролик для пальцев</h3>
+                <p>Ролик для снятия напряжения с пальцев. Стимулирует нервные окончания и мелкую моторику.</p>
+                <div style="margin-top:8px"><span class="tag">186 ?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/lqx3e1z?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=finger+roller" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>AACAR Фиксатор локтя</h3>
+                <p>Фиксатор локтя для реабилитации. Поддержка и стабилизация сустава при восстановлении.</p>
+                <div style="margin-top:8px"><span class="tag">126 ?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/zhz3e1a?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=AACAR" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-label">Физиотерапия</div>
+        <h2 class="section-title">Массаж и прогревание</h2>
+
+        <div class="cards-grid">
+            <div class="card gold-border">
+                <h3>Массажёр для ног 2-в-1</h3>
+                <p>Компрессионный массажёр для ног 2-в-1. Улучшает кровообращение и снижает отёки. Рекомендован при спастичности.</p>
+                <div style="margin-top:8px"><span class="tag">2 148 ?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/59z3e15?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Foot+massager" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card gold-border">
+                <h3>Аппарат магнитотерапии</h3>
+                <p>Портативный аппарат для домашней физиотерапии. Снимает боль, улучшает кровообращение.</p>
+                <div style="margin-top:8px"><span class="tag">от 4 000?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card gold-border">
+                <h3>Инфракрасный прогреватель</h3>
+                <p>Глубокое прогревание мышц и суставов. Расслабляет спастику, снимает боль.</p>
+                <div style="margin-top:8px"><span class="tag">от 3 500?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Infrared+heater" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Адаптация</div>
+        <h2 class="section-title">Средства для самостоятельности</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Поручни для ванной</h3>
+                <p>Присоски или крепёж к стене. Держат до 100 кг. Нескользящее покрытие.</p>
+                <div style="margin-top:8px"><span class="tag">от 1 500?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Bathroom+grab+bars" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Адаптированная посуда</h3>
+                <p>Тарелки с бортиком, чашки с двумя ручками, столовые приборы с утолщённой ручкой.</p>
+                <div style="margin-top:8px"><span class="tag">от 500?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Adaptive+dinnerware" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Нескользящий коврик</h3>
+                <p>Для ванной и пола. Крепко держится на поверхности. Безопасность при ходьбе.</p>
+                <div style="margin-top:8px"><span class="tag">от 800?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Non+slip+mat" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Ручка-держатель для одежды</h3>
+                <p>Удлинитель для застёгивания пуговиц, натягивания носков. Независимость в быту.</p>
+                <div style="margin-top:8px"><span class="tag">от 400?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Dressing+aid+gripper" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-label">Мобильность</div>
+        <h2 class="section-title">Ходунки, трости, ортезы</h2>
+
+        <div class="cards-grid">
+            <div class="card red-border">
+                <h3>Ходунки складные</h3>
+                <p>Лёгкие алюминиевые ходунки. Складываются — удобно хранить и перевозить. Регулировка по высоте.</p>
+                <div style="margin-top:8px"><span class="tag">от 4 000?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Folding+walker" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card red-border">
+                <h3>Трость с четырьмя опорами</h3>
+                <p>Устойчивее обычной трости. Не скользит. Для перехода от ходунков к самостоятельной ходьбе.</p>
+                <div style="margin-top:8px"><span class="tag">от 1 500?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Quad+cane" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card red-border">
+                <h3>Ортез на голеностоп</h3>
+                <p>Фиксирует стопу при парезе. Предотвращает вывих. Носится с обувью.</p>
+                <div style="margin-top:8px"><span class="tag">от 3 000?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Ankle+brace" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Мониторинг</div>
+        <h2 class="section-title">Контроль здоровья каждый день</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Тонометр автоматический</h3>
+                <p>Измерение давления и пульса. Память на 60 измерений. Обязательно после инсульта — каждый день.</p>
+                <div style="margin-top:8px"><span class="tag">от 2 000?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Automatic+BP+monitor" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Пульсоксиметр</h3>
+                <p>Измеряет насыщение крови кислородом. Надевается на палец за 10 секунд.</p>
+                <div style="margin-top:8px"><span class="tag">от 1 000?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Pulse+oximeter" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+            <div class="card">
+                <h3>Фитнес-браслет</h3>
+                <p>Шаги, пульс, сон, напоминания о движении. Синхронизация с платформой RenovaVia.</p>
+                <div style="margin-top:8px"><span class="tag">от 2 500?</span></div>
+                <div style="margin-top:8px"><a href="https://ali.click/96utd13?gc=vv3q4oey1v6bcdc30861b6d1781017&amp;erid=2bL9aMPo2e49hMef4pdzo6JkYp&amp;i=1&amp;subId=Fitness+tracker" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="font-size:1rem;padding:10px 24px;font-weight:600">Купить на AliExpress ></a><div style="margin-top:4px;font-size:0.75rem;color:#888">Реклама. ООО «РеноваВиа»</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container container-sm">
+        <div class="info-box" style="font-size:0.85rem;color:#666">
+            <p><strong>Партнёрская программа AliExpress</strong>. Ссылки на AliExpress являются партнёрскими. При покупке через эти ссылки RenovaVia получает вознаграждение. Часть дохода направляется в благотворительный фонд «Детям». Цены указаны ориентировочно и могут отличаться на AliExpress. ERID: 2bL9aMPo2e49hMef4pdzo6JkYp</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container container-sm">
+        <div class="section-label">Партнёрам</div>
+        <h2 class="section-title">Станьте поставщиком RenovaVia</h2>
+
+        <div class="info-box">
+            <h4>Производители и дистрибьюторы</h4>
+            <p>Если вы производите или продаёте оборудование для реабилитации — станьте партнёром RenovaVia. 350,000 пациентов в год ищут решение. Мы направляем их к вам.</p>
+        </div>
+
+        <div class="cards-grid mt-24">
+            <div class="card">
+                <h3>Что даёт партнёрство</h3>
+                <ul class="list-left">
+                    <li>Доступ к целевой аудитории — пациенты после инсульта</li>
+                    <li>Размещение в каталоге с рекомендацией врачей</li>
+                    <li>Кросс-промо через Telegram, сайт, рассылку</li>
+                    <li>Аналитика — что покупают, какие категории востребованы</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Модель сотрудничества</h3>
+                <ul class="list-left">
+                    <li>Аффилиатная программа — % с каждой продажи</li>
+                    <li>Или прямая поставка — закупка оптом со скидкой</li>
+                    <li>Или партнёрское размещение — фикс. ставка за каталог</li>
+                    <li>Выбор модели — по договорённости</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="text-center mt-24">
+            <a href="contacts.html" class="btn btn-primary">Стать партнёром</a>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

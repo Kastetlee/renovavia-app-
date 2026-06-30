@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1b2a">
+<title>RenovaVia вЂ” РљР°Р»РµРЅРґР°СЂСЊ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0d1b2a;color:#e8e8e8;min-height:100vh;padding:0}
+.header{background:linear-gradient(135deg,#0d1b2a,#1b998b);padding:20px 16px;position:sticky;top:0;z-index:100}
+.header h1{font-size:1.3rem;color:#fff;margin-bottom:2px}
+.header .sub{font-size:0.75rem;color:#2ec4b6}
+.week{display:flex;gap:6px;padding:10px 16px;background:#16213e;overflow-x:auto}
+.day-btn{flex:1;min-width:44px;text-align:center;padding:8px 4px;border-radius:10px;background:#1b2838;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.day-btn.active{background:#1b998b;border-color:#2ec4b6}
+.day-btn .dn{font-size:0.65rem;color:#6b7c8d;margin-bottom:2px}
+.day-btn .dd{font-size:1.1rem;font-weight:700;color:#fff}
+.day-btn.active .dn{color:#2ec4b6}
+.today-marker{width:4px;height:4px;border-radius:50%;background:#e76f51;margin:3px auto 0}
+.container{padding:12px 16px 80px}
+.section{margin-bottom:20px}
+.section-title{font-size:0.8rem;color:#1b998b;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.section-title .dot{width:6px;height:6px;border-radius:50%;background:#1b998b}
+.card{background:#1b2838;border-radius:12px;padding:14px;margin-bottom:10px;border-left:3px solid #1b998b;position:relative}
+.card.red{border-left-color:#e76f51}
+.card.gold{border-left-color:#e9c46a}
+.card.blue{border-left-color:#3b82f6}
+.card .date{font-size:0.7rem;color:#6b7c8d;margin-bottom:4px}
+.card .title{font-size:0.95rem;font-weight:600;color:#fff;margin-bottom:4px}
+.card .desc{font-size:0.8rem;color:#a0aec0;line-height:1.5}
+.card .tag{display:inline-block;font-size:0.65rem;padding:2px 8px;border-radius:10px;margin-top:6px;margin-right:4px}
+.tag-urgent{background:#fdf0ec;color:#e76f51}
+.tag-wait{background:#fdf6e3;color:#d97706}
+.tag-done{background:#e8f4f3;color:#1b998b}
+.tag-info{background:#e0e7ff;color:#3b82f6}
+.tip-box{background:linear-gradient(135deg,#1b998b22,#2ec4b622);border:1px solid #1b998b44;border-radius:12px;padding:14px;margin-bottom:10px}
+.tip-box .tip-title{font-size:0.8rem;color:#2ec4b6;font-weight:600;margin-bottom:6px}
+.tip-box .tip-text{font-size:0.8rem;color:#a0aec0;line-height:1.6}
+.bot-box{background:#16213e;border-radius:12px;padding:14px;margin-bottom:20px;border:1px solid #1b998b33}
+.bot-box h3{font-size:0.9rem;color:#2ec4b6;margin-bottom:8px}
+.bot-box p{font-size:0.8rem;color:#a0aec0;line-height:1.5;margin-bottom:6px}
+.bot-box code{background:#0d1b2a;padding:2px 6px;border-radius:4px;color:#2ec4b6;font-size:0.75rem}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;background:#16213e;border-top:1px solid #1b2838;display:flex;padding:8px 0 env(safe-area-inset-bottom);z-index:100}
+.nav-bar a{flex:1;text-align:center;color:#6b7c8d;text-decoration:none;font-size:0.65rem;padding:6px 0}
+.nav-bar a.active{color:#1b998b}
+.nav-bar a svg{display:block;margin:0 auto 2px;width:20px;height:20px;fill:currentColor}
+.countdown{background:#e76f5122;border-radius:10px;padding:10px 14px;margin-bottom:12px;text-align:center}
+.countdown .cd-label{font-size:0.7rem;color:#e76f51}
+.countdown .cd-value{font-size:1.4rem;font-weight:700;color:#fff}
+.articles-list{background:#1b2838;border-radius:12px;padding:14px;margin-bottom:10px}
+.articles-list a{display:block;color:#2ec4b6;text-decoration:none;font-size:0.85rem;padding:6px 0;border-bottom:1px solid #1b2838}
+.articles-list a:last-child{border-bottom:none}
+.articles-list a:active{opacity:0.7}
+.task-check{display:flex;align-items:flex-start;gap:10px}
+.task-check input[type=checkbox]{margin-top:3px;width:20px;height:20px;accent-color:#1b998b;flex-shrink:0;cursor:pointer}
+.task-check.done .title{text-decoration:line-through;color:#6b7c8d}
+.task-check.done .desc{color:#4a5568}
+.card-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.card-actions a,.card-actions button{font-size:0.7rem;padding:4px 10px;border-radius:8px;cursor:pointer;border:1px solid;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn-gcal{background:#1a73e822;color:#4da3ff;border-color:#1a73e844}
+.btn-gcal:hover{background:#1a73e844}
+.btn-ics{background:#1b998b22;color:#2ec4b6;border-color:#1b998b44}
+.btn-ics:hover{background:#1b998b44}
+.btn-export{background:#e9c46a22;color:#e9c46a;border-color:#e9c46a44}
+.btn-export:hover{background:#e9c46a44}
+.sync-bar{background:#16213e;border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid #1b998b33}
+.sync-bar h3{font-size:0.85rem;color:#2ec4b6;margin-bottom:8px}
+.sync-bar p{font-size:0.75rem;color:#a0aec0;line-height:1.5;margin-bottom:6px}
+.sync-bar a{color:#4da3ff;text-decoration:none}
+.progress-bar{background:#1b2838;border-radius:8px;height:8px;margin-top:8px;overflow:hidden}
+.progress-bar .fill{height:100%;background:linear-gradient(90deg,#1b998b,#2ec4b6);border-radius:8px;transition:width .5s}
+</style>
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+
+<div class="header">
+<h1>RenovaVia вЂ” РљР°Р»РµРЅРґР°СЂСЊ</h1>
+<div class="sub">РњР°Р№-РСЋРЅСЊ 2026 | РќР°РїРѕРјРёРЅР°РЅРёСЏ Рё РїР»Р°РЅ</div>
+</div>
+
+<div class="week" id="weekBar"></div>
+
+<div class="container">
+
+<div class="sync-bar">
+<h3>РЎРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ СЃ Google Calendar</h3>
+<p>РќР°Р¶РјРёС‚Рµ <a href="#" onclick="exportAllToGCal();return false">Р”РѕР±Р°РІРёС‚СЊ РІСЃРµ Р·Р°РґР°С‡Рё РІ Google Calendar</a> вЂ” РѕС‚РєСЂРѕРµС‚СЃСЏ Google СЃ РїСЂРµРґР·Р°РїРѕР»РЅРµРЅРЅС‹РјРё СЃРѕР±С‹С‚РёСЏРјРё.</p>
+<p>РР»Рё <a href="#" onclick="downloadICS();return false">РЎРєР°С‡Р°С‚СЊ .ics С„Р°Р№Р»</a> вЂ” РёРјРїРѕСЂС‚РёСЂСѓР№С‚Рµ РІ Google Calendar, Outlook, Apple Calendar.</p>
+<p>РћС‚РјРµС‡Р°Р№С‚Рµ С‡РµРєР±РѕРєСЃС‹ вЂ” РїСЂРѕРіСЂРµСЃСЃ СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ РІ Р±СЂР°СѓР·РµСЂРµ.</p>
+</div>
+
+<div class="countdown" id="countdown" style="background:#1b998b22;border:1px solid #1b998b44">
+<div class="cd-label" style="color:#1b998b">РЎРєРѕР»РєРѕРІРѕ СЂРµР·РёРґРµРЅС‚СЃС‚РІРѕ вЂ” РїСЂРёРѕСЂРёС‚РµС‚ #1 (РїРѕРґР°С‚СЊ РєРѕРіРґР° Р­Р¦Рџ ~РїРЅ)</div>
+<div class="cd-value" id="cdValue">sk.ru вЂ” РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ</div>
+</div>
+<div class="countdown" style="background:#6b7c8d22;margin-top:8px;text-decoration:line-through;opacity:0.5">
+<div class="cd-label" style="color:#6b7c8d">Р¤РЎР РЈРјРЅРёРє вЂ” РЅРµРґРѕСЃС‚СѓРїРµРЅ (РћРћРћ СЃ 1 СѓС‡СЂРµРґРёС‚РµР»РµРј, РЈРјРЅРёРє С‚СЂРµР±СѓРµС‚ 2)</div>
+<div class="cd-value" style="color:#6b7c8d;font-size:0.9rem">500Kв‚Ѕ вЂ” РїРѕРґР°С‚СЊ РЅРµРІРѕР·РјРѕР¶РЅРѕ</div>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> РљСЂРёС‚РёС‡РµСЃРєРёРµ Р·Р°РґР°С‡Рё <span id="criticalCount" style="margin-left:auto;font-size:0.7rem;color:#e76f51"></span></div>
+
+<div class="card gold" id="task-ooo-wait">
+<div class="task-check">
+<input type="checkbox" data-task="ooo-wait" onchange="toggleTask(this)" checked>
+<div>
+<div class="date">19 РјР°СЏ вЂ” РІСЃС‚СЂРµС‡Р° СЃРѕСЃС‚РѕСЏР»Р°СЃСЊ</div>
+<div class="title">РћРћРћ В«Р РµРЅРѕРІР°Р’РёР°В» вЂ” Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ (РРќРќ 5029299978)</div>
+<div class="desc">РћРћРћ В«Р РµРЅРѕРІР°Р’РёР°В» Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ 22.05.2026. РРќРќ 5029299978, РћР“Р Рќ 1265000036905, РљРџРџ 502901001.</div>
+<span class="tag tag-done">Р“РѕС‚РѕРІРѕ</span>
+</div>
+</div>
+</div>
+
+<div class="card red" id="task-inn-actions">
+<div class="task-check">
+<input type="checkbox" data-task="inn-actions" onchange="toggleTask(this)">
+<div>
+<div class="date">22 РјР°СЏ 2026</div>
+<div class="title">3 РґРµР№СЃС‚РІРёСЏ РЎР РђР—РЈ РїРѕСЃР»Рµ РРќРќ</div>
+<div class="desc">1. РђРєС‚РёРІРёСЂРѕРІР°С‚СЊ Р®Kassa (РїСЂРёС‘Рј РїР»Р°С‚РµР¶РµР№)<br>2. РџРѕРґР°С‚СЊ Р РљРќ СѓРІРµРґРѕРјР»РµРЅРёРµ (rkn.gov.ru)<br>3. РџРѕРґР°С‚СЊ Р·Р°СЏРІРєСѓ РЎРєРѕР»РєРѕРІРѕ (РґРѕРєСѓРјРµРЅС‚С‹ РіРѕС‚РѕРІС‹ РІ /skolkovo/)</div>
+<span class="tag tag-urgent">Р‘Р»РѕРєРёСЂСѓРµС‚ РІСЃС‘</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РћРћРћ - 3 РґРµР№СЃС‚РІРёСЏ РїРѕСЃР»Рµ РРќРќ','1. Р®Kassa 2. Р РљРќ 3. РЎРєРѕР»РєРѕРІРѕ','2026-05-20','2026-05-20');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card" id="task-skolkovo-app" style="border-left-color:#1b998b">
+<div class="task-check">
+<input type="checkbox" data-task="skolkovo-app" onchange="toggleTask(this)">
+<div>
+<div class="date">РџРѕСЃР»Рµ РїРѕР»СѓС‡РµРЅРёСЏ Р­Р¦Рџ (~РїРЅ)</div>
+<div class="title">РЎРєРѕР»РєРѕРІРѕ СЂРµР·РёРґРµРЅС‚СЃС‚РІРѕ вЂ” РїСЂРёРѕСЂРёС‚РµС‚ #1</div>
+<div class="desc">РџРѕРґР°С‚СЊ Р·Р°СЏРІРєСѓ РЅР° sk.ru, РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ. Р”РѕРєСѓРјРµРЅС‚С‹ РіРѕС‚РѕРІС‹ РІ /skolkovo/. РќСѓР¶РЅР° Р­Р¦Рџ РґРёСЂРµРєС‚РѕСЂР°. 0% РЅР°Р»РѕРі РЅР° РїСЂРёР±С‹Р»СЊ, 14% РІР·РЅРѕСЃС‹.</div>
+<span class="tag tag-urgent">РџСЂРёРѕСЂРёС‚РµС‚ #1</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РЎРєРѕР»РєРѕРІРѕ - РїРѕРґР°С‚СЊ РЅР° СЂРµР·РёРґРµРЅС‚СЃС‚РІРѕ','sk.ru, РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ. Р”РѕРєСѓРјРµРЅС‚С‹ РІ /skolkovo/.','2026-05-25','2026-05-31');return false">+ Google Calendar</a>
+</div>
+</div>
+<div class="card" id="task-umnik" style="opacity:0.5;border-left-color:#6b7c8d">
+<div class="task-check">
+<input type="checkbox" data-task="umnik" onchange="toggleTask(this)" checked disabled>
+<div>
+<div class="date">РќРµРґРѕСЃС‚СѓРїРµРЅ</div>
+<div class="title"><s>Р¤РЎР РЈРјРЅРёРє вЂ” Р·Р°СЏРІРєР° РЅР° 500 000в‚Ѕ</s></div>
+<div class="desc">РќРµРґРѕСЃС‚СѓРїРµРЅ: РћРћРћ РёРјРµРµС‚ 1 СѓС‡СЂРµРґРёС‚РµР»СЏ (Р•РјРµР»СЊСЏРЅРѕРІ Рљ.Рђ.). Р¤РЎР РЈРјРЅРёРє С‚СЂРµР±СѓРµС‚ 2 СѓС‡СЂРµРґРёС‚РµР»РµР№ (РјРѕР»РѕРґС‘Р¶РЅС‹Р№ РіСЂР°РЅС‚). РђР»СЊС‚РµСЂРЅР°С‚РёРІС‹: Р¤РЎР РЎС‚Р°СЂС‚-1 (4 РјР»РЅв‚Ѕ, РјРµСЃ 6-8), РєСЂР°СѓРґС„Р°РЅРґРёРЅРі Planeta.ru.</div>
+<span class="tag tag-info">1 СѓС‡СЂРµРґРёС‚РµР»СЊ вЂ” РЅРµ РїРѕРґС…РѕРґРёС‚</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> Р”РѕРіРѕРІРѕСЂС‹ <span id="contractCount" style="margin-left:auto;font-size:0.7rem;color:#e9c46a"></span></div>
+
+<div class="card gold" id="task-surgeon">
+<div class="task-check">
+<input type="checkbox" data-task="surgeon" onchange="toggleTask(this)">
+<div>
+<div class="date">Р­С‚Р° РЅРµРґРµР»СЏ</div>
+<div class="title">РџРѕРґРїРёСЃР°С‚СЊ Р»РёС†РµРЅР·РёРѕРЅРЅС‹Р№ РґРѕРіРѕРІРѕСЂ СЃ С…РёСЂСѓСЂРіРѕРј</div>
+<div class="desc">РЁР°Р±Р»РѕРЅ: license-agreement.html. 25% РѕС‚ РІС‹СЂСѓС‡РєРё СЃ РїРѕРґРїРёСЃРѕРє. РџРёСЃСЊРјРѕ РѕС‚РїСЂР°РІР»РµРЅРѕ 14.05 вЂ” Р¶РґС‘Рј РѕС‚РІРµС‚.</div>
+<span class="tag tag-wait">Р–РґС‘Рј РѕС‚РІРµС‚</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РџРѕРґРїРёСЃР°С‚СЊ РґРѕРіРѕРІРѕСЂ СЃ С…РёСЂСѓСЂРіРѕРј','Р›РёС†РµРЅР·РёРѕРЅРЅС‹Р№ РґРѕРіРѕРІРѕСЂ. 25% РѕС‚ РїРѕРґРїРёСЃРѕРє.','2026-05-19','2026-05-23');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card gold" id="task-neurologist">
+<div class="task-check">
+<input type="checkbox" data-task="neurologist" onchange="toggleTask(this)">
+<div>
+<div class="date">Р­С‚Р° РЅРµРґРµР»СЏ</div>
+<div class="title">РџРѕРґРїРёСЃР°С‚СЊ Р“РџРҐ СЃ РЅРµРІСЂРѕР»РѕРіРѕРј</div>
+<div class="desc">РЁР°Р±Р»РѕРЅ: contract-neurologist.html. РљРѕРЅС‚РµРЅС‚-СЌРєСЃРїРµСЂС‚. РџРёР»РѕС‚ = РѕСЃРЅРѕРІР°С‚РµР»СЊ Р»РёС‡РЅРѕ.</div>
+<span class="tag tag-wait">РќРµ РїРѕРґРїРёСЃР°РЅ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РџРѕРґРїРёСЃР°С‚СЊ Р“РџРҐ СЃ РЅРµРІСЂРѕР»РѕРіРѕРј','РљРѕРЅС‚РµРЅС‚-СЌРєСЃРїРµСЂС‚. contract-neurologist.html','2026-05-19','2026-05-23');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card gold" id="task-massage">
+<div class="task-check">
+<input type="checkbox" data-task="massage" onchange="toggleTask(this)">
+<div>
+<div class="date">Р­С‚Р° РЅРµРґРµР»СЏ</div>
+<div class="title">РџРѕРґРїРёСЃР°С‚СЊ Р“РџРҐ СЃ РјР°СЃСЃР°Р¶РёСЃС‚РѕРј</div>
+<div class="desc">РЁР°Р±Р»РѕРЅ: contract-massage.html. РљРѕРЅС‚РµРЅС‚ РїРѕ С„РёР·РёРѕС‚РµСЂР°РїРёРё.</div>
+<span class="tag tag-wait">РќРµ РїРѕРґРїРёСЃР°РЅ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РџРѕРґРїРёСЃР°С‚СЊ Р“РџРҐ СЃ РјР°СЃСЃР°Р¶РёСЃС‚РѕРј','РљРѕРЅС‚РµРЅС‚ РїРѕ С„РёР·РёРѕС‚РµСЂР°РїРёРё. contract-massage.html','2026-05-19','2026-05-23');return false">+ Google Calendar</a>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> РџР°СЂС‚РЅС‘СЂСЃС‚РІР° <span id="partnerCount" style="margin-left:auto;font-size:0.7rem;color:#3b82f6"></span></div>
+
+<div class="card" id="task-partners">
+<div class="task-check">
+<input type="checkbox" data-task="partners" onchange="toggleTask(this)">
+<div>
+<div class="date">РњР°Р№-РСЋРЅСЊ</div>
+<div class="title">РќР°Р№С‚Рё 3-5 РїР°СЂС‚РЅС‘СЂРѕРІ РїРѕ СѓСЃР»СѓРіР°Рј</div>
+<div class="desc">РњР Рў-С†РµРЅС‚СЂС‹, Р°РїС‚РµРєРё, СЃРѕС†. С‚Р°РєСЃРё, СЃРёРґРµР»РєРё. РЁР°Р±Р»РѕРЅС‹ РїРёСЃРµРј: partnership-email.html. РџРёР»РѕС‚ 0в‚Ѕ 2-3 РјРµСЃ. РќРµ Р±РѕР»РµРµ 5 РїРёСЃРµРј РІ РґРµРЅСЊ.</div>
+<span class="tag tag-info">Р’ РїСЂРѕС†РµСЃСЃРµ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РџР°СЂС‚РЅС‘СЂСЃС‚РІР°: СЂР°СЃСЃС‹Р»РєР° РїРёСЃРµРј','5 РїРёСЃРµРј/РґРµРЅСЊ. РњР Рў, Р°РїС‚РµРєРё, С‚Р°РєСЃРё, СЃРёРґРµР»РєРё.','2026-05-19','2026-06-15');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card" id="task-nko">
+<div class="task-check">
+<input type="checkbox" data-task="nko" onchange="toggleTask(this)">
+<div>
+<div class="date">РњР°Р№-РСЋРЅСЊ</div>
+<div class="title">РќРљРћ-Р°СѓС‚СЂРёС‡: РћР Р‘Р, РёРЅСЃСѓР»СЊС‚РЅРёРєРё.СЂС„</div>
+<div class="desc">РљСЂРѕСЃСЃ-РїСЂРѕРјРѕ: РјС‹ СЂР°Р·РјРµС‰Р°РµРј РёС… РјР°С‚РµСЂРёР°Р»С‹ в†’ РѕРЅРё СЂРµРєРѕРјРµРЅРґСѓСЋС‚ RenovaVia</div>
+<span class="tag tag-info">РџР»Р°РЅРёСЂСѓРµС‚СЃСЏ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РќРљРћ Р°СѓС‚СЂРёС‡: РћР Р‘Р + РёРЅСЃСѓР»СЊС‚РЅРёРєРё.СЂС„','РљСЂРѕСЃСЃ-РїСЂРѕРјРѕ. Р РµРіРёСЃС‚СЂР°С†РёСЏ РЅР° С„РѕСЂСѓРјРµ, РїРёСЃСЊРјРѕ РћР Р‘Р.','2026-05-20','2026-06-10');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card blue" id="task-b2b-offer">
+<div class="task-check">
+<input type="checkbox" data-task="b2b-offer" onchange="toggleTask(this)">
+<div>
+<div class="date">19 РјР°СЏ</div>
+<div class="title">B2B-РёРЅСЃС‚СЂСѓРјРµРЅС‚Р°СЂРёР№: 10 СЃС‚СЂР°РЅРёС† РіРѕС‚РѕРІС‹</div>
+<div class="desc">b2b-offer, demo-cabinet, cold-call, admin-script, emails, email-day13, clinic-list, 5-phrases, designer-brief, tax-reference. Р’СЃРµ РЅР° РїСЂРѕРґРµ, noindex/nofollow.</div>
+<span class="tag tag-done">Р“РѕС‚РѕРІРѕ</span>
+</div>
+</div>
+</div>
+
+<div class="card" id="task-b2b-list">
+<div class="task-check">
+<input type="checkbox" data-task="b2b-list" onchange="toggleTask(this)">
+<div>
+<div class="date">20-22 РјР°СЏ</div>
+<div class="title">РЎРѕР±СЂР°С‚СЊ СЃРїРёСЃРѕРє 50 РєР»РёРЅРёРє РёР· 2GIS/РЇРЅРґРµРєСЃ</div>
+<div class="desc">В«Р РµР°Р±РёР»РёС‚Р°С†РёСЏ РїРѕСЃР»Рµ РёРЅСЃСѓР»СЊС‚Р°В» + РіРѕСЂРѕРґ. Р’ Google РўР°Р±Р»РёС†Сѓ: РЅР°Р·РІР°РЅРёРµ, РіРѕСЂРѕРґ, Р¤РРћ СЂСѓРєРѕРІРѕРґРёС‚РµР»СЏ, С‚РµР»РµС„РѕРЅ, email.</div>
+<span class="tag tag-info">РџР»Р°РЅРёСЂСѓРµС‚СЃСЏ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('B2B: СЃРѕР±СЂР°С‚СЊ СЃРїРёСЃРѕРє 50 РєР»РёРЅРёРє','2GIS + РЇРЅРґРµРєСЃ. В«СЂРµР°Р±РёР»РёС‚Р°С†РёСЏ РїРѕСЃР»Рµ РёРЅСЃСѓР»СЊС‚Р°В»','2026-05-20','2026-05-22');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card gold" id="task-pdf-design">
+<div class="task-check">
+<input type="checkbox" data-task="pdf-design" onchange="toggleTask(this)">
+<div>
+<div class="date">РџРѕСЃР»Рµ 1 РїРѕРґРєР»СЋС‡РµРЅРёСЏ (РёР»Рё РєРѕРіРґР° Р±СѓРґРµС‚ Р±СЋРґР¶РµС‚ 5-10Kв‚Ѕ)</div>
+<div class="title">PDF-РїСЂРµР·РµРЅС‚Р°С†РёСЏ РґР»СЏ РєР»РёРЅРёРє вЂ” РЅР°РЅСЏС‚СЊ РґРёР·Р°Р№РЅРµСЂР°</div>
+<div class="desc">Р‘СЂРёС„ РіРѕС‚РѕРІ: b2b-designer-brief.html. 10 СЃР»Р°Р№РґРѕРІ, С„РёСЂРјРµРЅРЅС‹Рµ С†РІРµС‚Р°, Canva/Kwork. 0в‚Ѕ (СЃР°РјРѕСЃС‚РѕСЏС‚РµР»СЊРЅРѕ Canva) РёР»Рё 3-5Kв‚Ѕ (Kwork) РёР»Рё 10-20Kв‚Ѕ (РїСЂРѕС„. РґРёР·Р°Р№РЅРµСЂ). РЎСЂРѕРє: 5 РґРЅРµР№ РїРѕСЃР»Рµ СЃС‚Р°СЂС‚Р°.</div>
+<span class="tag tag-wait">Р–РґС‘С‚ Р±СЋРґР¶РµС‚ / СЂРµС€РµРЅРёРµ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('PDF-РїСЂРµР·РµРЅС‚Р°С†РёСЏ: РЅР°РЅСЏС‚СЊ РґРёР·Р°Р№РЅРµСЂР°','Р‘СЂРёС„: b2b-designer-brief.html. 10 СЃР»Р°Р№РґРѕРІ. Canva/Kwork.','2026-05-25','2026-06-01');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card" id="task-b2b-calls">
+<div class="task-check">
+<input type="checkbox" data-task="b2b-calls" onchange="toggleTask(this)">
+<div>
+<div class="date">22 РјР°СЏ вЂ” РёСЋРЅСЊ</div>
+<div class="title">B2B РїСЂРѕРґР°Р¶Рё: Р·РІРѕРЅРєРё + РїРёСЃСЊРјР°</div>
+<div class="desc">5 РєРѕРЅС‚Р°РєС‚РѕРІ РІ РґРµРЅСЊ. РЎРєСЂРёРїС‚ Р·РІРѕРЅРєР° + 3 РїРёСЃСЊРјР° РїСЂРѕРіСЂРµРІР° (Р”РµРЅСЊ 0/3/7) РІ partnership-email.html. Р¦РµР»СЊ: 3 РїРѕРґРєР»СЋС‡РµРЅРёСЏ Р·Р° РјР°Р№.</div>
+<span class="tag tag-info">РџР»Р°РЅРёСЂСѓРµС‚СЃСЏ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('B2B РїСЂРѕРґР°Р¶Рё: Р·РІРѕРЅРєРё + РїРёСЃСЊРјР°','5 РєРѕРЅС‚Р°РєС‚РѕРІ/РґРµРЅСЊ. РЎРєСЂРёРїС‚ + РїРёСЃСЊРјР° РІ partnership-email.html','2026-05-22','2026-06-15');return false">+ Google Calendar</a>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> РљРѕРЅС‚РµРЅС‚ Рё РјР°СЂРєРµС‚РёРЅРі <span id="contentCount" style="margin-left:auto;font-size:0.7rem;color:#1b998b"></span></div>
+
+<div class="card" id="task-dzen-vk">
+<div class="task-check">
+<input type="checkbox" data-task="dzen-vk" onchange="toggleTask(this)" checked>
+<div>
+<div class="date">19 РјР°СЏ</div>
+<div class="title">2 СЃС‚Р°С‚СЊРё РѕРїСѓР±Р»РёРєРѕРІР°РЅС‹ РІ Р”Р·РµРЅ + Р’Рљ</div>
+<div class="desc">РЎРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ + РЎРѕРЅ вЂ” РѕРїСѓР±Р»РёРєРѕРІР°РЅС‹ РІ dzen.ru Рё vk.com/renovavia</div>
+<span class="tag tag-done">Р“РѕС‚РѕРІРѕ</span>
+</div>
+</div>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('РЎС‚Р°С‚СЊСЏ РЅРµРґРµР»Рё: Р”Р·РµРЅ + Р’Рљ','РЎРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ + РЎРѕРЅ. dzen.ru/renovavia + vk.com/renovavia','2026-05-19','2026-05-25');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card blue" id="task-ai-bot">
+<div class="task-check">
+<input type="checkbox" data-task="ai-bot" onchange="toggleTask(this)">
+<div>
+<div class="date">РСЋРЅСЊ</div>
+<div class="title">AI-С‡Р°С‚-Р±РѕС‚: РїРѕРґРєР»СЋС‡РёС‚СЊ Claude/GPT API</div>
+<div class="desc">РџРѕРґРїРёСЃРєР° РЅР° AI-СЃРµСЂРІРёСЃ в†’ РїРѕС‚РѕРј Yandex (Р»СѓС‡С€Рµ РґР»СЏ Р Р¤)</div>
+<span class="tag tag-info">РџР»Р°РЅРёСЂСѓРµС‚СЃСЏ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('AI-С‡Р°С‚-Р±РѕС‚: РїРѕРґРєР»СЋС‡РёС‚СЊ API','Claude/GPT в†’ РїРѕС‚РѕРј Yandex','2026-06-01','2026-06-15');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card blue" id="task-next-article">
+<div class="task-check">
+<input type="checkbox" data-task="next-article" onchange="toggleTask(this)">
+<div>
+<div class="date">РЎР»РµРґСѓСЋС‰Р°СЏ РЅРµРґРµР»СЏ (25-31 РјР°СЏ)</div>
+<div class="title">РЎР»РµРґСѓСЋС‰Р°СЏ СЃС‚Р°С‚СЊСЏ РґР»СЏ Р”Р·РµРЅ + Р’Рљ</div>
+<div class="desc">РўРµРјР°: РґРµРїСЂРµСЃСЃРёСЏ РїРѕСЃР»Рµ РёРЅСЃСѓР»СЊС‚Р° РР›Р Р°С„Р°Р·РёСЏ/РЅР°СЂСѓС€РµРЅРёРµ СЂРµС‡Рё. РќР°РїРёСЃР°С‚СЊ + РѕРїСѓР±Р»РёРєРѕРІР°С‚СЊ.</div>
+<span class="tag tag-info">РџР»Р°РЅРёСЂСѓРµС‚СЃСЏ</span>
+</div>
+</div>
+</div>
+
+<div class="card blue" id="task-tbank">
+<div class="task-check">
+<input type="checkbox" data-task="tbank" onchange="toggleTask(this)">
+<div>
+<div class="date">РџРѕСЃР»Рµ РРќРќ (22.05 вЂ” РїРѕР»СѓС‡РµРЅ)</div>
+<div class="title">Рў-Р‘Р°РЅРє: РїРѕРґР°С‚СЊ Р·Р°СЏРІРєСѓ РЅР° РїР°СЂС‚РЅС‘СЂСЃРєСѓСЋ РїСЂРѕРіСЂР°РјРјСѓ</div>
+<div class="desc">3 РєР°РЅР°Р»Р°: 1) РџР°СЂС‚РЅС‘СЂСЃРєР°СЏ РїСЂРѕРіСЂР°РјРјР° (CPA, СЂРµС„РµСЂР°Р»СЊРЅС‹Рµ СЃСЃС‹Р»РєРё). 2) РљР°С‚Р°Р»РѕРі Р±РѕРЅСѓСЃРѕРІ tbank.ru/business/partners/. 3) РџРµСЂСЃРѕРЅР°Р»СЊРЅС‹Р№ РјРµРЅРµРґР¶РµСЂ Рў-Р‘РёР·РЅРµСЃ. Р”РѕРєСѓРјРµРЅС‚С‹: tbank-partnership-offer.html</div>
+<span class="tag tag-done">РРќРќ РїРѕР»СѓС‡РµРЅ</span>
+</div>
+</div>
+<div class="card-actions">
+<a href="#" class="btn-gcal" onclick="addToGCal('Рў-Р‘Р°РЅРє: РїРѕРґР°С‚СЊ Р·Р°СЏРІРєСѓ РЅР° РїР°СЂС‚РЅС‘СЂСЃС‚РІРѕ','3 РєР°РЅР°Р»Р°: РїР°СЂС‚РЅС‘СЂСЃРєР°СЏ РїСЂРѕРіСЂР°РјРјР°, РєР°С‚Р°Р»РѕРі Р±РѕРЅСѓСЃРѕРІ, РјРµРЅРµРґР¶РµСЂ. tbank-partnership-offer.html','2026-05-24','2026-06-01');return false">+ Google Calendar</a>
+</div>
+</div>
+
+<div class="card blue" id="task-n8n-deploy">
+<div class="task-check">
+<input type="checkbox" data-task="n8n-deploy" onchange="toggleTask(this)">
+<div>
+<div class="date">РџРѕСЃР»Рµ Р°РїРіСЂРµР№РґР° VPS</div>
+<div class="title">n8n РґРµРїР»РѕР№: РїРµСЂРІС‹Р№ workflow</div>
+<div class="desc">РђРїРіСЂРµР№Рґ VPS в‰Ґ2 Р“Р‘ RAM в†’ Docker Compose в†’ Р›РёРґ-РјР°СЂС€СЂСѓС‚РёР·Р°С‚РѕСЂ. Р“Р°Р№Рґ: n8n-agents-guide-june.html</div>
+<span class="tag tag-wait">Р–РґС‘Рј VPS</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> Р’С‹РїРѕР»РЅРµРЅРѕ</div>
+
+<div class="progress-bar"><div class="fill" id="progressFill" style="width:0%"></div></div>
+<p style="font-size:0.7rem;color:#6b7c8d;margin-top:4px" id="progressText">5 / 10 Р·Р°РґР°С‡ РІС‹РїРѕР»РЅРµРЅРѕ</p>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">Р’СЃС‚СЂРµС‡Р° СЃ РїСЂРµРґСЃС‚Р°РІРёС‚РµР»РµРј РўРёРЅСЊРєРѕС„С„</div>
+<div class="desc">РћРћРћ В«Р РµРЅРѕРІР°Р’РёР°В» вЂ” Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ 22.05.2026. РРќРќ 5029299978 / РћР“Р Рќ 1265000036905.</div>
+<span class="tag tag-done">19.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">2 СЃС‚Р°С‚СЊРё РѕРїСѓР±Р»РёРєРѕРІР°РЅС‹ РЅР° СЃР°Р№С‚Рµ</div>
+<div class="desc">blog-spasticity.html + blog-sleep.html. Р—Р°Р»РёС‚С‹ РЅР° FTP, РґРѕР±Р°РІР»РµРЅС‹ РІ blog.html Рё sitemap.xml.</div>
+<span class="tag tag-done">18.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">Р‘РёР·РЅРµСЃ-РїР»Р°РЅ РѕР±РЅРѕРІР»С‘РЅ</div>
+<div class="desc">+Р Р°Р·РґРµР» 17: РђРґР°РїС‚Р°С†РёСЏ Р¶РёР»СЊСЏ (СЂР°СЃС‡С‘С‚С‹, С‚Р°СЂРёС„С‹, РїСЂРѕРіРЅРѕР·). +Р Р°Р·РґРµР» 18: РўСЂРµРєРµСЂ-РЅРѕСѓС…Р°Сѓ (14 РїСѓРЅРєС‚РѕРІ, 4 СЌС‚Р°РїР°, РїР°С‚РµРЅС‚). Р“РѕРґ 5: 146 РјР»РЅв‚Ѕ.</div>
+<span class="tag tag-done">18.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">2 СЃС‚Р°С‚СЊРё РІ Р”Р·РµРЅ + Р’Рљ</div>
+<div class="desc">РЎРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ + РЎРѕРЅ РѕРїСѓР±Р»РёРєРѕРІР°РЅС‹ РЅР° dzen.ru Рё vk.com/renovavia</div>
+<span class="tag tag-done">19.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">РџРѕС‡С‚Р° info@renovavia.ru СЂР°Р±РѕС‚Р°РµС‚</div>
+<div class="desc">MX в†’ Timeweb (СѓР±СЂР°РЅ Cloudflare Email Routing). SPF, DKIM, DMARC РЅР°СЃС‚СЂРѕРµРЅС‹. РџРёСЃСЊРјР° РїСЂРёС…РѕРґСЏС‚ РЅР° СЏС‰РёРє, РЅРµ РЅР° Gmail.</div>
+<span class="tag tag-done">19.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">n8n-РіР°Р№Рґ РїРѕР»РЅС‹Р№ (8 СЂР°Р·РґРµР»РѕРІ)</div>
+<div class="desc">25 Р°РіРµРЅС‚РѕРІ, РґРѕСЂРѕР¶РЅР°СЏ РєР°СЂС‚Р°, Р°СЂС…РёС‚РµРєС‚СѓСЂР° СЂРѕР±РѕС‚Р°, Р·Р°С‚СЂР°С‚С‹, С‡РµРє-Р»РёСЃС‚. Р—Р°Р»РёС‚ РЅР° FTP.</div>
+<span class="tag tag-done">19.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">B2B-РёРЅСЃС‚СЂСѓРјРµРЅС‚Р°СЂРёР№: 10 СЃС‚СЂР°РЅРёС†</div>
+<div class="desc">8 СЃС‚СЂР°РЅРёС† РїСЂРѕРґР°Р¶ + Р±СЂРёС„ РґРёР·Р°Р№РЅРµСЂСѓ (b2b-designer-brief.html) + СЃРїСЂР°РІРєР° РёРЅСЃРїРµРєС‚РѕСЂСѓ (b2b-tax-reference.html). РЈРЎРќ 15% РѕР±РЅРѕРІР»РµРЅРѕ РІ 9 С„Р°Р№Р»Р°С…. РљР°РїРІР»РѕР¶РµРЅРёСЏ (СЃС‚СЂРѕРёС‚РµР»СЊСЃС‚РІРѕ) РґРѕР±Р°РІР»РµРЅС‹ РІ СЃРїСЂР°РІРєСѓ.</div>
+<span class="tag tag-done">19.05</span>
+</div>
+
+<div class="card" style="border-left-color:#1b998b;opacity:0.7">
+<div class="title">РЈРЎРќ 6% в†’ РЈРЎРќ 15% (РґРѕС…РѕРґС‹ РјРёРЅСѓСЃ СЂР°СЃС…РѕРґС‹)</div>
+<div class="desc">РћР±РЅРѕРІР»РµРЅРѕ: b2b-tax-reference, tbank-business-plan, business-plan, financial-model, skolkovo/financial-model, skolkovo/checklist, action-plan, ROADMAP, MARKETING-Y1. РџРµСЂРµСЃС‡РёС‚Р°РЅС‹ РЅР°Р»РѕРіРё, РїСЂРѕРіРЅРѕР·С‹, РІРѕРїСЂРѕСЃС‹ РёРЅСЃРїРµРєС‚РѕСЂСѓ.</div>
+<span class="tag tag-done">19.05</span>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> РџРѕРґСЃРєР°Р·РєРё</div>
+
+<div class="tip-box">
+<div class="tip-title">Р‘РѕС‚ РІ РіСЂСѓРїРїРµ Telegram</div>
+<div class="tip-text">РќР°РїРёС€РёС‚Рµ <b>@RenovaViaBot</b> РІ С‡Р°С‚Рµ вЂ” Р±РѕС‚ РѕС‚РІРµС‚РёС‚.<br>РР»Рё <b>reply</b> (РѕС‚РІРµС‚РёС‚СЊ) РЅР° СЃРѕРѕР±С‰РµРЅРёРµ Р±РѕС‚Р°.<br>Р’ Р»РёС‡РєРµ (@RenovaViaBot) вЂ” РїСЂРѕСЃС‚Рѕ РїРёС€РёС‚Рµ Р±РµР· СѓРїРѕРјРёРЅР°РЅРёСЏ.<br>РљРѕРјР°РЅРґС‹: /start /help /ask /exercises /progress /remind</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">РџРѕСЃР»Рµ РРќРќ вЂ” С‡РµРєР»РёСЃС‚</div>
+<div class="tip-text">1. Р®Kassa вЂ” РїРѕРґРєР»СЋС‡РёС‚СЊ РїСЂРёС‘Рј РїР»Р°С‚РµР¶РµР№<br>2. Р РљРќ вЂ” rkn.gov.ru, СѓРІРµРґРѕРјР»РµРЅРёРµ РѕР± РѕР±СЂР°Р±РѕС‚РєРµ РџР”<br>3. РЎРєРѕР»РєРѕРІРѕ вЂ” sk.ru, РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ (РїСЂРёРѕСЂРёС‚РµС‚ #1)<br>4. РћР±РЅРѕРІРёС‚СЊ СЂРµРєРІРёР·РёС‚С‹ РЅР° СЃР°Р№С‚Рµ<br>5. РџРѕРґРїРёСЃР°С‚СЊ 3 РґРѕРіРѕРІРѕСЂР° (С…РёСЂСѓСЂРі, РЅРµРІСЂРѕР»РѕРі, РјР°СЃСЃР°Р¶РёСЃС‚)<br><br><s>Р¤РЎР РЈРјРЅРёРє вЂ” РЅРµРґРѕСЃС‚СѓРїРµРЅ (1 СѓС‡СЂРµРґРёС‚РµР»СЊ, РЅСѓР¶РµРЅ 2)</s></div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">B2B-first РїСЂР°РІРёР»Рѕ</div>
+<div class="tip-text">1 РєР»РёРЅРёРєР° = 30 000в‚Ѕ/РјРµСЃ = 200 РїР»Р°С‚СЏС‰РёС… B2C.<br>Р•СЃР»Рё B2C РєРѕРЅРІРµСЂСЃРёСЏ <5% Рє РјРµСЃ 6 вЂ” Р±СЋРґР¶РµС‚ РЅР° B2B РїСЂРѕРґР°Р¶Рё, РЅРµ РЅР° Р”РёСЂРµРєС‚.</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">Р¤РёРЅР°РЅСЃРѕРІР°СЏ РїРѕРґСѓС€РєР°</div>
+<div class="tip-text">РњРёРЅРёРјСѓРј 300 000в‚Ѕ РЅР° 6 РјРµСЃСЏС†РµРІ. Р•СЃР»Рё < 150 000в‚Ѕ в†’ РџР»Р°РЅ B (РјРёРЅРёРјСѓРј СЂР°СЃС…РѕРґРѕРІ).</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title"><span class="dot"></span> РЎС‚Р°С‚СЊРё РЅР° СЃР°Р№С‚Рµ</div>
+
+<div class="articles-list">
+<a href="https://renovavia.ru/blog-insult-chto-delat.html">РРЅСЃСѓР»СЊС‚: С‡С‚Рѕ РґРµР»Р°С‚СЊ (FAST, С‚РµСЂР°РїРµРІС‚РёС‡РµСЃРєРѕРµ РѕРєРЅРѕ)</a>
+<a href="https://renovavia.ru/blog-rodstvennik-uhod.html">Р РѕРґСЃС‚РІРµРЅРЅРёРє: СѓС…РѕРґ Р·Р° РїР°С†РёРµРЅС‚РѕРј</a>
+<a href="https://renovavia.ru/blog-uprazhneniya-ruka.html">10 СѓРїСЂР°Р¶РЅРµРЅРёР№ РґР»СЏ СЂСѓРєРё</a>
+<a href="https://renovavia.ru/blog-first-step.html">РџРµСЂРІС‹Р№ С€Р°Рі вЂ” СЃ С‡РµРіРѕ РЅР°С‡РёРЅР°РµС‚СЃСЏ РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ</a>
+<a href="https://renovavia.ru/blog-launch.html">RenovaVia Р·Р°РїСѓС‰РµРЅ вЂ” РёСЃС‚РѕСЂРёСЏ СЃС‚Р°СЂС‚Р°</a>
+<a href="https://renovavia.ru/blog-small-victories.html">РњР°Р»РµРЅСЊРєРёРµ РїРѕР±РµРґС‹ вЂ” РєР°Рє Р·Р°РјРµС‡Р°С‚СЊ Рё С†РµРЅРёС‚СЊ</a>
+<a href="https://renovavia.ru/blog-who-is-nearby.html">РўРѕС‚, РєС‚Рѕ СЂСЏРґРѕРј вЂ” Рѕ СЂРѕРґСЃС‚РІРµРЅРЅРёРєР°С… Рё РѕРїРµРєСѓРЅР°С…</a>
+<a href="https://renovavia.ru/blog-spasticity.html">РЎРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ РїРѕСЃР»Рµ РёРЅСЃСѓР»СЊС‚Р°</a>
+<a href="https://renovavia.ru/blog-sleep.html">РЎРѕРЅ РїРѕСЃР»Рµ РёРЅСЃСѓР»СЊС‚Р°</a>
+<a href="https://renovavia.ru/blog.html">Р’СЃРµ СЃС‚Р°С‚СЊРё Р±Р»РѕРіР°</a>
+</div>
+
+</div>
+
+<div class="bot-box">
+<h3>@RenovaViaBot вЂ” РєР°Рє Р·Р°РїСѓСЃС‚РёС‚СЊ</h3>
+<p><b>Р’ Р»РёС‡РєРµ:</b> РѕС‚РєСЂРѕР№С‚Рµ @RenovaViaBot в†’ РЅР°Р¶РјРёС‚Рµ Start РёР»Рё РЅР°РїРёС€РёС‚Рµ /start</p>
+<p><b>Р’ РіСЂСѓРїРїРµ:</b> РЅР°РїРёС€РёС‚Рµ <code>@RenovaViaBot СЂРµР°Р±РёР»РёС‚Р°С†РёСЏ</code> РёР»Рё <code>@RenovaViaBot СѓРїСЂР°Р¶РЅРµРЅРёСЏ</code></p>
+<p><b>РљРѕРјР°РЅРґС‹ Р±РѕС‚Р°:</b></p>
+<p>/start вЂ” РїСЂРёРІРµС‚СЃС‚РІРёРµ + РІС‹Р±РѕСЂ СЂРѕР»Рё</p>
+<p>/help вЂ” РІСЃРµ РєРѕРјР°РЅРґС‹</p>
+<p>/ask вЂ” СЃРІРѕР±РѕРґРЅС‹Р№ РІРѕРїСЂРѕСЃ</p>
+<p>/exercises вЂ” СѓРїСЂР°Р¶РЅРµРЅРёРµ РґРЅСЏ</p>
+<p>/progress вЂ” РґРЅРµРІРЅРёРє (1-10)</p>
+<p>/remind вЂ” РЅР°РїРѕРјРёРЅР°РЅРёСЏ</p>
+<p>/doctor вЂ” СЃРІСЏР·СЊ СЃ РІСЂР°С‡РѕРј</p>
+<p>/equipment вЂ” РєР°С‚Р°Р»РѕРі</p>
+<p>/charity вЂ” С„РѕРЅРґ В«Р”РµС‚СЏРјВ»</p>
+<p><b>17 РєР°С‚РµРіРѕСЂРёР№ РѕС‚РІРµС‚РѕРІ:</b> СЂРµР°Р±РёР»РёС‚Р°С†РёСЏ, СѓРїСЂР°Р¶РЅРµРЅРёСЏ, РїРёС‚Р°РЅРёРµ, Р»РµРєР°СЂСЃС‚РІР°, РїСЃРёС…РѕР»РѕРіРёСЏ, СЂРѕРґСЃС‚РІРµРЅРЅРёРєР°Рј, РІСЂР°С‡Р°Рј, РјР°СЃСЃР°Р¶, РѕР±РѕСЂСѓРґРѕРІР°РЅРёРµ, Р±Р»Р°РіРѕС‚РІРѕСЂРёС‚РµР»СЊРЅРѕСЃС‚СЊ, РїСЂРѕС„РёР»Р°РєС‚РёРєР°, СЂРµС‡СЊ, СЃРѕРЅ, СЃРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ, СЃР°Р№С‚, С†РµРЅР°, СЂРµРіРёСЃС‚СЂР°С†РёСЏ</p>
+</div>
+
+</div>
+
+<div class="nav-bar">
+<a href="https://renovavia.ru" class="active"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Р“Р»Р°РІРЅР°СЏ</a>
+<a href="https://renovavia.ru/services.html"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4z"/></svg>РЈСЃР»СѓРіРё</a>
+<a href="https://t.me/RenovaViaBot"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Р‘РѕС‚</a>
+<a href="https://renovavia.ru/blog.html"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Р‘Р»РѕРі</a>
+</div>
+
+<script>
+const today = new Date();
+document.getElementById('cdValue').textContent = 'sk.ru вЂ” РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ';
+
+const weekBar = document.getElementById('weekBar');
+const dayNames = ['РџРЅ','Р’С‚','РЎСЂ','Р§С‚','РџС‚','РЎР±','Р’СЃ'];
+for (let i = 0; i < 7; i++) {
+  const d = new Date(today);
+  d.setDate(today.getDate() - today.getDay() + i + 1);
+  const isT = d.toDateString() === today.toDateString();
+  const btn = document.createElement('div');
+  btn.className = 'day-btn' + (isT ? ' active' : '');
+  btn.innerHTML = '<div class="dn">' + dayNames[i] + '</div><div class="dd">' + d.getDate() + '</div>' + (isT ? '<div class="today-marker"></div>' : '');
+  weekBar.appendChild(btn);
+}
+
+function toggleTask(cb) {
+  const key = 'rv_cal_' + cb.dataset.task;
+  if (cb.checked) {
+    localStorage.setItem(key, '1');
+    cb.closest('.task-check').classList.add('done');
+    cb.closest('.card').querySelector('.tag').className = 'tag tag-done';
+    cb.closest('.card').querySelector('.tag').textContent = 'Р“РѕС‚РѕРІРѕ';
+  } else {
+    localStorage.removeItem(key);
+    cb.closest('.task-check').classList.remove('done');
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const tasks = document.querySelectorAll('.task-check input[type=checkbox]');
+  let done = 0;
+  tasks.forEach(function(t) { if (t.checked) done++; });
+  const pct = Math.round(done / tasks.length * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + ' / ' + tasks.length + ' Р·Р°РґР°С‡ РІС‹РїРѕР»РЅРµРЅРѕ (' + pct + '%)';
+}
+
+function loadTasks() {
+  document.querySelectorAll('.task-check input[type=checkbox]').forEach(function(cb) {
+    const key = 'rv_cal_' + cb.dataset.task;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      cb.closest('.task-check').classList.add('done');
+      cb.closest('.card').querySelector('.tag').className = 'tag tag-done';
+      cb.closest('.card').querySelector('.tag').textContent = 'Р“РѕС‚РѕРІРѕ';
+    }
+  });
+  updateProgress();
+}
+
+function addToGCal(title, details, dateStart, dateEnd) {
+  var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(title)
+    + '&details=' + encodeURIComponent(details + ' вЂ” RenovaVia')
+    + '&dates=' + dateStart.replace(/-/g,'') + '/' + dateEnd.replace(/-/g,'')
+    + '&location=' + encodeURIComponent('renovavia.ru')
+    + '&ctz=Europe/Moscow';
+  window.open(url, '_blank');
+}
+
+function exportAllToGCal() {
+  var events = [
+    {t:'РћРћРћ - РРќРќ РїРѕР»СѓС‡РµРЅ',d:'РРќРќ 5029299978, РћР“Р Рќ 1265000036905. Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ 22.05.2026.',s:'20260518',e:'20260525'},
+    {t:'РџРѕСЃР»Рµ РРќРќ: Р®Kassa + Р РљРќ + РЎРєРѕР»РєРѕРІРѕ',d:'3 РґРµР№СЃС‚РІРёСЏ СЃСЂР°Р·Сѓ РїРѕСЃР»Рµ РїРѕР»СѓС‡РµРЅРёСЏ РРќРќ',s:'20260520',e:'20260527'},
+    {t:'РЎРєРѕР»РєРѕРІРѕ - РїРѕРґР°С‚СЊ РЅР° СЂРµР·РёРґРµРЅС‚СЃС‚РІРѕ',d:'sk.ru, РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ. РџСЂРёРѕСЂРёС‚РµС‚ #1.',s:'20260525',e:'20260531'},
+    {t:'Р”РѕРіРѕРІРѕСЂ СЃ С…РёСЂСѓСЂРіРѕРј',d:'Р›РёС†РµРЅР·РёРѕРЅРЅС‹Р№. 25% РѕС‚ РїРѕРґРїРёСЃРѕРє.',s:'20260519',e:'20260523'},
+    {t:'Р“РџРҐ СЃ РЅРµРІСЂРѕР»РѕРіРѕРј',d:'РљРѕРЅС‚РµРЅС‚-СЌРєСЃРїРµСЂС‚. contract-neurologist.html',s:'20260519',e:'20260523'},
+    {t:'Р“РџРҐ СЃ РјР°СЃСЃР°Р¶РёСЃС‚РѕРј',d:'РљРѕРЅС‚РµРЅС‚ РїРѕ С„РёР·РёРѕС‚РµСЂР°РїРёРё.',s:'20260519',e:'20260523'},
+    {t:'РџР°СЂС‚РЅС‘СЂСЃС‚РІР°: СЂР°СЃСЃС‹Р»РєР° РїРёСЃРµРј',d:'5 РїРёСЃРµРј/РґРµРЅСЊ. РњР Рў, Р°РїС‚РµРєРё, С‚Р°РєСЃРё.',s:'20260519',e:'20260615'},
+    {t:'РќРљРћ Р°СѓС‚СЂРёС‡: РћР Р‘Р + РёРЅСЃСѓР»СЊС‚РЅРёРєРё.СЂС„',d:'РљСЂРѕСЃСЃ-РїСЂРѕРјРѕ.',s:'20260520',e:'20260610'},
+    {t:'РЎС‚Р°С‚СЊСЏ РЅРµРґРµР»Рё: Р”Р·РµРЅ + Р’Рљ',d:'РЎРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ + РЎРѕРЅ.',s:'20260519',e:'20260525'},
+    {t:'AI-С‡Р°С‚-Р±РѕС‚: РїРѕРґРєР»СЋС‡РёС‚СЊ API',d:'Claude/GPT в†’ Yandex',s:'20260601',e:'20260615'}
+  ];
+  events.forEach(function(ev, i) {
+    setTimeout(function() {
+      addToGCal(ev.t, ev.d, fmtToISO(ev.s), fmtToISO(ev.e));
+    }, i * 800);
+  });
+}
+
+function fmtToISO(s) {
+  return s.slice(0,4) + '-' + s.slice(4,6) + '-' + s.slice(6,8);
+}
+
+function downloadICS() {
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//RenovaVia//Calendar//RU',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:RenovaVia Tasks',
+    'X-WR-TIMEZONE:Europe/Moscow',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260518',
+    'DTEND;VALUE=DATE:20260525',
+    'SUMMARY:РћРћРћ - РРќРќ РїРѕР»СѓС‡РµРЅ',
+    'DESCRIPTION:РўРёРЅСЊРєРѕС„С„ Р‘РёР·РЅРµСЃ. Р—РІРѕРЅРѕРє РїСЂРµРґСЃС‚Р°РІРёС‚РµР»СЏ.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260520',
+    'DTEND;VALUE=DATE:20260527',
+    'SUMMARY:РџРѕСЃР»Рµ РРќРќ: Р®Kassa + Р РљРќ + РЎРєРѕР»РєРѕРІРѕ',
+    'DESCRIPTION:3 РґРµР№СЃС‚РІРёСЏ СЃСЂР°Р·Сѓ РїРѕСЃР»Рµ РїРѕР»СѓС‡РµРЅРёСЏ РРќРќ',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260525',
+    'DTEND;VALUE=DATE:20260531',
+    'SUMMARY:РЎРєРѕР»РєРѕРІРѕ - РїРѕРґР°С‚СЊ РЅР° СЂРµР·РёРґРµРЅС‚СЃС‚РІРѕ',
+    'DESCRIPTION:sk.ru, РєР»Р°СЃС‚РµСЂ Р‘РёРѕРјРµРґ. РџСЂРёРѕСЂРёС‚РµС‚ #1.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260519',
+    'DTEND;VALUE=DATE:20260523',
+    'SUMMARY:РџРѕРґРїРёСЃР°С‚СЊ РґРѕРіРѕРІРѕСЂ СЃ С…РёСЂСѓСЂРіРѕРј',
+    'DESCRIPTION:Р›РёС†РµРЅР·РёРѕРЅРЅС‹Р№. 25% РѕС‚ РїРѕРґРїРёСЃРѕРє.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260519',
+    'DTEND;VALUE=DATE:20260523',
+    'SUMMARY:РџРѕРґРїРёСЃР°С‚СЊ Р“РџРҐ СЃ РЅРµРІСЂРѕР»РѕРіРѕРј',
+    'DESCRIPTION:РљРѕРЅС‚РµРЅС‚-СЌРєСЃРїРµСЂС‚.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260519',
+    'DTEND;VALUE=DATE:20260523',
+    'SUMMARY:РџРѕРґРїРёСЃР°С‚СЊ Р“РџРҐ СЃ РјР°СЃСЃР°Р¶РёСЃС‚РѕРј',
+    'DESCRIPTION:РљРѕРЅС‚РµРЅС‚ РїРѕ С„РёР·РёРѕС‚РµСЂР°РїРёРё.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260519',
+    'DTEND;VALUE=DATE:20260615',
+    'SUMMARY:РџР°СЂС‚РЅС‘СЂСЃС‚РІР°: СЂР°СЃСЃС‹Р»РєР° РїРёСЃРµРј',
+    'DESCRIPTION:5 РїРёСЃРµРј/РґРµРЅСЊ. РњР Рў, Р°РїС‚РµРєРё, С‚Р°РєСЃРё, СЃРёРґРµР»РєРё.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260520',
+    'DTEND;VALUE=DATE:20260610',
+    'SUMMARY:РќРљРћ Р°СѓС‚СЂРёС‡: РћР Р‘Р + РёРЅСЃСѓР»СЊС‚РЅРёРєРё.СЂС„',
+    'DESCRIPTION:РљСЂРѕСЃСЃ-РїСЂРѕРјРѕ.',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260519',
+    'DTEND;VALUE=DATE:20260525',
+    'SUMMARY:РЎС‚Р°С‚СЊСЏ РЅРµРґРµР»Рё: Р”Р·РµРЅ + Р’Рљ',
+    'DESCRIPTION:РЎРїР°СЃС‚РёС‡РЅРѕСЃС‚СЊ + РЎРѕРЅ. dzen.ru/renovavia',
+    'BEGIN:VEVENT',
+    'DTSTART;VALUE=DATE:20260601',
+    'DTEND;VALUE=DATE:20260615',
+    'SUMMARY:AI-С‡Р°С‚-Р±РѕС‚: РїРѕРґРєР»СЋС‡РёС‚СЊ API',
+    'DESCRIPTION:Claude/GPT в†’ РїРѕС‚РѕРј Yandex',
+    'END:VCALENDAR'
+  ];
+  var ics = lines.join('\r\n');
+  var blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'renovavia-tasks.ics';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+loadTasks();
+</script>
+</body>
+</html>

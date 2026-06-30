@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Диагностика КТ — RenovaVia">
+    <meta property="og:description" content="Диагностика КТ головного мозга после инсульта">
+    <meta property="og:url" content="https://renovavia.ru/diagnostics-kt.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Диагностика КТ — RenovaVia">
+    <meta name="twitter:description" content="Диагностика КТ головного мозга после инсульта">
+    <link rel="canonical" href="https://renovavia.ru/diagnostics-kt.html">
+    <title>Диагностика КТ — RenovaVia</title>
+    <meta name="description" content="Диагностика КТ головного мозга после инсульта">
+    <meta name="keywords" content="КТ после инсульта, КТ головного мозга, компьютерная томография, КТ-ангиография, промокод на КТ, промокод RENOVA">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "КТ-диагностика после инсульта — RenovaVia",
+          "url": "https://renovavia.ru/diagnostics-kt.html",
+          "description": "Справка по КТ-диагностике после перенесённого инсульта. Что показывает, подготовка, противопоказания. Промокод на скидку RENOVA.",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Каталог и цены", "item": "https://renovavia.ru/catalog.html"},
+            {"@type": "ListItem", "position": 3, "name": "КТ-диагностика", "item": "https://renovavia.ru/diagnostics-kt.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+<style>
+.kt-hero{background:linear-gradient(135deg,rgba(233,196,106,0.15) 0%,rgba(27,153,139,0.10) 100%);border-bottom:1px solid rgba(233,196,106,0.2);padding:48px 0 40px;text-align:center}
+.kt-hero h1{font-size:2.2rem;font-weight:700;margin:0 0 12px;background:linear-gradient(135deg,#e9c46a,#f4d35e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kt-hero p{color:var(--text,#1a2634);font-size:1.05rem;margin:0;max-width:560px;margin-left:auto;margin-right:auto}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:32px}
+.city-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;font-size:.95rem;font-weight:600;color:#e0e1dd;user-select:none}
+.city-card:hover{border-color:rgba(233,196,106,0.5);background:rgba(233,196,106,0.06);transform:translateY(-2px);box-shadow:0 4px 16px rgba(233,196,106,0.15)}
+.city-card.active{border:2px solid #e9c46a;background:linear-gradient(135deg,rgba(233,196,106,0.12),rgba(233,196,106,0.04));box-shadow:0 0 20px rgba(233,196,106,0.2);color:#f4d35e}
+.center-detail{display:none;margin-top:40px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:32px;max-width:720px;margin-left:auto;margin-right:auto}
+.center-detail.visible{display:block;animation:fadeInUp .4s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.gold-badge{display:inline-block;background:linear-gradient(135deg,#e9c46a,#f4d35e);color:#0d1b2a;font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:8px;margin-bottom:16px}
+.promo-box{background:linear-gradient(135deg,rgba(233,196,106,0.15),rgba(233,196,106,0.06));border:2px solid rgba(233,196,106,0.5);border-radius:14px;padding:24px;margin:20px 0;text-align:center}
+.promo-code{display:inline-block;background:linear-gradient(135deg,#e9c46a,#f4d35e);color:#0d1b2a;font-size:1.5rem;font-weight:700;padding:10px 32px;border-radius:10px;letter-spacing:2px;margin-top:8px}
+.service-tag{display:inline-block;background:rgba(27,153,139,0.12);color:var(--teal,#1b998b);border:1px solid rgba(27,153,139,0.3);border-radius:8px;padding:5px 14px;font-size:.85rem;margin:4px}
+.price-line{color:#e0e1dd;font-size:.95rem;margin:6px 0}
+.price-line strong{color:#e9c46a}
+.btn-kt{display:inline-block;background:linear-gradient(135deg,#e9c46a,#f4d35e);color:#0d1b2a;font-weight:700;font-size:1.05rem;padding:14px 36px;border-radius:12px;text-decoration:none;transition:all .2s;margin-top:16px;border:none;cursor:pointer}
+.btn-kt:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(233,196,106,0.35)}
+.btn-map{display:inline-block;background:transparent;border:1px solid var(--border,rgba(255,255,255,0.3));color:#e0e1dd;font-weight:600;font-size:.9rem;padding:10px 24px;border-radius:10px;text-decoration:none;transition:all .2s;margin-top:10px;margin-left:12px}
+.btn-map:hover{border-color:var(--teal,#1b998b);color:var(--teal,#1b998b)}
+.center-info-row{display:flex;gap:8px;align-items:flex-start;margin:8px 0;color:#e0e1dd;font-size:.92rem}
+.center-info-row .icon{flex-shrink:0;font-size:1.1rem}
+@media(max-width:600px){.kt-hero h1{font-size:1.5rem}.city-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.center-detail{padding:20px}.btn-kt,.btn-map{display:block;text-align:center;margin-left:0}}
+</style>
+</head>
+<body class="rv-protected-page">
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li>
+            <li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li>
+            <li><a href="register.html" class="btn btn-primary nav-register nav-guest-only">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+
+<section class="kt-hero">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог и цены</a></li><li><span>КТ-диагностика</span></li></ol></nav>
+        <h1>КТ-диагностика головного мозга</h1>
+        <p>Узнайте всё о подготовке к КТ-обследованию. Эксклюзивная скидка для пациентов RenovaVia.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:800px">
+        <h2 class="section-title">Что показывает КТ после инсульта</h2>
+        <div class="card-dark" style="border-radius:16px;padding:32px">
+            <p style="color:#e0e1dd;margin:0 0 16px;line-height:1.7">Компьютерная томография (КТ) — первичный и самый быстрый метод визуализации головного мозга при подозрении на инсульт. КТ позволяет оценить:</p>
+            <ul style="line-height:2;list-style:none;padding:0">
+                <li>&#10003; <strong>Кровоизлияние</strong> — внутричерепное кровоизлияние (геморрагический инсульт) видно сразу</li>
+                <li>&#10003; <strong>Ишемические изменения</strong> — снижение плотности ткани мозга в зоне инфаркта</li>
+                <li>&#10003; <strong>Отёк мозга</strong> — сдавление желудочков, смещение срединных структур</li>
+                <li>&#10003; <strong>Смещение срединных структур</strong> — признак масс-эффекта и угрозы жизни</li>
+                <li>&#10003; <strong>КТ-ангиографию</strong> — состояние артерий, окклюзии, стенозы, аневризмы</li>
+                <li>&#10003; <strong>Перфузионную КТ</strong> — кровоток в ткани мозга, зона «ядра» и «полутени»</li>
+            </ul>
+            <div style="margin-top:20px;padding:16px;background:rgba(27,153,139,0.1);border:1px solid rgba(27,153,139,0.3);border-radius:12px">
+                <p style="margin:0;font-size:.9rem;line-height:1.6;color:#e0e1dd">
+                    <strong>Важно:</strong> КТ — метод первого выбора при остром инсульте, поскольку быстро исключает кровоизлияние и определяет показания к тромболизису. Исследование занимает 5–10 минут.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:800px">
+        <h2 class="section-title">Подготовка к КТ</h2>
+        <div class="card-dark" style="border-radius:16px;padding:32px">
+            <ul style="line-height:2;list-style:none;padding:0">
+                <li>&#10003; <strong>Снимите металлические украшения</strong> — пирсинг, цепочки, заколки в зоне сканирования</li>
+                <li>&#10003; <strong>Специальная диета не требуется</strong> — можно есть и пить перед исследованием без контраста</li>
+                <li>&#10003; <strong>При КТ с контрастом</strong> — не есть 4 часа до процедуры; сообщите о аллергии на йод</li>
+                <li>&#10003; <strong>Предупредите о беременности</strong> — КТ использует рентгеновское излучение</li>
+                <li>&#10003; <strong>Возьмите направление врача</strong> — результаты предыдущих КТ, МРТ, анализов</li>
+                <li>&#10003; <strong>Сообщите о хронических заболеваниях</strong> — почечная недостаточность, диабет, астма</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:800px">
+        <h2 class="section-title">Противопоказания к КТ</h2>
+        <div class="card-dark" style="border-radius:16px;padding:32px">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+                <div>
+                    <h3 style="font-size:1rem;color:#e9c46a;margin:0 0 8px">Абсолютные противопоказания</h3>
+                    <ul style="line-height:1.8;list-style:none;padding:0;color:#e0e1dd">
+                        <li>&#10007; Беременность (особенно первый триместр)</li>
+                        <li>&#10007; Тяжёлая аллергия на йодный контраст</li>
+                        <li>&#10007; Тяжёлая почечная недостаточность (при контрастировании)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="font-size:1rem;color:#e9c46a;margin:0 0 8px">Относительные противопоказания</h3>
+                    <ul style="line-height:1.8;list-style:none;padding:0;color:#e0e1dd">
+                        <li>&#9888; Лёгкая аллергия на контраст (премедикация)</li>
+                        <li>&#9888; Умеренная почечная недостаточность</li>
+                        <li>&#9888; Гипертиреоз (при контрастировании)</li>
+                        <li>&#9888; Клаустрофобия (КТ открытого типа)</li>
+                        <li>&#9888; Множественные КТ в анамнезе (лучевая нагрузка)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:960px">
+        <h2 style="font-size:1.3rem;font-weight:700;margin:0 0 8px;color:var(--teal,#1b998b)">&#128205; Выберите город</h2>
+        <p style="color:#e0e1dd;font-size:.9rem;margin:0 0 4px">КТ-центры в самых крупных городах России в 32 регионах</p>
+        <div class="city-grid" id="cityGrid"></div>
+
+        <div class="center-detail" id="centerDetail">
+            <span class="gold-badge">&#9733; Партнёр проекта RenovaVia</span>
+            <h3 style="margin:0 0 4px;font-size:1.4rem;color:#e0e1dd">КТ-центр <span id="centerCity" style="color:var(--teal,#1b998b)"></span></h3>
+
+            <div style="margin-top:16px">
+                <div class="center-info-row"><span class="icon">&#128205;</span><span id="centerAddress"></span></div>
+                <div class="center-info-row"><span class="icon">&#128222;</span><span id="centerPhone">8 (800) 555-35-35</span></div>
+                <div class="center-info-row"><span class="icon">&#128338;</span><span>Режим 8:00–23:00</span></div>
+            </div>
+
+            <div style="margin-top:16px" id="serviceTags">
+                <span class="service-tag">КТ головного мозга</span>
+                <span class="service-tag">КТ-ангиография</span>
+                <span class="service-tag">КТ-перфузия</span>
+                <span class="service-tag">КТ сосудов шеи</span>
+                <span class="service-tag">Контрастирование</span>
+            </div>
+
+            <div class="promo-box">
+                <div style="font-size:1.1rem;color:#e9c46a;font-weight:600">Скидка 10% на обследование</div>
+                <div class="promo-code">RENOVA</div>
+            </div>
+
+            <div style="margin-top:12px">
+                <div class="price-line">КТ головного мозга от <strong>3 000 &#8381;</strong></div>
+                <div class="price-line">КТ с контрастированием от <strong>4 000 &#8381;</strong></div>
+                <div class="price-line">КТ-ангиография от <strong>8 000 &#8381;</strong></div>
+            </div>
+
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center">
+                <a class="btn-kt" id="btnBook" href="#" target="_blank" rel="noopener">Записаться на КТ</a>
+                <a class="btn-map" href="rehab-centers.html">Центры на карте</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:700px">
+        <div class="section-label">Частые вопросы</div>
+        <h2 class="section-title">Вопросы о КТ</h2>
+        <div class="faq-item">
+            <div class="faq-question">Сколько длится КТ головного мозга?</div>
+            <div class="faq-answer">Обычно 5–10 минут. С контрастированием — до 20 минут. КТ-ангиография и перфузия — до 30 минут.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Больно ли делать КТ?</div>
+            <div class="faq-answer">Нет, КТ безболезненна. При введении контраста ощущается тепло и лёгкий привкус во рту — это нормальная реакция.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Какова лучевая нагрузка при КТ?</div>
+            <div class="faq-answer">КТ головного мозга — примерно 1–2 мЗв, что соответствует нескольких месяцам естественного фона. Современные томографы используют минимальные дозы.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Когда КТ предпочтительнее МРТ?</div>
+            <div class="faq-answer">КТ — метод первого выбора при остром инсульте: быстрее, доступнее, надёжнее выявляет кровоизлияние. МРТ назначают позже для детальной оценки ишемии и тканей.</div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html"><div class="logo-icon">RV</div>RenovaVia</a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+var cities=[
+{name:'Москва',code:'msk'},
+{name:'Санкт-Петербург',code:'spb'},
+{name:'Мытищи',code:'myt'},
+{name:'Железнодорожный',code:'znd'},
+{name:'Орск-Оренбург',code:'orz'},
+{name:'Благовещенск',code:'blg'},
+{name:'Владивосток',code:'vla'},
+{name:'Элиста',code:'elc'},
+{name:'Кострома',code:'kst'},
+{name:'Липецк',code:'lip'},
+{name:'Мурманск',code:'mur'},
+{name:'Орёл',code:'orl'},
+{name:'Петрозаводск',code:'ptz'},
+{name:'Череповец',code:'che'},
+{name:'Ярославль',code:'yar'},
+{name:'Анапа-Туапсе',code:'apt'},
+{name:'Омск',code:'oms'},
+{name:'Оренбург',code:'orb'},
+{name:'Томск',code:'tom'},
+{name:'Уфа',code:'ufa'},
+{name:'Челябинск',code:'chl'},
+{name:'Магнитогорск',code:'mgt'},
+{name:'Ижевск',code:'izv'},
+{name:'Красноярск',code:'kry'},
+{name:'Владикавказ',code:'vld'},
+{name:'Волгодонск',code:'vkz'},
+{name:'Сургут',code:'sur'},
+{name:'Уссурийск',code:'uss'},
+{name:'Краснодар',code:'krd'},
+{name:'Ставрополь',code:'sta'},
+{name:'Сочи',code:'sch'},
+{name:'Макопше',code:'mkp'}
+];
+
+var grid=document.getElementById('cityGrid');
+var detail=document.getElementById('centerDetail');
+var centerCity=document.getElementById('centerCity');
+var centerAddress=document.getElementById('centerAddress');
+var btnBook=document.getElementById('btnBook');
+var activeCard=null;
+
+cities.forEach(function(c,i){
+var card=document.createElement('div');
+card.className='city-card';
+card.textContent=c.name;
+card.setAttribute('role','button');
+card.setAttribute('tabindex','0');
+card.setAttribute('aria-label','Выбрать город '+c.name);
+
+card.addEventListener('click',function(){selectCity(c,card)});
+card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCity(c,card)}});
+
+grid.appendChild(card);
+});
+
+function selectCity(c,card){
+if(activeCard)activeCard.classList.remove('active');
+card.classList.add('active');
+activeCard=card;
+
+centerCity.textContent=c.name;
+centerAddress.textContent='г. '+c.name;
+btnBook.href='https://mrtexpert.ru/?utm_source=renovavia&utm_medium=partner&utm_campaign=renova_kt&utm_content='+encodeURIComponent(c.name);
+
+detail.classList.remove('visible');
+void detail.offsetWidth;
+detail.classList.add('visible');
+
+detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+})();
+</script>
+</body>
+</html>

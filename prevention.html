@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="RenovaVia Защита — RenovaVia">
+    <meta property="og:url" content="https://renovavia.ru/prevention.html">
+    <title>RenovaVia Защита — RenovaVia</title>
+    <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32"><link rel="icon" type="image/png" href="logo-192.png" sizes="192x192"><link rel="apple-touch-icon" href="logo-180.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <style>
+        .prev-wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+        .prev-hero{background:rgba(0,0,0,0.85);border:2px solid rgba(27,153,139,0.85);border-radius:16px;padding:32px;margin-bottom:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+        .prev-hero h1{color:#f0ece2;font-size:28px;font-weight:700;margin:0}
+        .prev-hero .badge{background:rgba(27,153,139,0.85);border:2px solid rgba(27,153,139,0.85);color:#2dd4bf;padding:8px 20px;border-radius:20px;font-size:17px;font-weight:700;white-space:nowrap}
+        .prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        @media(max-width:700px){.prev-grid{grid-template-columns:1fr}}
+        .prev-card{background:rgba(13,27,42,0.85);border:1px solid rgba(27,153,139,0.85);border-radius:14px;padding:24px;transition:border-color .3s,box-shadow .3s}
+        .prev-card:hover{border-color:rgba(27,153,139,0.85);box-shadow:0 4px 20px rgba(27,153,139,0.85)}
+        .prev-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+        .prev-card h2{color:#f0ece2;font-size:18px;font-weight:700;margin:0 0 8px}
+        .prev-card p{color:rgba(255,255,255,0.9);font-size:15px;line-height:1.6;margin:0 0 16px}
+        .prev-card .card-link{display:inline-flex;align-items:center;gap:6px;color:#2dd4bf;font-size:14px;font-weight:600;text-decoration:none;transition:gap .2s}
+        .prev-card .card-link:hover{gap:10px}
+        .icon-exercise{background:rgba(27,153,139,0.85)}
+        .icon-vessels{background:rgba(233,196,106,0.85)}
+        .icon-tracker{background:rgba(42,157,143,0.85)}
+        .icon-chat{background:rgba(220,80,80,0.85)}
+        .exercise-list{display:grid;gap:12px;margin:0 0 16px}
+        .exercise-item{background:rgba(0,0,0,0.85);border:1px solid rgba(255,255,255,0.85);border-radius:10px;padding:14px 16px}
+        .exercise-item h4{color:#f0ece2;font-size:15px;font-weight:700;margin:0 0 6px}
+        .exercise-item p{color:rgba(255,255,255,0.85);font-size:14px;margin:0;line-height:1.5}
+        .vessel-list{list-style:none;padding:0;margin:0 0 16px}
+        .vessel-list li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.85);color:rgba(255,255,255,0.9);font-size:15px;display:flex;align-items:center;gap:8px}
+        .vessel-list li:last-child{border-bottom:none}
+        .vessel-list li::before{content:'✓';font-size:16px;flex-shrink:0}
+        .tracker-section{margin:0 0 16px}
+        .tracker-input-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+        .tracker-input{flex:1;min-width:100px;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,0.85);border:1px solid rgba(255,255,255,0.85);color:#f0ece2;font-size:15px;font-family:inherit}
+        .tracker-input:focus{outline:none;border-color:rgba(27,153,139,0.85)}
+        .tracker-input::placeholder{color:rgba(255,255,255,0.85)}
+        .tracker-btn{padding:10px 18px;border-radius:8px;background:linear-gradient(135deg,#1b998b,#2dd4bf);color:#0d1b2a;font-weight:700;font-size:14px;border:none;cursor:pointer;white-space:nowrap}
+        .tracker-btn:hover{opacity:0.9}
+        .chat-features{list-style:none;padding:0;margin:0 0 16px}
+        .chat-features li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.85);color:rgba(255,255,255,0.9);font-size:15px;display:flex;align-items:center;gap:8px}
+        .chat-features li:last-child{border-bottom:none}
+        .chat-features li::before{content:'?';color:#2dd4bf;font-weight:700;font-size:13px}
+        .lock-msg{text-align:center;padding:30px 20px;color:rgba(255,255,255,0.85);font-size:15px}
+        .lock-msg a{color:#1b998b;font-weight:600}
+        .upgrade-prompt{background:rgba(233,196,106,0.15);border:1px solid rgba(233,196,106,0.5);border-radius:12px;padding:20px 24px;margin-top:24px;text-align:center;color:rgba(255,255,255,0.9);font-size:15px;display:none}
+        .upgrade-prompt h3{color:#e9c46a;font-size:17px;margin:0 0 8px}
+        .upgrade-prompt p{margin:0 0 14px;line-height:1.6}
+        .upgrade-prompt a{display:inline-block;padding:8px 20px;border-radius:8px;background:linear-gradient(135deg,#e9c46a,#f4d35e);color:#0d1b2a;font-weight:700;font-size:14px;text-decoration:none;margin:0 6px}
+        .upgrade-prompt a:hover{opacity:0.9}
+        .pay-section{text-align:center;margin-top:24px;display:none}
+        .pay-btn{padding:14px 32px;border-radius:10px;background:linear-gradient(135deg,#1b998b,#2dd4bf);color:#0d1b2a;font-weight:700;font-size:16px;border:none;cursor:pointer}
+        .pay-btn:hover{opacity:0.9}
+    </style>
+<script src="nav.js?v=2" defer></script></head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img  src="logo-56.png" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+<div class="prev-wrap">
+    <a href="me.php" style="display:inline-flex;align-items:center;gap:6px;color:#2dd4bf;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:20px;padding:8px 16px;background:rgba(0,0,0,0.85);border:1px solid rgba(27,153,139,0.85);border-radius:8px">&larr; Назад в кабинет</a>
+    <div class="prev-hero">
+        <h1><span style="color:#1b998b;font-weight:700">RenovaVia</span> Защита</h1>
+        <span class="badge">290 ?/мес</span>
+    </div>
+
+    <div class="prev-grid">
+        <div class="prev-card" id="sectionExercises">
+            <div class="prev-card-icon icon-exercise">🏋️</div>
+            <h2>Профилактические упражнения</h2>
+            <p>Комплекс упражнений для профилактики повторного инсульта и укрепления сердечной мышцы.</p>
+            <div class="exercise-list" id="exerciseList"></div>
+            <a href="blog-uprazhneniya-ruka.html" class="card-link">Больше полезных упражнений &gt;</a>
+        </div>
+
+        <div class="prev-card" id="sectionVessels">
+            <div class="prev-card-icon icon-vessels">🩸</div>
+            <h2>Гимнастика для сосудов</h2>
+            <p>Простые техники для улучшения кровообращения и укрепления стенок сосудов.</p>
+            <ul class="vessel-list">
+                <li>Дыхательное упражнение: вдох 4 с > задержка 7 с > выдох 8 с</li>
+                <li>Расслабление ног: постепенное напряжение и расслабление стоп</li>
+                <li>Вращение по кругу 5 минут плечевого сустава</li>
+                <li>Шейный отдел: медленные наклоны и повороты</li>
+                <li>Контрастный душ: чередование температур на конечностях</li>
+            </ul>
+        </div>
+
+        <div class="prev-card" id="sectionTracker">
+            <div class="prev-card-icon icon-tracker">📊</div>
+            <h2>Трекер давления и пульса</h2>
+            <p>Отслеживайте показатели в мини-графике данные за последние 7 дней.</p>
+            <div class="tracker-section">
+                <div class="tracker-input-row">
+                    <input class="tracker-input" id="bpInput" placeholder="Давление (120/80)">
+                    <input class="tracker-input" id="pulseInput" placeholder="Пульс (72)">
+                    <button class="tracker-btn" id="trackerSave">Сохранить</button>
+                </div>
+                <canvas id="bpGraph" width="500" height="200" style="width:100%;max-width:500px;border-radius:10px;border:1px solid rgba(27,153,139,0.85);margin-top:12px"></canvas>
+            </div>
+            <a href="diary.html" class="card-link">Открыть полный дневник &gt;</a>
+        </div>
+
+        <div class="prev-card" id="sectionChat">
+            <div class="prev-card-icon icon-chat">💬</div>
+            <h2>Чат-бот поддержки</h2>
+            <p>Для подписчиков профилактики в Telegram — ежедневные советы и напоминания.</p>
+            <ul class="chat-features">
+                <li>Оценка самочувствия по шкале 1–10</li>
+                <li>Напоминания о приёме лекарств по расписанию</li>
+                <li>Мотивация и поддержка в трудные дни</li>
+                <li>Советы по питанию и физической активности</li>
+                <li>Еженедельный отчёт и прогресс</li>
+            </ul>
+            <a href="https://t.me/rv_alerts_bot" target="_blank" rel="noopener" class="card-link">Открыть бот в Telegram &gt;</a>
+        </div>
+    </div>
+
+    <div class="pay-section" id="paySection">
+        <button class="pay-btn" data-service="prevention" id="payBtn">Оформить подписку RenovaVia Защита — 290 ?/мес</button>
+    </div>
+
+    <div class="upgrade-prompt" id="upgradePrompt">
+        <h3>Расширьте возможности</h3>
+        <p>С подпиской «<span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление» (490 ?/мес) вы получите 100+ упражнений, дневник с графиками, AI-рекомендации и книгу хирурга. «<span style="color:#1b998b;font-weight:700">RenovaVia</span> Сопровождение» (990 ?/мес) добавит еженедельный отчёт и связь с врачом.</p>
+        <a href="pricing.html">Подробнее о тарифах</a>
+    </div>
+</div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта.</p>
+                <div style="margin-top:12px;font-size:0.75rem;color:rgba(255,255,255,0.35);line-height:1.6">
+                    ООО «РеноваВиа»<br>
+                    ИНН 5029299978 / ОГРН 1265000036905<br>
+                    141021, МО, г. Мытищи, ул. Благовещенская, д. 15, кв. 86<br>
+                    <a href="tel:+79774793673" style="color:rgba(255,255,255,0.5)">+7 (977) 479-36-73</a> · <a href="mailto:info@renovavia.ru" style="color:rgba(255,255,255,0.5)">info@renovavia.ru</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="doctors.html">Специалистам</a></li>
+                    <li><a href="rehab-centers.html">Центры</a></li>
+                    <li><a href="pricing.html">Тарифы</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">Проект</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Правовая информация</h4>
+                <ul>
+                    <li><a href="terms.html">Условия использования</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="ooo-requisites.html">Реквизиты</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="translations.js?v=19" defer></script>
+<script src="main.js?v=55" defer></script>
+<script>
+var EXERCISES = [
+    {title:'Вращение по кругу', desc:'Вращайте по кругу 5 минут. Сначала по часовой, потом против. 3 повторения в день.'},
+    {title:'Дыхание 4-7-8', desc:'Вдох 4 секунды > задержка 7 > выдох 8. Успокаивает нервную систему, снижает артериальное давление. 5 повторений.'},
+    {title:'Шейный отдел', desc:'Медленные наклоны головы вправо-влево, вперёд-назад. Плавные повороты в сторону. 8 повторений.'},
+    {title:'Расслабление плечевого пояса', desc:'Напрягите плечевой пояс на 10 сек, затем расслабьте 10 сек. Повторяйте для снятия мышечного напряжения. 2 подхода.'}
+];
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+var el = document.getElementById('exerciseList');
+EXERCISES.forEach(function(ex) {
+    var div = document.createElement('div');
+    div.className = 'exercise-item';
+    div.innerHTML = '<h4>' + esc(ex.title) + '</h4><p>' + esc(ex.desc) + '</p>';
+    el.appendChild(div);
+});
+
+var BP_KEY = 'rv_prevention_bp';
+
+function loadBPData() {
+    try { return JSON.parse(localStorage.getItem(BP_KEY)) || []; } catch(e) { return []; }
+}
+function saveBPData(data) {
+    try { localStorage.setItem(BP_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+document.getElementById('trackerSave').addEventListener('click', function() {
+    var bpVal = document.getElementById('bpInput').value.trim();
+    var pulseVal = document.getElementById('pulseInput').value.trim();
+    if (!bpVal && !pulseVal) return;
+    var parts = bpVal.split('/');
+    var sys = parseInt(parts[0]) || 0;
+    var dia = parseInt(parts[1]) || 0;
+    var pulse = parseInt(pulseVal) || 0;
+    if (!sys && !dia && !pulse) return;
+    var data = loadBPData();
+    data.push({date: new Date().toISOString().slice(0,10), sys: sys, dia: dia, pulse: pulse});
+    if (data.length > 30) data = data.slice(-30);
+    saveBPData(data);
+    document.getElementById('bpInput').value = '';
+    document.getElementById('pulseInput').value = '';
+    drawBpGraph();
+});
+
+function drawBpGraph() {
+    var canvas = document.getElementById('bpGraph');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var pad = 36, graphH = H - pad * 2, graphW = W - pad * 2;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(0,0,0,0.85)';
+    ctx.fillRect(0, 0, W, H);
+
+    var data = loadBPData();
+    var last7 = data.slice(-7);
+    if (last7.length === 0) {
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '14px PT Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText('Нет данных в трекере давления', W/2, H/2);
+        return;
+    }
+
+    var labels = last7.map(function(d) { return d.date.slice(5); });
+    var allVals = [];
+    last7.forEach(function(d) { if (d.sys) allVals.push(d.sys); if (d.dia) allVals.push(d.dia); if (d.pulse) allVals.push(d.pulse); });
+    if (allVals.length === 0) return;
+    var minV = Math.min.apply(null, allVals), maxV = Math.max.apply(null, allVals);
+    if (maxV === minV) maxV = minV + 1;
+    var n = labels.length;
+    var barGroupW = graphW / n;
+    var barW = Math.max(6, barGroupW / 4 - 2);
+
+    function drawBar(val, x, color) {
+        if (!val) return;
+        var h = ((val - minV) / (maxV - minV)) * graphH;
+        var y = pad + graphH - h;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, barW, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '9px PT Sans';
+        ctx.textAlign = 'left';
+        ctx.fillText(String(val), x, y - 4);
+    }
+
+    last7.forEach(function(d, i) {
+        var x = pad + i * barGroupW + 4;
+        drawBar(d.sys, x, '#2dd4bf');
+        drawBar(d.dia, x + barW + 2, '#e9c46a');
+        drawBar(d.pulse, x + (barW + 2) * 2, '#1b998b');
+    });
+
+    labels.forEach(function(l, i) {
+        var x = pad + i * barGroupW + barGroupW / 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '10px PT Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText(l, x, H - 8);
+    });
+
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = '12px PT Sans';
+    ctx.textAlign = 'left';
+    ctx.fillText('Сист. | Диаст. | Пульс', pad, 16);
+}
+
+drawBpGraph();
+
+fetch('/auth.php?action=me', {credentials:'same-origin'})
+.then(function(r){ return r.status === 401 ? null : r.json(); })
+.then(function(data){
+    if (!data || !data.ok) {
+        document.querySelectorAll('.prev-card').forEach(function(c){
+            c.style.opacity = '0.4';
+            c.style.pointerEvents = 'none';
+        });
+        var msg = document.createElement('div');
+        msg.className = 'lock-msg';
+        msg.innerHTML = 'Требуется вход или активная подписка. <a href="me.php">Войти</a> или <a href="pricing.html">Выбрать тариф</a>';
+        document.querySelector('.prev-wrap').appendChild(msg);
+        document.getElementById('paySection').style.display = 'block';
+    } else {
+        var payments = data.payments || [];
+        var hasAccess = false;
+        var priority = {yearly:5, support:4, support_family:3, prevention:2};
+        var activeService = '';
+        payments.forEach(function(p) {
+            if (p.is_subscription == 1 && p.subscription_active == 1 && p.status === 'succeeded' && parseFloat(p.amount) >= 0) {
+                if (!activeService || (priority[p.service]||0) > (priority[activeService]||0)) {
+                    activeService = p.service;
+                }
+            }
+        });
+        if (activeService === 'prevention' || activeService === 'support' || activeService === 'support_family' || activeService === 'yearly') {
+            hasAccess = true;
+        }
+        if (!hasAccess) {
+            document.querySelectorAll('.prev-card').forEach(function(c){
+                c.style.opacity = '0.4';
+                c.style.pointerEvents = 'none';
+            });
+            var msg = document.createElement('div');
+            msg.className = 'lock-msg';
+            msg.innerHTML = 'Для доступа требуется подписка RenovaVia Защита за 290 ?/мес. <a href="pricing.html">Выбрать тариф</a>';
+            document.querySelector('.prev-wrap').appendChild(msg);
+            document.getElementById('paySection').style.display = 'block';
+        }
+        if (activeService === 'prevention') {
+            document.getElementById('upgradePrompt').style.display = 'block';
+        }
+    }
+})
+.catch(function(){
+    document.querySelectorAll('.prev-card').forEach(function(c){
+        c.style.opacity = '0.4';
+        c.style.pointerEvents = 'none';
+    });
+    var msg = document.createElement('div');
+    msg.className = 'lock-msg';
+    msg.innerHTML = 'Не удалось проверить подписку. Проверьте подключение и авторизуйтесь.';
+    document.querySelector('.prev-wrap').appendChild(msg);
+});
+
+if (document.getElementById('payBtn')) {
+    document.getElementById('payBtn').addEventListener('click', function() {
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Обработка...';
+        fetch('/auth.php?action=pay', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'same-origin',
+            body: JSON.stringify({service: btn.getAttribute('data-service')})
+        })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+            if (d && d.payment_url) {
+                window.location.href = d.payment_url;
+            } else {
+                btn.disabled = false;
+                btn.textContent = 'Оформить подписку RenovaVia Защита — 290 ?/мес';
+                alert('Ошибка инициализации оплаты. Попробуйте через личный кабинет.');
+            }
+        })
+        .catch(function(){
+            btn.disabled = false;
+            btn.textContent = 'Оформить подписку RenovaVia Защита — 290 ?/мес';
+            alert('Сетевая ошибка. Проверьте подключение.');
+        });
+    });
+}
+</script>
+</body>
+</html>

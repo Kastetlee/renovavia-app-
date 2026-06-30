@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Финансовая модель RenovaVia — полная разбивка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PT Sans', sans-serif; color: #1a2634; line-height: 1.7; -webkit-font-smoothing: antialiased; background: #f5f0e8; }
+        .container { max-width: 960px; margin: 0 auto; padding: 24px; }
+        .page { background: white; padding: 48px 56px; margin-bottom: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(13,27,42,0.06); }
+        h1 { font-family: 'PT Serif', serif; font-size: 1.8rem; font-weight: 900; color: #0d1b2a; margin-bottom: 8px; }
+        h2 { font-family: 'PT Serif', serif; font-size: 1.4rem; font-weight: 700; color: #0d1b2a; margin: 32px 0 12px; border-bottom: 2px solid #1b998b; padding-bottom: 6px; }
+        h3 { font-size: 1.1rem; font-weight: 700; color: #0d1b2a; margin: 20px 0 8px; }
+        .subtitle { color: #6b7c8d; font-size: 0.95rem; margin-bottom: 24px; }
+        .highlight { background: #e8f4f3; border-left: 4px solid #1b998b; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        .highlight strong { color: #1b998b; }
+        .warn { background: #fef3f0; border-left: 4px solid #e76f51; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        .warn strong { color: #e76f51; }
+        .gold-box { background: #fdf8e8; border-left: 4px solid #e9c46a; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+        th { background: #0d1b2a; color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+        td { padding: 10px 14px; border-bottom: 1px solid #e0dcd4; }
+        tr:nth-child(even) td { background: #f9f6f0; }
+        td.right { text-align: right; font-weight: 600; }
+        th.right { text-align: right; }
+        td.bold { font-weight: 700; color: #1b998b; }
+        td.total { font-weight: 800; color: #0d1b2a; border-top: 2px solid #0d1b2a; font-size: 0.95rem; }
+        td.red { color: #e76f51; font-weight: 600; }
+        td.green { color: #1b998b; font-weight: 700; }
+        .tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+        .tag-teal { color: #1b998b; background: #e8f4f3; }
+        .tag-gold { color: #d4a84a; background: #fdf8e8; }
+        .tag-red { color: #e76f51; background: #fef3f0; }
+        .tag-blue { color: #2563eb; background: #e8f0fe; }
+        .formula { background: #0d1b2a; color: white; padding: 20px 24px; border-radius: 10px; margin: 20px 0; font-size: 0.92rem; line-height: 1.8; font-family: 'Courier New', monospace; }
+        .formula .accent { color: #2ec4b6; font-weight: 700; }
+        .formula .gold { color: #e9c46a; font-weight: 700; }
+        .formula .red { color: #e76f51; font-weight: 700; }
+        .note { font-size: 0.82rem; color: #6b7c8d; margin-top: 8px; }
+        .footer-text { text-align: center; color: #6b7c8d; font-size: 0.78rem; margin-top: 32px; }
+        @media print {
+            body { background: white; }
+            .page { box-shadow: none; border-radius: 0; padding: 24px 32px; page-break-inside: avoid; }
+            .container { padding: 0; }
+        }
+    </style>
+
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+<main id="main-content">
+<div class="container">
+
+<div class="page">
+    <h1>Финансовая модель RenovaVia</h1>
+    <p class="subtitle">Полная разбивка: кто сколько получает из каждого рубля. Обновлено: 06.05.2026</p>
+
+    <div class="highlight">
+        <strong>Принцип:</strong> Мы считаем % от «нетто-выручки» (после эквайринга и налога), а фонд — от «брутто» (до вычетов). Это стандартная модель — авторы получают % от чистого дохода платформы, фонд — от полной суммы (публичное обещание).
+    </div>
+
+    <h3>Постоянные вычеты — из КАЖДОГО рубля</h3>
+    <table>
+        <tr><th>Кому</th><th>%</th><th>От чего</th><th>Основание</th></tr>
+        <tr><td>ЮKassa (эквайринг)</td><td>4%</td><td>Брутто</td><td>Комиссия платёжной системы</td></tr>
+        <tr><td>УСН 15%</td><td>15%</td><td>(Доход ? Расход)</td><td>Налог на прибыль (УСН «доходы минус расходы»)</td></tr>
+        <tr><td>Фонд «Детям»</td><td>5%</td><td>Брутто</td><td>Благотворительность (публичное обещание)</td></tr>
+    </table>
+    <p class="note">Итого фиксированных: 4% (ЮKassa) + 5% (Фонд) = 9% от брутто. УСН 15% считается от (доход ? расход) — не фиксированный процент от брутто.</p>
+
+    <h3>Переменные вычеты — зависят от тарифа</h3>
+    <table>
+        <tr><th>Кому</th><th>%</th><th>От чего</th><th>Когда применяется</th></tr>
+        <tr><td>Хирург</td><td>25%</td><td>Нетто</td><td>Подписки с доступом к книге (все платные)</td></tr>
+        <tr><td>Массажист</td><td>20%</td><td>Нетто</td><td>Подписки с доступом к разделу «Физиотерапия»</td></tr>
+        <tr><td>Невролог</td><td>50%</td><td>Брутто консультации</td><td>Только консультации 15 мин / 1,000?</td></tr>
+        <tr><td>Невролог</td><td>10%</td><td>Нетто B2B</td><td>Только B2B-клиники, привлечённые им</td></tr>
+        <tr><td>Страховщик</td><td>Согласов.</td><td>—</td><td>Referral / per-outcome (Приложение к договору)</td></tr>
+    </table>
+</div>
+
+<div class="page">
+    <h2>1. Проактивный — 90?/мес (здоровые, профилактика)</h2>
+    <p><span class="tag tag-blue">ЗДОРОВЫЕ</span> Профилактика инсульта, анализы, калькулятор риска. Доступ к разделу книги хирурга «<span style="color:#1b998b;font-weight:700">RenovaVia</span> Защита».</p>
+
+    <table>
+        <tr><th>Кому</th><th>%</th><th>?/мес</th></tr>
+        <tr><td>Пользователь платит</td><td>—</td><td class="right">90.00</td></tr>
+        <tr><td class="red">ЮKassa 4%</td><td>4%</td><td class="right red">?3.60</td></tr>
+        <tr><td class="red">УСН 15%</td><td>15%</td><td class="right red">?5.40</td></tr>
+        <tr><td class="red">Фонд «Детям» 5%</td><td>5%</td><td class="right red">?4.50</td></tr>
+        <tr><td colspan="2"><em>Нетто-выручка</em></td><td class="right"><em>76.50</em></td></tr>
+        <tr><td class="red">Хирург 25% от нетто</td><td>25%</td><td class="right red">?19.13</td></tr>
+        <tr><td class="green"><strong>RenovaVia чистыми</strong></td><td><strong>63.8%</strong></td><td class="right green"><strong>57.38</strong></td></tr>
+    </table>
+
+    <div class="formula">
+        90? <span class="red">?3.60</span> <span class="red">?5.40</span> <span class="red">?4.50</span> <span class="red">?19.13</span> = <span class="accent">57.38?</span> RenovaVia (63.8%)
+    </div>
+    <p class="note">Массажист не получает — раздел «Физиотерапия» не входит в тариф «Проактивный».</p>
+</div>
+
+<div class="page">
+    <h2>2. <span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление — 190?/мес (пациенты)</h2>
+    <p><span class="tag tag-teal">ПАЦИЕНТЫ</span> Полная библиотека упражнений + книга хирурга (профилактика+анализы+восстановление) + раздел массажа + дневник + AI.</p>
+
+    <table>
+        <tr><th>Кому</th><th>%</th><th>?/мес</th></tr>
+        <tr><td>Пользователь платит</td><td>—</td><td class="right">190.00</td></tr>
+        <tr><td class="red">ЮKassa 4%</td><td>4%</td><td class="right red">?7.60</td></tr>
+        <tr><td class="red">УСН 15%</td><td>15%</td><td class="right red">?11.40</td></tr>
+        <tr><td class="red">Фонд «Детям» 5%</td><td>5%</td><td class="right red">?9.50</td></tr>
+        <tr><td colspan="2"><em>Нетто-выручка</em></td><td class="right"><em>161.50</em></td></tr>
+        <tr><td class="red">Хирург 25% от нетто</td><td>25%</td><td class="right red">?40.38</td></tr>
+        <tr><td class="red">Массажист 20% от нетто</td><td>20%</td><td class="right red">?32.30</td></tr>
+        <tr><td class="green"><strong>RenovaVia чистыми</strong></td><td><strong>41.6%</strong></td><td class="right green"><strong>78.83</strong></td></tr>
+    </table>
+
+    <div class="formula">
+        190? <span class="red">?7.60</span> <span class="red">?11.40</span> <span class="red">?9.50</span> <span class="red">?40.38</span> <span class="red">?32.30</span> = <span class="accent">78.83?</span> RenovaVia (41.6%)
+    </div>
+
+    <div class="warn">
+        <strong>Внимание:</strong> Маржа 41.6% — ниже 50%. Два автора контента (45% от нетто) — дорого. Но: контент уже готов (0? на создание), и авторы мотивированы продвигать (приводят своих подписчиков бесплатно). При росте базы можно пересмотреть %.
+    </div>
+</div>
+
+<div class="page">
+    <h2>3. <span style="color:#1b998b;font-weight:700">RenovaVia</span> Сопровождение — 290?/мес</h2>
+    <p><span class="tag tag-gold">ПАЦИЕНТ + РОДСТВЕННИК</span> Всё из «<span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановления» + еженедельный отчёт родственнику + связь с врачом.</p>
+
+    <table>
+        <tr><th>Кому</th><th>%</th><th>?/мес</th></tr>
+        <tr><td>Пользователь платит</td><td>—</td><td class="right">290.00</td></tr>
+        <tr><td class="red">ЮKassa 4%</td><td>4%</td><td class="right red">?11.60</td></tr>
+        <tr><td class="red">УСН 15%</td><td>15%</td><td class="right red">?17.40</td></tr>
+        <tr><td class="red">Фонд «Детям» 5%</td><td>5%</td><td class="right red">?14.50</td></tr>
+        <tr><td colspan="2"><em>Нетто-выручка</em></td><td class="right"><em>246.50</em></td></tr>
+        <tr><td class="red">Хирург 25% от нетто</td><td>25%</td><td class="right red">?61.63</td></tr>
+        <tr><td class="red">Массажист 20% от нетто</td><td>20%</td><td class="right red">?49.30</td></tr>
+        <tr><td class="green"><strong>RenovaVia чистыми</strong></td><td><strong>41.6%</strong></td><td class="right green"><strong>120.58</strong></td></tr>
+    </table>
+
+    <div class="formula">
+        290? <span class="red">?11.60</span> <span class="red">?17.40</span> <span class="red">?14.50</span> <span class="red">?61.63</span> <span class="red">?49.30</span> = <span class="accent">120.58?</span> RenovaVia (41.6%)
+    </div>
+</div>
+
+<div class="page">
+    <h2>4. Консультация невролога — 15 мин / 1,000?</h2>
+    <p><span class="tag tag-teal">РАЗОВАЯ</span> Онлайн-консультация. 50/50 с неврологом.</p>
+
+    <table>
+        <tr><th>Кому</th><th>%</th><th>?</th></tr>
+        <tr><td>Пользователь платит</td><td>—</td><td class="right">1,000.00</td></tr>
+        <tr><td class="red">ЮKassa 4%</td><td>4%</td><td class="right red">?40.00</td></tr>
+        <tr><td class="red">УСН 15%</td><td>15%</td><td class="right red">?60.00</td></tr>
+        <tr><td colspan="2"><em>Нетто-выручка</em></td><td class="right"><em>900.00</em></td></tr>
+        <tr><td class="red">Невролог 50%</td><td>50%</td><td class="right red">?500.00</td></tr>
+        <tr><td class="red">Фонд «Детям» 5% от брутто</td><td>5%</td><td class="right red">?50.00</td></tr>
+        <tr><td class="green"><strong>RenovaVia чистыми</strong></td><td><strong>35%</strong></td><td class="right green"><strong>350.00</strong></td></tr>
+    </table>
+
+    <div class="formula">
+        1,000? <span class="red">?40</span> <span class="red">?60</span> <span class="red">?500</span> <span class="red">?50</span> = <span class="accent">350?</span> RenovaVia (35%)
+    </div>
+    <p class="note">Невролог получает 500? за 15 мин. 10 консультаций/нед = 20,000?/мес дополнительного дохода.</p>
+</div>
+
+<div class="page">
+    <h2>5. Годовая подписка — 1,900?/год</h2>
+    <p><span class="tag tag-teal">ГОДОВАЯ</span> Всё из «<span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановления» со скидкой 17%. Эквивалент 158?/мес.</p>
+
+    <table>
+        <tr><th>Кому</th><th>%</th><th>?/год</th></tr>
+        <tr><td>Пользователь платит</td><td>—</td><td class="right">1,900.00</td></tr>
+        <tr><td class="red">ЮKassa 4%</td><td>4%</td><td class="right red">?76.00</td></tr>
+        <tr><td class="red">УСН 15%</td><td>15%</td><td class="right red">?114.00</td></tr>
+        <tr><td class="red">Фонд «Детям» 5%</td><td>5%</td><td class="right red">?95.00</td></tr>
+        <tr><td colspan="2"><em>Нетто-выручка</em></td><td class="right"><em>1,615.00</em></td></tr>
+        <tr><td class="red">Хирург 25% от нетто</td><td>25%</td><td class="right red">?403.75</td></tr>
+        <tr><td class="red">Массажист 20% от нетто</td><td>20%</td><td class="right red">?323.00</td></tr>
+        <tr><td class="green"><strong>RenovaVia чистыми</strong></td><td><strong>41.6%</strong></td><td class="right green"><strong>888.25</strong></td></tr>
+    </table>
+
+    <div class="formula">
+        1,900? <span class="red">?76</span> <span class="red">?114</span> <span class="red">?95</span> <span class="red">?403.75</span> <span class="red">?323</span> = <span class="accent">888.25?</span> RenovaVia (41.6%)
+    </div>
+</div>
+
+<div class="page">
+    <h2>6. B2B — клиника 30,000?/мес</h2>
+    <p><span class="tag tag-blue">B2B</span> Интеграция платформы в клинику. Дашборд + аналитика + мониторинг пациентов.</p>
+
+    <table>
+        <tr><th>Кому</th><th>%</th><th>?/мес</th></tr>
+        <tr><td>Клиника платит</td><td>—</td><td class="right">30,000.00</td></tr>
+        <tr><td class="red">ЮKassa / счёт 1%</td><td>1%</td><td class="right red">?300.00</td></tr>
+        <tr><td class="red">УСН 15%</td><td>15%</td><td class="right red">?1,800.00</td></tr>
+        <tr><td class="red">Фонд «Детям» 5%</td><td>5%</td><td class="right red">?1,500.00</td></tr>
+        <tr><td colspan="2"><em>Нетто-выручка</em></td><td class="right"><em>26,400.00</em></td></tr>
+        <tr><td class="red">Невролог 10% от B2B нетто (если привлёк)</td><td>10%</td><td class="right red">?2,640.00</td></tr>
+        <tr><td class="green"><strong>RenovaVia чистыми</strong></td><td><strong>74.5%</strong></td><td class="right green"><strong>23,760.00</strong></td></tr>
+    </table>
+
+    <div class="formula">
+        30,000? <span class="red">?300</span> <span class="red">?1,800</span> <span class="red">?1,500</span> <span class="red">?2,640</span> = <span class="accent">23,760?</span> RenovaVia (74.5%)
+    </div>
+    <p class="note">10% неврологу — только если клинику привлёк он. Без его участия — RenovaVia получает 88%.</p>
+</div>
+
+<div class="page">
+    <h2>Сводная таблица — маржа по тарифам</h2>
+    <table>
+        <tr><th>Тариф</th><th>Цена</th><th>ЮKassa</th><th>УСН</th><th>Фонд</th><th>Хирург</th><th>Массаж</th><th>Невролог</th><th><strong>RV чисто</strong></th><th><strong>Маржа</strong></th></tr>
+        <tr><td>Проактивный</td><td>90?</td><td>3.6</td><td>5.4</td><td>4.5</td><td>19.1</td><td>—</td><td>—</td><td class="green"><strong>57.4</strong></td><td class="green"><strong>63.8%</strong></td></tr>
+        <tr><td><span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление</td><td>190?</td><td>7.6</td><td>11.4</td><td>9.5</td><td>40.4</td><td>32.3</td><td>—</td><td class="green"><strong>78.8</strong></td><td class="green"><strong>41.6%</strong></td></tr>
+        <tr><td>+Родственник</td><td>290?</td><td>11.6</td><td>17.4</td><td>14.5</td><td>61.6</td><td>49.3</td><td>—</td><td class="green"><strong>120.6</strong></td><td class="green"><strong>41.6%</strong></td></tr>
+        <tr><td>Консультация</td><td>1,000?</td><td>40</td><td>60</td><td>50</td><td>—</td><td>—</td><td>500</td><td class="green"><strong>350</strong></td><td class="green"><strong>35%</strong></td></tr>
+        <tr><td>Годовая</td><td>1,900?/г</td><td>76</td><td>114</td><td>95</td><td>403.8</td><td>323</td><td>—</td><td class="green"><strong>888.3</strong></td><td class="green"><strong>41.6%</strong></td></tr>
+        <tr><td>B2B клиника</td><td>30,000?</td><td>300</td><td>1,800</td><td>1,500</td><td>—</td><td>—</td><td>2,640*</td><td class="green"><strong>23,760</strong></td><td class="green"><strong>74.5%</strong></td></tr>
+    </table>
+    <p class="note">* Невролог 10% — только если привлёк клинику. Без него — маржа 88%.</p>
+</div>
+
+<div class="page">
+    <h2>Сценарий — 1,000 подписчиков через 6 месяцев</h2>
+    <p>Реалистичный микс: 200 проактивных + 500 <span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление + 200 Сопровождение + 50 годовых + 40 консультаций/мес + 2 клиники</p>
+
+    <table>
+        <tr><th>Тариф</th><th>Кол-во</th><th>Выручка/мес</th><th>RV чисто/мес</th></tr>
+        <tr><td>Проактивный 90?</td><td>200</td><td>18,000?</td><td>11,475?</td></tr>
+        <tr><td><span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление 190?</td><td>500</td><td>95,000?</td><td>39,413?</td></tr>
+        <tr><td>+Родственник 290?</td><td>200</td><td>58,000?</td><td>24,115?</td></tr>
+        <tr><td>Годовая 1,900?</td><td>50 (?12=4.2/мес)</td><td>7,917?</td><td>3,701?</td></tr>
+        <tr><td>Консультации</td><td>40/мес</td><td>40,000?</td><td>14,000?</td></tr>
+        <tr><td>B2B клиники</td><td>2</td><td>60,000?</td><td>47,520?</td></tr>
+        <tr><td class="total">ИТОГО</td><td class="total">~1,000</td><td class="total">278,917?</td><td class="total green">140,224?</td></tr>
+    </table>
+
+    <div class="formula">
+        <span class="gold">Общая маржа: 50.3%</span><br>
+        Месячная выручка: 278,917? > RenovaVia: <span class="accent">140,224?</span> чистыми<br>
+        Хирург: <span class="red">31,475?</span> | Массажист: <span class="red">25,369?</span> | Невролог: <span class="red">22,640?</span> | Фонд: <span class="red">13,946?</span>
+    </div>
+</div>
+
+<div class="page">
+    <h2>Кому сколько — в месяц при 1,000 подписчиков</h2>
+    <table>
+        <tr><th>Получатель</th><th>?/мес</th><th>% от выручки</th><th>За что</th></tr>
+        <tr><td><strong>RenovaVia</strong></td><td class="green"><strong>140,224</strong></td><td class="green"><strong>50.3%</strong></td><td>Платформа, разработка, маркетинг, поддержка, инфра</td></tr>
+        <tr><td>Хирург</td><td>31,475</td><td>11.3%</td><td>25% от подписок с книгой (пассивный)</td></tr>
+        <tr><td>Невролог</td><td>22,640</td><td>8.1%</td><td>Консультации 50% + B2B 10%</td></tr>
+        <tr><td>Массажист</td><td>25,369</td><td>9.1%</td><td>20% от подписок с разделом массажа</td></tr>
+        <tr><td>Фонд «Детям»</td><td>13,946</td><td>5.0%</td><td>Благотворительность</td></tr>
+        <tr><td>ЮKassa</td><td>10,878</td><td>3.9%</td><td>Эквайринг</td></tr>
+        <tr><td>УСН 15%</td><td>16,735</td><td>15.0%</td><td>Налог (15% от прибыли)</td></tr>
+        <tr><td>Страховщик</td><td>по договору</td><td>~2-5%</td><td>Referral / per-outcome (ещё не согласовано)</td></tr>
+    </table>
+
+    <div class="gold-box">
+        <strong>Главный вывод:</strong> При 1,000 подписчиков RenovaVia получает 140,000?/мес чистыми. Хирург и массажист — пассивный доход (контент уже готов). Невролог — за активную работу (консультации). B2B — самая маржинальная модель (74.5%).
+    </div>
+</div>
+
+<div class="page">
+    <h2>Риски и точки оптимизации</h2>
+
+    <table>
+        <tr><th>Риск</th><th>Влияние</th><th>Решение</th></tr>
+        <tr><td>Маржа 41.6% на тарифах 190/290 — два автора = 45% нетто</td><td>Низкая маржа</td><td>При 3,000+ подписчиков — пересмотреть % (20%+15%)</td></tr>
+        <tr><td>Консультации 35% маржи — невролог забирает половину</td><td>Средняя маржа</td><td>Привлечь 2-3 неврологов > конкуренция слотов > можно снизить до 40%</td></tr>
+        <tr><td>ЮKassa 4% — дорого для 90? подписок</td><td>3.6? с 90?</td><td>Сбер/Т-Банк эквайринг 1.5-2% при объёме</td></tr>
+        <tr><td>Страховщик — % ещё не согласован</td><td>Неизвестно</td><td>Согласовать в договоре: referral 5% от премии</td></tr>
+        <tr><td>Годовая — предоплата, но авторы хотят ежемесячные выплаты</td><td>Кассовый разрыв</td><td>Выплачивать авторам ежемесячно из резерва</td></tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Лучшая стратегия роста маржи:</strong>
+        <ol>
+            <li><strong>Год 1:</strong> 41-64% маржа — норм для стартапа с готовым контентом</li>
+            <li><strong>Год 2:</strong> При 3,000+ подписчиков — перезаключить договоры: хирург 20%, массажист 15%</li>
+            <li><strong>Год 2+:</strong> B2B = 74.5% маржа > фокус на клиники = основной доход</li>
+            <li><strong>Год 3:</strong> Перейти на УСН 15% «доходы-расходы» — ниже налог при расходах</li>
+        </ol>
+    </div>
+</div>
+
+<p class="footer-text">RenovaVia — Финансовая модель v1.0 — 06.05.2026 — Печать: Ctrl+P</p>
+
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[Unit]
+Description=RenovaVia Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/home/renovavia/bot
+ExecStart=/home/renovavia/bot/venv/bin/python3 bot.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

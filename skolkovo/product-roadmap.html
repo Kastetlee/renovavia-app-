@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RenovaVia — План развития продукта</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a1a;background:#fff;line-height:1.6;padding:40px 60px;max-width:900px;margin:0 auto;font-size:14px}
+h1{font-size:22px;margin-bottom:8px;color:#0d1b2a}
+h2{font-size:16px;margin:24px 0 8px;color:#1b998b;border-bottom:2px solid #1b998b;padding-bottom:4px}
+h3{font-size:14px;margin:16px 0 6px;color:#0d1b2a}
+p{margin-bottom:10px;text-align:justify}
+ul,ol{margin:6px 0 12px 24px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+th{background:#0d1b2a;color:#fff;font-weight:600}
+.done{color:#1b998b;font-weight:700}
+.plan{color:#666}
+.highlight{background:#e8f5f3;padding:12px 16px;border-left:4px solid #1b998b;margin:12px 0}
+.milestone{background:#f0f7ff;padding:8px 12px;border-left:4px solid #0066cc;margin:8px 0}
+.footer{margin-top:32px;padding-top:12px;border-top:1px solid #ccc;font-size:12px;color:#666}
+@media print{body{padding:20px 40px}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+
+<h1>План развития продукта RenovaVia</h1>
+
+<h2>Текущий статус (июнь 2026) — DONE</h2>
+<table>
+<tr><th>Компонент</th><th>Статус</th><th>Описание</th></tr>
+<tr><td>Веб-платформа</td><td class="done">Работает</td><td>40+ страниц, мобильная адаптация, безопасность 152-ФЗ</td></tr>
+<tr><td>Telegram-бот</td><td class="done">Работает</td><td>aiogram 3.x, 10 категорий, упражнения, дневник</td></tr>
+<tr><td>AI чат-бот (сайт)</td><td class="done">MVP</td><td>Ключевые слова, голосовой ввод, защита от мед. запросов</td></tr>
+<tr><td>Карта центров</td><td class="done">Работает</td><td>28 центров, OpenStreetMap, фильтры</td></tr>
+<tr><td>Предзапись → n8n</td><td class="done">Работает</td><td>n8n v2.22.4 → Telegram + Email + Google Sheets</td></tr>
+<tr><td>Эквайринг ЮKassa</td><td class="done">Подключена</td><td>Карты 3.5%, СБП 0.5%, T-Pay, SberPay, ShopID 1364135</td></tr>
+<tr><td>Эквайринг Т-Банк</td><td class="done">Активен</td><td>Резерв + рассрочка, prod терминал 27.05</td></tr>
+<tr><td>Т-Партнёрс</td><td class="done">8 офферов</td><td>Eduson, НИИДПО, НЦРДО, Skillbox, Netology, Профи.ру, Учи.Дома, Т-Банк Кредит</td></tr>
+<tr><td>ООО «РеноваВиа»</td><td class="done">Зарегистрировано 22.05.2026</td><td>ИНН 5029299978, ОГРН 1265000036905, КПП 502901001</td></tr>
+<tr><td>РКН-уведомление</td><td class="done">ПОДАНО</td><td>р/н 77-26-555099</td></tr>
+<tr><td>МРТ-Эксперт</td><td class="done">Партнёрство</td><td>Промокод RENOVA = скидка 10%</td></tr>
+<tr><td>VDS + systemd</td><td class="done">Работает</td><td>Автозапуск бота, 24/7</td></tr>
+</table>
+
+<h2>Дорожная карта — 12 месяцев</h2>
+
+<h3>Месяц 1-2: Сколково резидентство + ФСИ Умник 500К₽</h3>
+<div class="milestone"><strong>Milestone:</strong> Юридическое оформление, резидентство Сколково, грант Умник</div>
+<ul>
+<li>Заявка в Сколково (кластер ИТ + Биомед, ОКВЭД 62.01 + 86.22)</li>
+<li>Уведомление в РКН — ПОДАНО (р/н 77-26-555099)</li>
+<li>Оформить ГПХ: научный руководитель, массажист-реабилитолог, технический оператор</li>
+<li>Подать на ФСИ Умник — 500 000₽</li>
+<li>AliExpress Portals — дождаться подтверждения</li>
+</ul>
+
+<h3>Месяц 2-3: AI-персонализация + email-воронка</h3>
+<div class="milestone"><strong>Milestone:</strong> AI-движок даёт персональные рекомендации</div>
+<ul>
+<li>AI-ассистент: LLM API → персональные рекомендации на основе дневника</li>
+<li>Шкалы NIHSS, Rankin, Barthel в дневнике прогресса</li>
+<li>Email-капельная кампания (Unisender): 3 письма → +40% конверсии</li>
+<li>Система достижений и бейджи (виральность)</li>
+<li>Голосовой дневник (Web Speech API → текст → сохранение)</li>
+</ul>
+
+<h3>Месяц 3-4: Методики специалистов + B2B пилот (ждём клиники)</h3>
+<div class="milestone"><strong>Milestone:</strong> Первый платящий B2B клиент</div>
+<ul>
+<li>Публикация книги хирурга на платформе (лицензионный договор)</li>
+<li>Методика специалиста-реабилитолога — авторская программа восстановления</li>
+<li>Контент массажиста — видео-рекомендации</li>
+<li>B2B пилот с клиникой: 0₽ → данные → 30 000₽/мес [ПИЛОТ]</li>
+<li>PDF-отчёт для специалиста (пациент печатает → несёт на приём)</li>
+<li>Открыть консультации специалиста и программы 30/90 дней при подключении клиник</li>
+</ul>
+
+<h3>Месяц 4-6: Масштабирование партнёров</h3>
+<div class="milestone"><strong>Milestone:</strong> 5+ партнёров, 200 B2C-подписок</div>
+<ul>
+<li>Партнёры: МРТ-центры, аптеки, такси, сиделки</li>
+<li>SEO-статьи для органического трафика</li>
+<li>Яндекс.Директ — контекстная реклама</li>
+<li>Календарь реабилитации (визуальный план 90 дней)</li>
+<li>Умные напоминания (адаптивные по прогрессу)</li>
+<li>Каталог: Сертификат (2 500₽) + Профилактика инсульта (1 900₽)</li>
+</ul>
+
+<h3>Месяц 6-9: WebRTC + сообщество</h3>
+<div class="milestone"><strong>Milestone:</strong> Онлайн-консультации без сторонних сервисов</div>
+<ul>
+<li>Видеозвонок со специалистом (WebRTC, запись для дневника)</li>
+<li>Сообщество пациентов (UGC, взаимная поддержка)</li>
+<li>Карта доступности города (пандусы, лифты, центры)</li>
+<li>Интеграция с фитнес-браслетами (Mi Band, Apple Watch)</li>
+<li>Мобильное приложение (React Native) — поиск сотрудника</li>
+</ul>
+
+<h3>Месяц 9-12: AI 2.0 + гранты</h3>
+<div class="milestone"><strong>Milestone:</strong> ФСИ Старт-1, AI на Yandex</div>
+<ul>
+<li>AI-ассистент восстановления: Yandex AI + GigaChat + медицинская база → персональные рекомендации</li>
+<li>Навык для Алисы/Маруся — голосовой интерфейс для лежачих</li>
+<li>ФСИ Умник — 500 000₽</li>
+<li>ФСИ Старт-1 — 4 млн₽</li>
+</ul>
+
+<h2>KPI — ключевые метрики</h2>
+<table>
+<tr><th>Месяц</th><th>Посетители/мес</th><th>Регистрации</th><th>Платящие B2C</th><th>B2B</th><th>Выручка/мес</th></tr>
+<tr><td>1-2</td><td>500</td><td>50</td><td>0</td><td>0</td><td>0₽</td></tr>
+<tr><td>3-4</td><td>2 000</td><td>200</td><td>10</td><td>0</td><td>2 000₽</td></tr>
+<tr><td>5-6</td><td>5 000</td><td>500</td><td>50</td><td>1</td><td>39 500₽</td></tr>
+<tr><td>7-9</td><td>10 000</td><td>1 000</td><td>150</td><td>3</td><td>118 500₽</td></tr>
+<tr><td>10-12</td><td>20 000</td><td>2 000</td><td>300</td><td>5</td><td>207 000₽</td></tr>
+</table>
+
+<h2>Технологический стек — эволюция</h2>
+<table>
+<tr><th>Этап</th><th>Фронтенд</th><th>Бэкенд</th><th>AI</th><th>Инфра</th></tr>
+<tr><td>Сейчас</td><td>HTML/CSS/JS</td><td>PHP + Python</td><td>Yandex AI / GigaChat</td><td>Timeweb VDS + n8n</td></tr>
+<tr><td>Месяц 3</td><td>HTML/CSS/JS</td><td>Python (FastAPI)</td><td>Yandex AI + GigaChat</td><td>VDS + PostgreSQL</td></tr>
+<tr><td>Месяц 6</td><td>React/Next.js</td><td>FastAPI + Redis</td><td>Yandex AI + fine-tune</td><td>VDS + S3</td></tr>
+<tr><td>Месяц 12</td><td>React + RN</td><td>FastAPI + ML</td><td>Yandex AI + GigaChat</td><td>VDS кластер</td></tr>
+</table>
+
+<h2>Риски и митигация</h2>
+<table>
+<tr><th>Риск</th><th>Вероятность</th><th>Влияние</th><th>Митигация</th></tr>
+<tr><td>Специалисты не подпишут договоры</td><td>Средняя</td><td>Высокое</td><td>ГПХ вместо лицензии, пилот 0₽</td></tr>
+<tr><td>Мало регистраций</td><td>Средняя</td><td>Высокое</td><td>Customer Discovery заново, SEO + Дзен</td></tr>
+<tr><td>СберЗдоровье входит в нишу</td><td>Низкая</td><td>Среднее</td><td>Глубже ниша, авторские методики, пациент-основатель</td></tr>
+<tr><td>AI-запросы дороги</td><td>Средняя</td><td>Среднее</td><td>Кэширование, Yandex AI (дешевле для РФ)</td></tr>
+<tr><td>152-ФЗ штрафы</td><td>Низкая</td><td>Высокое</td><td>Политика + согласие + серверы РФ уже готовы</td></tr>
+<tr><td>B2B клиники не подключатся</td><td>Средняя</td><td>Среднее</td><td>Пилот 0₽, 30 писем отправлены, 279 специалистов в трекере</td></tr>
+</table>
+
+<div class="footer">
+Документ подготовлен для заявки в Сколково. Июнь 2026. Не для публичного распространения.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Шаблон письма поддержки — ФСИ УМНИК — RenovaVia</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="style.css?v=51">
+    <style>
+        .letter-box { background: #fff; border: 1px solid #ddd; padding: 30px 40px; margin: 16px 0; font-size: 0.95rem; line-height: 1.8; white-space: pre-wrap; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .letter-box strong { color: var(--navy); }
+        .note { background: #fff8e1; border-left: 3px solid var(--gold); padding: 10px 14px; margin: 12px 0; font-size: 0.9rem; }
+    </style>
+    <script src="translations.js?v=19" defer></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Письма поддержки — ФСИ УМНИК</span></li></ol></nav>
+        <h1>Письма поддержки для заявки ФСИ УМНИК</h1>
+        <p>Шаблоны для зав. неврологией и хирурга. Врач печатает на бланке учреждения, подписывает, ставит печать. Сканирует > прикрепляем к заявке.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:800px">
+
+        <div class="note">
+            <strong>Важно:</strong> Письмо поддержки = НЕ обязателен, но сильно повышает шансы (с 60% до 75-80%). Комиссия видит: реальный врач подтверждает научную ценность. Печатать на бланке учреждения с печатью.
+        </div>
+
+        <h2 class="section-title">От зав. неврологией</h2>
+
+        <div class="letter-box">Письмо поддержки
+
+на участие в конкурсе программы «УМНИК» Фонда содействия инновациям
+
+Я, [ФИО зав. неврологией], заведующий(ая) отделением неврологии [Название учреждения], подтверждаю научную и практическую значимость проекта «Разработка алгоритма персонализации программ нейрореабилитации после инсульта на основе доказательных протоколов», представленного [ФИО сына].
+
+Проблема персонализации программ реабилитации после инсульта является одной из ключевых в современной неврологии. Ежегодно в России происходит более 450 000 случаев инсульта, при этом менее 30% пациентов получают качественную раннюю реабилитацию. Существующие подходы не учитывают индивидуальную динамику восстановления пациента по шкалам NIHSS, модифицированной шкалы Рэнкина и индекса Бартел.
+
+Предлагаемый проект направлен на разработку алгоритма, который на основе доказательных протоколов ВОЗ (2024), рекомендаций AHA/ASA и обзоров Cochrane будет формировать персональную программу реабилитации с учётом:
+
+• типа и тяжести инсульта (по шкале NIHSS)
+• стадии восстановления (острый, ранний, поздний восстановительный период)
+• ведущего неврологического дефицита (двигательный, речевой, когнитивный)
+• динамики показателей по шкалам NIHSS, mRS и индексу Бартел
+
+Наше отделение готово принять участие в клинической апробации алгоритма на этапе тестирования. Мы располагаем пациентской базой и опытом оценки эффективности реабилитационных программ.
+
+Считаю, что результаты проекта будут востребованы в практическом здравоохранении и имеют высокий потенциал коммерциализации.
+
+Заведующий(ая) отделением неврологии
+[Название учреждения]
+[ФИО]
+[Подпись, печать]
+[Дата]</div>
+
+        <h2 class="section-title">От хирурга-автора методики</h2>
+
+        <div class="letter-box">Письмо поддержки
+
+на участие в конкурсе программы «УМНИК» Фонда содействия инновациям
+
+Я, [ФИО хирурга], врач-хирург [Название учреждения], автор методики реабилитации после инсульта, подтверждаю научную и практическую ценность проекта «Разработка алгоритма персонализации программ нейрореабилитации после инсульта на основе доказательных протоколов», представленного [ФИО сына].
+
+Мной разработана авторская методика реабилитации, основанная на клиническом опыте лечения пациентов после геморрагического и ишемического инсульта. Методика включает комплекс упражнений и протоколов, адаптированных под стадию и тяжесть состояния пациента.
+
+Предлагаемый проект позволит:
+
+• Оцифровать и систематизировать авторские протоколы реабилитации
+• Создать алгоритм автоматического подбора упражнений по индивидуальным параметрам пациента
+• Обеспечить контроль динамики восстановления через стандартизированные шкалы (NIHSS, mRS, Barthel)
+• Масштабировать методику для применения в регионах с дефицитом реабилитологов
+
+Я готов(а) предоставить материалы методики для использования в рамках НИР и участвовать в научном консультировании проекта.
+
+Результаты проекта имеют реальный потенциал внедрения в клиническую практику и коммерциализации.
+
+Врач-хирург
+[Название учреждения]
+[ФИО]
+[Подпись, печать]
+[Дата]</div>
+
+        <h2 class="section-title">Универсальный (от любого врача/организации)</h2>
+
+        <div class="letter-box">Письмо поддержки
+
+на участие в конкурсе программы «УМНИК» Фонда содействия инновациям
+
+Я, [ФИО], [Должность] [Название учреждения], подтверждаю актуальность и практическую значимость проекта «Разработка алгоритма персонализации программ нейрореабилитации после инсульта на основе доказательных протоколов», представленного [ФИО сына].
+
+Ежегодно в России происходит более 450 000 случаев инсульта. Острый дефицит реабилитологов, особенно в регионах, делает задачу создания персонализированных цифровых программ реабилитации критически важной.
+
+Проект предлагает решение на основе доказательных протоколов (ВОЗ, AHA/ASA, Cochrane), что отличает его от существующих на рынке решений, не имеющих научного обоснования.
+
+[Дополнительный абзац от лица — чем конкретно заинтересован, что готов предоставить]
+
+Считаю проект перспективным и поддерживаю заявку.
+
+[Должность]
+[Название учреждения]
+[ФИО]
+[Подпись, печать]
+[Дата]</div>
+
+        <h2 class="section-title">Инструкция</h2>
+
+        <div class="note"><strong>1.</strong> Распечатать шаблон. Врач заполняет [скобки] от руки или на компьютере.</div>
+        <div class="note"><strong>2.</strong> Печатать на бланке учреждения (с логотипом, ИНН, адресом). Если бланка нет — обычный лист, но с печатью учреждения.</div>
+        <div class="note"><strong>3.</strong> Врач подписывает + печать учреждения. Без печати — комиссия может не принять.</div>
+        <div class="note"><strong>4.</strong> Сканировать (или сфотографировать чётко). Сохранить как PDF.</div>
+        <div class="note"><strong>5.</strong> Прикрепить к заявке на fasie.ru в разделе «Дополнительные документы».</div>
+        <div class="note"><strong>6.</strong> Дедлайн — 27 мая 2026. Письма нужно получить до 20-22 мая, чтобы успеть прикрепить.</div>
+
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Внутренний документ.</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

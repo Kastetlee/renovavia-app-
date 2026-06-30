@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Видеосвязь — RenovaVia">
+    <meta property="og:description" content="Видеосвязь с врачом для консультации">
+    <meta property="og:url" content="https://renovavia.ru/video-consult.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <link rel="canonical" href="https://renovavia.ru/video-consult.html">
+    <title>Видеосвязь — RenovaVia</title>
+    <meta name="description" content="Видеосвязь с врачом для консультации">
+    <meta name="keywords" content="видеосвязь консультация, телемедицинская консультация, консультация по видеосвязи с врачом, видео врач, телемедицина, видео консультация">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "Консультация по видеосвязи — RenovaVia",
+          "url": "https://renovavia.ru/video-consult.html",
+          "description": "Видеосвязь с врачом для консультации онлайн. Требования, как подключиться, цены.",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Консультация", "item": "https://renovavia.ru/video-consult.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body class="rv-protected-page">
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li>
+            <li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li>
+            <li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Консультация</span></li></ol></nav>
+        <h1>Консультация по видеосвязи</h1>
+        <p>Связь с врачом онлайн: видео, чат и рекомендации</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width:800px">
+        <div class="card-dark" style="border-radius:16px;padding:32px;text-align:center">
+            <div style="font-size:3rem;margin-bottom:16px">&#127909;</div>
+            <h2 style="margin:0 0 12px;color:var(--teal,#1b998b)">Это пока пилот</h2>
+            <p style="color:var(--card-fg);margin:0 0 24px;line-height:1.7;max-width:600px;margin-left:auto;margin-right:auto">
+                Мы запускаем <strong style="color:var(--card-fg)">видеосвязь.рф</strong> в режиме пилота для врачей. Сейчас набираем специалистов. Консультация станет доступна, когда наберём достаточное количество, и вас в том числе.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center">
+                <div style="flex:1;min-width:200px;max-width:240px;text-align:center">
+                    <div style="font-size:2rem;margin-bottom:8px">&#128231;</div>
+                    <h3 style="font-size:1rem;margin:0 0 4px">1. Запросите приём</h3>
+                    <p style="font-size:0.95rem;margin:0;line-height:1.5">Отправьте заявку на консультацию по email или в чате</p>
+                </div>
+                <div style="flex:1;min-width:200px;max-width:240px;text-align:center">
+                    <div style="font-size:2rem;margin-bottom:8px">&#128274;</div>
+                    <h3 style="font-size:1rem;margin:0 0 4px">2. Подключение и оплата</h3>
+                    <p style="font-size:0.95rem;margin:0;line-height:1.5">Переходите по ссылке с проверенным врачом и производите оплату за консультацию</p>
+                </div>
+                <div style="flex:1;min-width:200px;max-width:240px;text-align:center">
+                    <div style="font-size:2rem;margin-bottom:8px">&#128172;</div>
+                    <h3 style="font-size:1rem;margin:0 0 4px">3. Консультируйтесь</h3>
+                    <p style="font-size:0.95rem;margin:0;line-height:1.5">Видео, чат с вашим врачом. Рецепты и рекомендации</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:800px">
+        <h2 class="section-title">Гарантии для пациентов</h2>
+        <div class="cards-grid cards-grid-3">
+            <div class="card-dark" style="border-radius:16px;padding:24px;text-align:center">
+                <div style="font-size:2rem;margin-bottom:12px">&#128272;</div>
+                <h3 style="font-size:1rem;margin:0 0 8px">Конфиденциальность</h3>
+                <p style="font-size:0.95rem;margin:0;line-height:1.5">Сквозное E2E-шифрование. Видео и чат — ваши, посторонние не смогут прослушать и прочитать</p>
+            </div>
+            <div class="card-dark" style="border-radius:16px;padding:24px;text-align:center">
+                <div style="font-size:2rem;margin-bottom:12px">&#128220;</div>
+                <h3 style="font-size:1rem;margin:0 0 8px">ФЗ-152</h3>
+                <p style="font-size:0.95rem;margin:0;line-height:1.5">Соответствие закону о персональных данных. Действуем в соответствии с законом от 2006 года</p>
+            </div>
+            <div class="card-dark" style="border-radius:16px;padding:24px;text-align:center">
+                <div style="font-size:2rem;margin-bottom:12px">&#128187;</div>
+                <h3 style="font-size:1rem;margin:0 0 8px">Серверы в РФ</h3>
+                <p style="font-size:0.95rem;margin:0;line-height:1.5">Хранение на серверах в РФ. Не передаём данные за рубеж</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:800px">
+        <h2 class="section-title">Что нужно для связи</h2>
+        <div class="card-dark" style="border-radius:16px;padding:32px">
+            <ul style="line-height:2;list-style:none;padding:0">
+                <li>&#10003; <strong>Камера</strong> — понадобится веб-камера для видео</li>
+                <li>&#10003; <strong>Микрофон</strong> — нужен, чтобы врач вас слышал во время консультации</li>
+                <li>&#10003; <strong>Интернет</strong> — стабильное соединение без обрывов</li>
+                <li>&#10003; <strong>Браузер</strong> — актуальный браузер, мы поддерживаем все популярные</li>
+                <li>&#10003; <strong>Чат</strong> — альтернативный способ связи, когда нет камеры или микрофона</li>
+                <li>&#10003; <strong>Тихая комната</strong> — тихое пространство для лучшего качества звука и видео</li>
+            </ul>
+            <div style="margin-top:24px;padding:16px;background:rgba(27,153,139,0.1);border:1px solid rgba(27,153,139,0.3);border-radius:12px">
+                <p style="margin:0;font-size:0.9rem;line-height:1.6;color:var(--card-fg)">
+                    <strong>Важно:</strong> видеоконсультация — это не полноценный приём и не замена очного осмотра. Консультация не подходит для экстренных случаев, таких как острый инсульт, травма или иное неотложное состояние. В экстренной ситуации — звоните в скорую помощь.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:800px">
+        <h2 class="section-title">Для врачей и центров</h2>
+        <div class="card-dark" style="border-radius:16px;padding:32px">
+            <p style="color:var(--card-fg);margin:0 0 20px;line-height:1.7">
+                Видеосвязь открывает новые возможности для консультации пациентов, позволяет вести приём удалённо, подтверждает квалификацию врача.
+            </p>
+            <ul style="line-height:2;list-style:none;padding:0">
+                <li>&#10003; <strong>Новые пациенты</strong> — привлекайте пациентов из других регионов, увеличивайте поток</li>
+                <li>&#10003; <strong>Удобный график</strong> — консультируйте из дома или из кабинета в клинике</li>
+                <li>&#10003; <strong>Безопасность</strong> — E2E-шифрование, соответствие ФЗ-152, SSL и др.</li>
+                <li>&#10003; <strong>Интеграция</strong> — связь с любой вашей CRM или ЭМК</li>
+                <li>&#10003; <strong>Поддержка</strong> — команда RenovaVia поможет настроить всё за один день</li>
+                <li>&#10003; <strong>Документооборот</strong> — электронные рецепты, заключения и справки для пациента</li>
+            </ul>
+            <div style="margin-top:24px;text-align:center">
+                <a href="contacts.html" class="btn btn-primary" style="padding:12px 32px">Связаться с нами</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:700px">
+        <div class="section-label">Частые вопросы</div>
+        <h2 class="section-title">Вопросы о консультации</h2>
+        <div class="faq-item">
+            <div class="faq-question">Можно ли видеоконсультироваться?</div>
+            <div class="faq-answer">Да. Видеосвязь.рф позволяет общаться с врачом в реальном времени, включая демонстрацию экрана. Функция доступна по предварительной записи.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Можно ли записаться заранее?</div>
+            <div class="faq-answer">Да. Консультацию можно запланировать заранее, и вам придёт напоминание. Для срочных случаев — обращайтесь в чат поддержки.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Это безопасно?</div>
+            <div class="faq-answer">Да. Консультация защищена сквозным E2E-шифрованием. Ваши данные не доступны посторонним. Консультация не подходит для экстренных случаев — в такой ситуации звоните в скорую помощь.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Сколько это стоит?</div>
+            <div class="faq-answer">Стоимость зависит от врача и типа консультации. Видеосвязь.рф обеспечивает E2E-шифрование и не имеет доступа к содержимому консультаций.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Какие есть тарифы?</div>
+            <div class="faq-answer">Смотрите на странице тарифов. RenovaVia предоставляет доступ к платформе по подписке. Для врачей-партнёров — бесплатная пробная консультация.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Что если плохая связь?</div>
+            <div class="faq-answer">Кратковременные потери сигнала не влияют на качество. Если связь прервалась — продолжите в чате. Рекомендуем Wi-Fi от 5 Мбит/с и выше.</div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="max-width:600px;text-align:center">
+        <h2 style="margin:0 0 12px">Готовы начать?</h2>
+        <p style="color:var(--card-fg);margin:0 0 24px;line-height:1.7">Зарегистрируйтесь на платформе, и мы уведомим вас о доступности видеоконсультаций</p>
+        <a href="register.html" class="btn btn-primary" style="padding:14px 40px;font-size:1.1rem">Зарегистрироваться</a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html"><div class="logo-icon">RV</div>RenovaVia</a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

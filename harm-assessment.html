@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<title>Оценка вреда (DPIA) — RenovaVia</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+@page{margin:2cm 2.5cm;size:A4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PT Sans',sans-serif;color:#1a2634;line-height:1.85;background:#f5f0e8}
+.doc{max-width:750px;margin:40px auto;background:#fff;padding:60px 70px;box-shadow:0 2px 20px rgba(13,27,42,.06);border-radius:4px}
+h1{font-family:'PT Serif',serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:8px}
+.subtitle{text-align:center;color:#1b998b;font-size:.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:32px}
+h2{font-family:'PT Serif',serif;font-size:1.1rem;font-weight:700;margin-top:28px;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #1b998b}
+h3{font-size:1rem;font-weight:600;margin-top:16px;margin-bottom:8px}
+p{margin-bottom:14px;font-size:.95rem;color:#2a3544}
+.hl{color:#1b998b;font-weight:600}
+.hl-d{color:#0d1b2a;font-weight:600}
+.red{color:#d94466;font-weight:600}
+.green{color:#22a55b;font-weight:600}
+.warn{color:#f39c12;font-weight:600}
+.field{margin-bottom:12px;padding:10px 14px;background:#f5f0e8;border-radius:6px;border-left:3px solid #1b998b}
+.field-label{font-size:.78rem;font-weight:600;color:#6b7c8d;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.field-value{font-size:.95rem;color:#1a2634}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88rem}
+th{background:#0d1b2a;color:#fff;padding:10px 14px;text-align:left;font-weight:600;font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
+td{padding:10px 14px;border-bottom:1px solid #e0dcd4;vertical-align:top}
+tr:hover td{background:#e6f5f0}
+.risk-high{background:rgba(217,68,102,.08);font-weight:700;color:#d94466}
+.risk-med{background:rgba(243,156,18,.08);font-weight:700;color:#f39c12}
+.risk-low{background:rgba(34,165,91,.08);font-weight:700;color:#22a55b}
+.divider{width:60px;height:3px;background:#1b998b;margin:36px 0;border-radius:2px}
+.signature{margin-top:40px;padding-top:24px;border-top:1px solid #e8e4dc}
+.signature-name{font-family:'PT Serif',serif;font-size:1.05rem;font-weight:700;color:#0d1b2a}
+.signature-role{color:#6b7c8d;font-size:.85rem;margin-top:4px}
+.stamp{display:inline-block;border:2px solid #1b998b;border-radius:8px;padding:6px 16px;font-size:.8rem;font-weight:600;color:#1b998b;letter-spacing:1px;margin-top:20px}
+.note{font-size:.82rem;color:#6b7c8d;font-style:italic;margin-top:4px}
+</style>
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+<div class="doc">
+
+<h1>Оценка вреда, причиняемого субъектам персональных данных</h1>
+<div class="subtitle">В соответствии со ст. 21 Федерального закона №152-ФЗ</div>
+
+<div class="field">
+<div class="field-label">Оператор</div>
+<div class="field-value">ООО «РеноваВиа», ИНН 5029299978, ОГРН 1265000036905</div>
+</div>
+<div class="field">
+<div class="field-label">Регистрационный номер в реестре операторов РКН</div>
+<div class="field-value">77-26-555099</div>
+</div>
+<div class="field">
+<div class="field-label">Дата составления оценки</div>
+<div class="field-value">17 июня 2026 г.</div>
+</div>
+<div class="field">
+<div class="field-label">Ответственный за организацию обработки ПД</div>
+<div class="field-value">Емельянов К.А., Генеральный директор</div>
+</div>
+
+<div class="divider"></div>
+
+<h2>1. Цель оценки</h2>
+<p>Настоящая оценка вреда составлена в соответствии со ст. 21 152-ФЗ и определяет возможный вред, который может быть причинён субъектам персональных данных в случае нарушения законодательства о персональных данных, и определяет меры по предотвращению или снижению такого вреда.</p>
+<p>Оценка проводится в связи с обработкой <span class="hl">специальной категории персональных данных</span> (данные о состоянии здоровья, ст. 10 152-ФЗ), что обусловлено функционалом платформы RenovaVia — цифрового маршрута восстановления после инсульта.</p>
+
+<h2>2. Категории обрабатываемых данных</h2>
+<table>
+<tr><th>Категория</th><th>Примеры</th><th>Уровень чувствительности</th></tr>
+<tr><td>Базовые ПД</td><td>ФИО, email, телефон</td><td class="risk-med">Средний</td></tr>
+<tr><td>Спецкатегория (здоровье)</td><td>Давление, самочувствие, маршрут восстановления, миссии, настроение</td><td class="risk-high">Высокий</td></tr>
+<tr><td>Технические данные</td><td>IP, user-agent, cookie</td><td class="risk-low">Низкий</td></tr>
+<tr><td>Данные о семейных связях</td><td>Связь «родственник — пациент», комментарий от семьи</td><td class="risk-med">Средний</td></tr>
+<tr><td>Платёжные данные</td><td>Тариф, статус подписки (ЮKassa обрабатывает реквизиты)</td><td class="risk-med">Средний</td></tr>
+</table>
+
+<h2>3. Возможные угрозы</h2>
+
+<h3>3.1. Утечка данных о здоровье</h3>
+<table>
+<tr><th>Параметр</th><th>Оценка</th></tr>
+<tr><td>Угроза</td><td>Несанкционированный доступ к данным о состоянии здоровья пациента (давление, настроение, маршрут восстановления)</td></tr>
+<tr><td>Вероятность</td><td class="risk-med">Средняя — веб-приложение, доступное через интернет</td></tr>
+<tr><td>Тяжесть последствий</td><td class="risk-high">Высокая — данные о здоровье являются спецкатегорией, утечка может нанести моральный, репутационный и финансовый вред</td></tr>
+<tr><td>Общий уровень риска</td><td class="risk-high">ВЫСОКИЙ</td></tr>
+</table>
+
+<h3>3.2. Несанкционированный доступ к аккаунту</h3>
+<table>
+<tr><th>Параметр</th><th>Оценка</th></tr>
+<tr><td>Угроза</td><td>Подмена личности, доступ родственника к чужим данным, изменение медицинских записей</td></tr>
+<tr><td>Вероятность</td><td class="risk-low">Низкая — PIN-код + cookie с SHA-256 + CSRF-защита + Turnstile</td></tr>
+<tr><td>Тяжесть последствий</td><td class="risk-high">Высокая — доступ к данным здоровья другого человека</td></tr>
+<tr><td>Общий уровень риска</td><td class="risk-med">СРЕДНИЙ</td></tr>
+</table>
+
+<h3>3.3. Утечка данных через семью (социальная инженерия)</h3>
+<table>
+<tr><th>Параметр</th><th>Оценка</th></tr>
+<tr><td>Угроза</td><td>Родственник, имеющий законный доступ, передаёт данные третьим лицам</td></tr>
+<tr><td>Вероятность</td><td class="risk-low">Низкая — ограниченный круг лиц, мотивация помочь пациенту</td></tr>
+<tr><td>Тяжесть последствий</td><td class="risk-med">Средняя — семья уже осведомлена о состоянии пациента</td></tr>
+<tr><td>Общий уровень риска</td><td class="risk-low">НИЗКИЙ</td></tr>
+</table>
+
+<h3>3.4. Потеря данных (технический сбой)</h3>
+<table>
+<tr><th>Параметр</th><th>Оценка</th></tr>
+<tr><td>Угроза</td><td>Утрата данных пациента из-за сбоя сервера, ошибки БД, отсутствия резервной копии</td></tr>
+<tr><td>Вероятность</td><td class="risk-low">Низкая — хостинг обеспечивает резервное копирование, регулярные бэкапы</td></tr>
+<tr><td>Тяжесть последствий</td><td class="risk-med">Средняя — потеря истории восстановления, не критична для здоровья</td></tr>
+<tr><td>Общий уровень риска</td><td class="risk-low">НИЗКИЙ</td></tr>
+</table>
+
+<h3>3.5. Правонарушение со стороны Оператора (использование данных не по назначению)</h3>
+<table>
+<tr><th>Параметр</th><th>Оценка</th></tr>
+<tr><td>Угроза</td><td>Передача данных здоровья третьим лицам без согласия, использование в маркетинговых целях без согласия</td></tr>
+<tr><td>Вероятность</td><td class="risk-low">Низкая — компания зарегистрирована как ООО, подлежит контролю РКН</td></tr>
+<tr><td>Тяжесть последствий</td><td class="risk-high">Высокая — нарушение ст. 10 152-ФЗ</td></tr>
+<tr><td>Общий уровень риска</td><td class="risk-med">СРЕДНИЙ</td></tr>
+</table>
+
+<h2>4. Сводная матрица рисков</h2>
+<table>
+<tr><th>Угроза</th><th>Вероятность</th><th>Тяжесть</th><th>Итого</th></tr>
+<tr><td>Утечка данных о здоровье</td><td class="risk-med">Средняя</td><td class="risk-high">Высокая</td><td class="risk-high">ВЫСОКИЙ</td></tr>
+<tr><td>Несанкционированный доступ</td><td class="risk-low">Низкая</td><td class="risk-high">Высокая</td><td class="risk-med">СРЕДНИЙ</td></tr>
+<tr><td>Утечка через семью</td><td class="risk-low">Низкая</td><td class="risk-med">Средняя</td><td class="risk-low">НИЗКИЙ</td></tr>
+<tr><td>Потеря данных</td><td class="risk-low">Низкая</td><td class="risk-med">Средняя</td><td class="risk-low">НИЗКИЙ</td></tr>
+<tr><td>Неправомерное использование</td><td class="risk-low">Низкая</td><td class="risk-high">Высокая</td><td class="risk-med">СРЕДНИЙ</td></tr>
+</table>
+
+<h2>5. Меры по снижению рисков</h2>
+
+<h3>5.1. Технические меры</h3>
+<table>
+<tr><th>Мера</th><th>Снижаемый риск</th><th>Статус</th></tr>
+<tr><td>HTTPS (TLS 1.2+, HSTS preload)</td><td>Перехват данных в канале связи</td><td class="green">Реализовано</td></tr>
+<tr><td>Заголовки безопасности (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy)</td><td>XSS, clickjacking, MIME-sniffing</td><td class="green">Реализовано</td></tr>
+<tr><td>CSRF-токены на все изменяющие запросы</td><td>Подделка межсайтовых запросов</td><td class="green">Реализовано</td></tr>
+<tr><td>Cloudflare Turnstile CAPTCHA на формы</td><td>Бот-атаки, автоматический перебор</td><td class="green">Реализовано</td></tr>
+<tr><td>PIN-код авторизации + SHA-256 cookie</td><td>Несанкционированный доступ к аккаунту</td><td class="green">Реализовано</td></tr>
+<tr><td>Разделение доступа: пациент → свои данные, семья → данные привязанного пациента</td><td>Горизонтальная эскалация</td><td class="green">Реализовано</td></tr>
+<tr><td>Проверка family_links при каждом запросе семьи</td><td>Несанкционированный доступ к чужим данным</td><td class="green">Реализовано</td></tr>
+<tr><td>Экранирование вывода (htmlspecialchars)</td><td>XSS-инъекции</td><td class="green">Реализовано</td></tr>
+<tr><td>Prepared statements (PDO)</td><td>SQL-инъекции</td><td class="green">Реализовано</td></tr>
+<tr><td>HttpOnly + Secure + SameSite=Lax для cookie</td><td>Кража cookie через XSS</td><td class="green">Реализовано</td></tr>
+<tr><td>Rate limiting на критичные эндпоинты</td><td>Brute-force, DoS</td><td class="green">Реализовано</td></tr>
+<tr><td>Логирование входов (sessions: IP, user-agent)</td><td>Аудит доступа</td><td class="green">Реализовано</td></tr>
+<tr><td>Шифрование данных на диске (хостинг-провайдер)</td><td>Физическая кража сервера</td><td class="green">Хостинг обеспечивает</td></tr>
+</table>
+
+<h3>5.2. Организационные меры</h3>
+<table>
+<tr><th>Мера</th><th>Снижаемый риск</th><th>Статус</th></tr>
+<tr><td>Двухуровневое согласие (personal + health) при регистрации</td><td>Обработка без согласия</td><td class="green">Реализовано</td></tr>
+<tr><td>Возможность отзыва согласия через кабинет</td><td>Невозможность отзыва</td><td class="green">Реализовано</td></tr>
+<tr><td>Удаление аккаунта по запросу</td><td>Невозможность удаления данных</td><td class="green">Реализовано</td></tr>
+<tr><td>Журнал обращений субъектов ПД</td><td>Отсутствие учёта запросов</td><td class="green">Реализовано</td></tr>
+<tr><td>Положение о порядке обработки ПД</td><td>Отсутствие внутреннего регламента</td><td class="green">Разработано</td></tr>
+<tr><td>Ограничение доступа сотрудников к БД</td><td>Внутренняя утечка</td><td class="green">Хостинг обеспечивает</td></tr>
+<tr><td>Договор с обработчиками (ЮKassa, хостинг) — УЗ 1 по 152-ФЗ</td><td>Обработка без договора</td><td class="green">Договоры заключены</td></tr>
+<tr><td>Доступ семьи только к данным привязанного пациента</td><td>Семья видит чужие данные</td><td class="green">Реализовано</td></tr>
+</table>
+
+<h3>5.3. Планируемые меры</h3>
+<table>
+<tr><th>Мера</th><th>Снижаемый риск</th><th>Срок</th></tr>
+<tr><td>Шифрование отдельных полей БД (давление, здоровье) на уровне приложения</td><td>Утечка через бэкап/дамп БД</td><td class="warn">Q3 2026</td></tr>
+<tr><td>Автоматическое удаление данных по истечении срока хранения (3 года после последней активности)</td><td>Хранение данных дольше необходимого</td><td class="warn">Q3 2026</td></tr>
+<tr><td>Двухфакторная аутентификация (опционально)</td><td>Компрометация аккаунта</td><td class="warn">Q4 2026</td></tr>
+<tr><td>Аудит безопасности (пенетест) перед масштабным запуском</td><td>Неизвестные уязвимости</td><td class="warn">Перед launch</td></tr>
+</table>
+
+<h2>6. Оценка остаточного риска</h2>
+<p>После применения мер из раздела 5:</p>
+<table>
+<tr><th>Угроза</th><th>Исходный риск</th><th>Остаточный риск</th><th>Приемлемость</th></tr>
+<tr><td>Утечка данных о здоровье</td><td class="risk-high">ВЫСОКИЙ</td><td class="risk-med">СРЕДНИЙ</td><td class="green">Приемлемо — технические меры снижают вероятность</td></tr>
+<tr><td>Несанкционированный доступ</td><td class="risk-med">СРЕДНИЙ</td><td class="risk-low">НИЗКИЙ</td><td class="green">Приемлемо</td></tr>
+<tr><td>Утечка через семью</td><td class="risk-low">НИЗКИЙ</td><td class="risk-low">НИЗКИЙ</td><td class="green">Приемлемо</td></tr>
+<tr><td>Потеря данных</td><td class="risk-low">НИЗКИЙ</td><td class="risk-low">НИЗКИЙ</td><td class="green">Приемлемо</td></tr>
+<tr><td>Неправомерное использование</td><td class="risk-med">СРЕДНИЙ</td><td class="risk-low">НИЗКИЙ</td><td class="green">Приемлемо — регламент + ответственность ООО</td></tr>
+</table>
+
+<h2>7. Вывод</h2>
+<p>Обработка персональных данных, включая специальную категорию (данные о здоровье), <span class="hl-d">не создаёт неприемлемого риска</span> для субъектов персональных данных при соблюдении реализованных технических и организационных мер защиты.</p>
+<p>Наибольший остаточный риск — <span class="red">утечка данных о здоровье</span> (средний) — снижен до приемлемого уровня за счёт: шифрования канала связи, аутентификации, разделения доступа, prepared statements, CSP, минимизации данных (не хранятся конкретные диагнозы, только самооценка).</p>
+<p>Оценка подлежит пересмотру при:</p>
+<ul style="margin:8px 0 14px 20px;font-size:.95rem">
+<li>Добавлении новых категорий данных</li>
+<li>Изменении архитектуры системы</li>
+<li>Инциденте безопасности</li>
+<li>Не реже 1 раза в год</li>
+</ul>
+
+<div class="divider"></div>
+
+<div class="signature">
+<div class="signature-name">Емельянов К.А.</div>
+<div class="signature-role">Генеральный директор ООО «РеноваВиа»</div>
+<div class="stamp">РКН 77-26-555099</div>
+<div class="note">Дата: 17 июня 2026 г. Следующая оценка: не позднее 17 июня 2027 г.</div>
+</div>
+
+</div>
+
+<div style="text-align:center;margin:20px auto;max-width:750px">
+<button onclick="window.print()" style="font-family:'PT Sans',sans-serif;font-size:.95rem;padding:12px 32px;background:#1b998b;color:#fff;border:none;border-radius:6px;cursor:pointer">Распечатать / PDF</button>
+</div>
+
+</body>
+</html>

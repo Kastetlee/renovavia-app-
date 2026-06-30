@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Уведомление РКН — RenovaVia</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <style>
+        @page { margin: 2cm 2.5cm; size: A4; }
+        .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: #1b998b; color: #fff; padding: 12px 24px; border-radius: 0 0 14px 14px; font-size: 0.9rem; font-weight: 600; text-decoration: none; z-index: 10000; transition: top 0.2s ease; }
+        .skip-link:focus { top: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PT Sans', sans-serif; color: #1a2634; line-height: 1.85; -webkit-font-smoothing: antialiased; background: #f5f0e8; }
+        .doc { max-width: 750px; margin: 40px auto; background: #fff; padding: 60px 70px; box-shadow: 0 2px 20px rgba(13,27,42,0.06); border-radius: 4px; }
+        h1 { font-family: 'PT Serif', serif; font-size: 1.4rem; font-weight: 700; color: #0d1b2a; margin-bottom: 8px; text-align: center; }
+        .subtitle { text-align: center; color: #1b998b; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+        h2 { font-family: 'PT Serif', serif; font-size: 1.1rem; font-weight: 700; color: #0d1b2a; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid #1b998b; }
+        h3 { font-size: 1rem; font-weight: 600; color: #0d1b2a; margin-top: 16px; margin-bottom: 8px; }
+        p { margin-bottom: 14px; font-size: 0.95rem; color: #2a3544; }
+        p.last { margin-bottom: 0; }
+        .highlight { color: #1b998b; font-weight: 600; }
+        .highlight-dark { color: #0d1b2a; font-weight: 600; }
+        .field { margin-bottom: 12px; padding: 10px 14px; background: #f5f0e8; border-radius: 6px; border-left: 3px solid #1b998b; }
+        .field-label { font-size: 0.78rem; font-weight: 600; color: #6b7c8d; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .field-value { font-size: 0.95rem; color: #1a2634; }
+        .field-value.placeholder { color: #e76f51; font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+        th { background: #0d1b2a; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; }
+        td { padding: 10px 14px; border-bottom: 1px solid #e0dcd4; vertical-align: top; }
+        tr:hover td { background: #e6f5f0; }
+        .warning { background: #fdf0ec; border: 2px solid #e76f51; border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+        .warning h3 { color: #e76f51; margin-top: 0; }
+        .warning p { color: #6b3a2e; margin-bottom: 8px; }
+        .checklist { list-style: none; margin: 12px 0; }
+        .checklist li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 0.92rem; }
+        .checklist li::before { content: '\2610'; color: #1b998b; font-size: 1.1rem; flex-shrink: 0; }
+        .divider { width: 60px; height: 3px; background: #1b998b; margin: 36px 0; border-radius: 2px; }
+        .signature { margin-top: 40px; padding-top: 24px; border-top: 1px solid #e8e4dc; }
+        .signature-name { font-family: 'PT Serif', serif; font-size: 1.05rem; font-weight: 700; color: #0d1b2a; }
+        .signature-role { color: #6b7c8d; font-size: 0.85rem; margin-top: 4px; }
+        .stamp { display: inline-block; border: 2px solid #1b998b; border-radius: 8px; padding: 6px 16px; font-size: 0.8rem; font-weight: 600; color: #1b998b; letter-spacing: 1px; margin-top: 20px; }
+        .step-num { display: inline-flex; width: 28px; height: 28px; background: #1b998b; color: #fff; border-radius: 50%; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; margin-right: 10px; flex-shrink: 0; }
+        .step-row { display: flex; align-items: flex-start; margin-bottom: 12px; }
+        .step-text { flex: 1; font-size: 0.95rem; }
+        @media print {
+            body { background: #fff; }
+            .doc { box-shadow: none; margin: 0; padding: 0; max-width: 100%; border-radius: 0; }
+            .screen-only { display: none; }
+            p { font-size: 11pt; line-height: 1.75; }
+            h1 { font-size: 14pt; }
+            h2 { font-size: 12pt; }
+            th { font-size: 9pt; }
+            td { font-size: 10pt; }
+            .field { background: #f8f8f8; }
+        }
+    </style>
+
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+<main id="main-content">
+<div class="doc">
+
+<h1>Уведомление об обработке персональных данных</h1>
+<div class="subtitle">Роскомнадзор (152-ФЗ, ст. 22)</div>
+
+<div class="warning">
+<h3>Подать ДО публичного запуска</h3>
+<p>Уведомление подаётся <strong>до начала обработки ПД</strong> — то есть до того, как первый пользователь заполнит форму на сайте. Штраф за обработку без уведомления: <strong>до 75 000 ?</strong> (ст. 13.11 КоАП РФ).</p>
+<p>Подача онлайн: <span class="highlight">https://rkn.gov.ru/personal-data/register/</span></p>
+</div>
+
+<h2>1. Сведения об операторе</h2>
+
+<div class="field">
+    <div class="field-label">Наименование</div>
+    <div class="field-value">ООО «РеноваВиа»</div>
+</div>
+<div class="field">
+    <div class="field-label">ОГРН</div>
+    <div class="field-value">1265000036905</div>
+</div>
+<div class="field">
+    <div class="field-label">ИНН</div>
+    <div class="field-value">5029299978</div>
+</div>
+<div class="field">
+    <div class="field-label">КПП</div>
+    <div class="field-value">502901001</div>
+</div>
+<div class="field">
+    <div class="field-label">Юридический адрес</div>
+    <div class="field-value">141021, МО, г. Мытищи, ул. Благовещенская, д. 15, кв. 86</div>
+</div>
+<div class="field">
+    <div class="field-label">Фактический адрес</div>
+    <div class="field-value">141021, МО, г. Мытищи, ул. Благовещенская, д. 15, кв. 86</div>
+</div>
+<div class="field">
+    <div class="field-label">Регистрационный номер РКН</div>
+    <div class="field-value" style="color:#1b998b;font-weight:700">77-26-555099</div>
+</div>
+<div class="field">
+    <div class="field-label">Руководитель</div>
+    <div class="field-value">Емельянов К.А., Генеральный директор</div>
+</div>
+<div class="field">
+    <div class="field-label">ИНН руководителя</div>
+    <div class="field-value">502991620859</div>
+</div>
+<div class="field">
+    <div class="field-label">Телефон</div>
+    <div class="field-value">+7 (977) 479-36-73</div>
+</div>
+<div class="field">
+    <div class="field-label">E-mail</div>
+    <div class="field-value">legal@renovavia.ru</div>
+</div>
+<div class="field">
+    <div class="field-label">Сайт</div>
+    <div class="field-value">https://renovavia.ru</div>
+</div>
+
+<h2>2. Цели обработки персональных данных</h2>
+
+<table>
+    <tr><th>#</th><th>Цель</th><th>Правовое основание</th></tr>
+    <tr><td>1</td><td>Регистрация пользователей на платформе</td><td>Договор об условиях использования (ст. 434 ГК РФ), согласие субъекта ПД (ст. 6 152-ФЗ)</td></tr>
+    <tr><td>2</td><td>Оказание информационных услуг по реабилитации</td><td>Договор об условиях использования, согласие субъекта ПД</td></tr>
+    <tr><td>3</td><td>Обработка заявок на консультацию врачей</td><td>Согласие субъекта ПД (ст. 6 152-ФЗ)</td></tr>
+    <tr><td>4</td><td>Обратная связь через формы сайта</td><td>Согласие субъекта ПД (ст. 6 152-ФЗ)</td></tr>
+    <tr><td>5</td><td>Направление уведомлений и напоминаний</td><td>Согласие субъекта ПД (ст. 6 152-ФЗ)</td></tr>
+    <tr><td>6</td><td>Волонтёрская программа</td><td>Согласие субъекта ПД (ст. 6 152-ФЗ)</td></tr>
+    <tr><td>7</td><td>Аналитика посещаемости (Яндекс.Метрика)</td><td>Согласие на аналитические cookie (ст. 6 152-ФЗ)</td></tr>
+</table>
+
+<h2>3. Категории субъектов персональных данных</h2>
+
+<table>
+    <tr><th>Категория</th><th>Описание</th></tr>
+    <tr><td>Пациенты</td><td>Лица, перенёсшие инсульт, проходящие реабилитацию</td></tr>
+    <tr><td>Родственники / опекуны</td><td>Лица, осуществляющие уход за пациентом</td></tr>
+    <tr><td>Здоровые лица</td><td>Лица, заинтересованные в профилактике инсульта</td></tr>
+    <tr><td>Врачи-неврологи</td><td>Медицинские специалисты — контент-эксперты</td></tr>
+    <tr><td>Представители клиник</td><td>Представители медицинских организаций (B2B)</td></tr>
+    <tr><td>Волонтёры</td><td>Лица, желающие участвовать в программе волонтёрства</td></tr>
+    <tr><td>Посетители сайта</td><td>Все лица, посещающие сайт (анонимная аналитика)</td></tr>
+</table>
+
+<h2>4. Категории персональных данных</h2>
+
+<table>
+    <tr><th>Категория ПД</th><th>Примеры</th><th>Где собирается</th></tr>
+    <tr><td>ФИО</td><td>Имя, фамилия</td><td>Формы регистрации, обратная связь</td></tr>
+    <tr><td>Номер телефона</td><td>+7 (XXX) XXX-XX-XX</td><td>Регистрация (SMS-подтверждение)</td></tr>
+    <tr><td>Адрес электронной почты</td><td>email@example.com</td><td>Формы подписки, регистрации</td></tr>
+    <tr><td>Роль на платформе</td><td>Пациент, родственник, врач, клиника</td><td>Регистрация</td></tr>
+    <tr><td>Данные о состоянии здоровья</td><td>Тип инсульта, дата, стадия восстановления</td><td>Профиль пациента (после запуска MVP)</td></tr>
+    <tr><td>Данные о лицензии врача</td><td>Номер лицензии, специальность</td><td>Регистрация врача</td></tr>
+    <tr><td>Данные организации</td><td>ИНН клиники, название</td><td>Регистрация клиники</td></tr>
+    <tr><td>IP-адрес</td><td>Лог-файлы сервера</td><td>Автоматически (сервер, Яндекс.Метрика)</td></tr>
+    <tr><td>Cookie-данные</td><td>Предпочтения языка, согласие</td><td>Автоматически (браузер)</td></tr>
+</table>
+
+<div class="warning">
+<h3>Биометрические и специальные категории — НЕТ</h3>
+<p>Сайт <strong>не обрабатывает</strong> биометрические ПД (отпечатки, распознавание лица), расовые/национальные данные, политические взгляды, религиозные убеждения. Данные о здоровье собираются <strong>только с согласия</strong> пациента и <strong>не передаются третьим лицам</strong> без согласия.</p>
+</div>
+
+<h2>5. Перечень действий с персональными данными</h2>
+
+<p>Сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение.</p>
+
+<h2>6. Правовые основания обработки</h2>
+
+<table>
+    <tr><th>Основание</th><th>Статья 152-ФЗ</th><th>Применение</th></tr>
+    <tr><td>Согласие субъекта ПД</td><td>ст. 6, п. 1</td><td>Все формы сайта (двухуровневое согласие)</td></tr>
+    <tr><td>Договор об условиях использования</td><td>ст. 6, п. 5</td><td>Регистрация, использование платформы</td></tr>
+    <tr><td>Обязанность оператора</td><td>ст. 6, п. 5</td><td>Уведомление РКН, хранение по 152-ФЗ</td></tr>
+</table>
+
+<h2>7. Сроки хранения персональных данных</h2>
+
+<table>
+    <tr><th>Категория</th><th>Срок</th><th>Основание</th></tr>
+    <tr><td>Данные пользователей</td><td>До отзыва согласия + 3 года (срок исковой давности)</td><td>ст. 196 ГК РФ, ст. 21 152-ФЗ</td></tr>
+    <tr><td>Формы обратной связи</td><td>3 года с момента подачи</td><td>ст. 196 ГК РФ</td></tr>
+    <tr><td>IP-адреса, логи</td><td>6 месяцев</td><td>ФЗ-149 (связь), практика РКН</td></tr>
+    <tr><td>Cookie-данные</td><td>До отзыва согласия или 1 год</td><td>Политика cookie</td></tr>
+    <tr><td>Бухгалтерские/налоговые данные</td><td>5 лет</td><td>Налоговый кодекс РФ</td></tr>
+</table>
+
+<h2>8. Трансграничная передача данных</h2>
+
+<p><span class="highlight-dark">Трансграничная передача персональных данных НЕ осуществляется.</span></p>
+<p>Все серверы расположены на территории Российской Федерации (Timeweb, Санкт-Петербург; Beget, Москва). Данные хранятся и обрабатываются только в РФ, в соответствии со ст. 18 152-ФЗ.</p>
+
+<h2>9. Меры безопасности</h2>
+
+<ul class="checklist">
+    <li>Шифрование канала связи (HTTPS, TLS 1.2+, SSL-сертификат Let's Encrypt)</li>
+    <li>Заголовки безопасности: X-Content-Type-Options, X-Frame-Options, CSP, HSTS, Referrer-Policy, Permissions-Policy</li>
+    <li>Защита от XSS (экранирование пользовательского ввода, CSP script-src 'self')</li>
+    <li>Защита от CSRF (form-action 'self' в CSP)</li>
+    <li>Защита от бот-атак (Cloudflare Turnstile CAPTCHA)</li>
+    <li>Двухуровневое согласие на обработку ПД в каждой форме</li>
+    <li>Cookie consent баннер (необходимые / аналитические / функциональные)</li>
+    <li>Ограничение доступа к ПД — только авторизованный персонал</li>
+    <li>Резервное копирование данных</li>
+</ul>
+
+<h2>10. Сведения о лицах, получающих доступ к ПД</h2>
+
+<table>
+    <tr><th>Получатель</th><th>Данные</th><th>Основание</th></tr>
+    <tr><td>Яндекс.Метрика</td><td>IP, cookie, поведение (обезличено)</td><td>Согласие на аналитические cookie</td></tr>
+    <tr><td>Хостинг Timeweb</td><td>Все данные на сервере</td><td>Договор хостинга (УЗ 1 по 152-ФЗ)</td></tr>
+    <tr><td>SMS-провайдер (SMS.ru)</td><td>Номер телефона, код подтверждения</td><td>Согласие при регистрации</td></tr>
+    <tr><td>ЮKassa (платежи)</td><td>ФИО, email, телефон</td><td>Согласие при оплате (после подключения)</td></tr>
+    <tr><td>Врач-консультант</td><td>ФИО, роль, данные о состоянии</td><td>Согласие пациента, ГПХ с врачом</td></tr>
+</table>
+
+<h2>11. Ответственный за организацию обработки ПД</h2>
+
+<div class="field">
+    <div class="field-label">ФИО</div>
+    <div class="field-value">Емельянов К.А.</div>
+</div>
+<div class="field">
+    <div class="field-label">Должность</div>
+    <div class="field-value">Генеральный директор ООО «РеноваВиа»</div>
+</div>
+<div class="field">
+    <div class="field-label">Контакты</div>
+    <div class="field-value">legal@renovavia.ru, +7 (977) 479-36-73</div>
+</div>
+
+<div class="divider"></div>
+
+<h2>Инструкция: как подать уведомление</h2>
+
+<div class="step-row"><span class="step-num">1</span><span class="step-text"><span class="highlight-dark">ООО «РеноваВиа» зарегистрировано 22.05.2026</span> (ИНН 5029299978, ОГРН 1265000036905, КПП 502901001). ОКВЭД основной: 62.01. РКН: 77-26-555099 — <span style="color:#1b998b;font-weight:700">УВЕДОМЛЕНИЕ ПОДАНО</span>.</span></div>
+<div class="step-row"><span class="step-num">2</span><span class="step-text">Перейти на <span class="highlight">https://rkn.gov.ru/personal-data/register/</span></span></div>
+<div class="step-row"><span class="step-num">3</span><span class="step-text">Авторизоваться через Госуслуги (ЕСИА)</span></div>
+<div class="step-row"><span class="step-num">4</span><span class="step-text">Заполнить форму уведомления по данным из этого документа</span></div>
+<div class="step-row"><span class="step-num">5</span><span class="step-text">Указать цели обработки (7 целей из раздела 2)</span></div>
+<div class="step-row"><span class="step-num">6</span><span class="step-text">Указать категории ПД (9 категорий из раздела 4)</span></div>
+<div class="step-row"><span class="step-num">7</span><span class="step-text">Указать правовые основания (ст. 6 152-ФЗ)</span></div>
+<div class="step-row"><span class="step-num">8</span><span class="step-text">Указать меры защиты ПД (раздел 9)</span></div>
+<div class="step-row"><span class="step-num">9</span><span class="step-text">Подписать усиленной квалифицированной ЭП руководителя</span></div>
+<div class="step-row"><span class="step-num">10</span><span class="step-text">Отправить. РКН вносит в реестр операторов в течение 30 дней</span></div>
+
+<div class="warning">
+<h3>Статус: ПОДАНО</h3>
+<p>Уведомление подано. Регистрационный номер: <strong>77-26-555099</strong>. Сайт может принимать данные легально.</p>
+</div>
+
+<div class="divider"></div>
+
+<h2>Что ещё нужно по 152-ФЗ</h2>
+
+<ul class="checklist">
+    <li>Политика конфиденциальности — готова (privacy.html, 12 разделов)</li>
+    <li>Согласие на обработку ПД в формах — готово (двухуровневое)</li>
+    <li>Cookie consent баннер — готов (18 публичных страниц)</li>
+    <li>Дисклеймер «не медицинское изделие» — готов (каждая страница)</li>
+    <li>Уведомление РКН — ПОДАНО, р/н 77-26-555099</li>
+    <li>Локализация данных в РФ — да (Timeweb + Beget, УЗ 1)</li>
+    <li>Назначить ответственного за ПД — директор ООО</li>
+    <li>Журнал обращений субъектов ПД — завести после запуска</li>
+    <li>Положение о порядке обработки ПД — разработать после регистрации ООО (зарегистрировано 22.05.2026)</li>
+</ul>
+
+<div class="signature">
+    <div class="signature-name">Емельянов К.А.</div>
+    <div class="signature-role">Генеральный директор ООО «РеноваВиа»</div>
+    <div class="stamp">РКН 77-26-555099 — УВЕДОМЛЕНИЕ ПОДАНО</div>
+</div>
+
+</div>
+</main>
+
+<div class="screen-only" style="text-align:center;margin:20px auto;max-width:750px">
+    <button onclick="window.print()" style="font-family:'PT Sans',sans-serif;font-size:0.95rem;padding:12px 32px;background:#1b998b;color:#fff;border:none;border-radius:6px;cursor:pointer">Распечатать / PDF</button>
+</div>
+
+</body>
+</html>

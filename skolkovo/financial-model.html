@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RenovaVia — Финансовая модель v3.0 для Сколково</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a1a;background:#fff;line-height:1.6;padding:40px 60px;max-width:900px;margin:0 auto;font-size:14px}
+h1{font-size:22px;margin-bottom:8px;color:#0d1b2a}
+h2{font-size:16px;margin:24px 0 8px;color:#1b998b;border-bottom:2px solid #1b998b;padding-bottom:4px}
+h3{font-size:14px;margin:16px 0 6px;color:#0d1b2a}
+p{margin-bottom:10px;text-align:justify}
+ul,ol{margin:6px 0 12px 24px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+th{background:#0d1b2a;color:#fff;font-weight:600}
+.highlight{background:#e8f5f3;padding:12px 16px;border-left:4px solid #1b998b;margin:12px 0}
+.warn{background:#fef3f0;padding:12px 16px;border-left:4px solid #e76f51;margin:12px 0}
+.gold-box{background:#fdf8e8;padding:12px 16px;border-left:4px solid #e9c46a;margin:12px 0}
+.pilot-box{background:#f0f0f0;padding:12px 16px;border-left:4px solid #999;margin:12px 0}
+.tag{display:inline-block;background:#1b998b;color:#fff;padding:2px 8px;border-radius:3px;font-size:12px;margin:2px}
+.footer{margin-top:32px;padding-top:12px;border-top:1px solid #ccc;font-size:12px;color:#666}
+@media print{body{padding:20px 40px}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+
+<h1>Финансовая модель RenovaVia v3.0</h1>
+<p><span class="tag">Сколково</span> Полная разбивка: кто сколько получает из каждого рубля. Обновлено: 27.05.2026</p>
+
+<div class="highlight">
+<strong>Ключевые изменения от v2:</strong>
+<ul>
+<li>Убрана «Консультация специалиста 1 000₽» — пилот (скрыты до подключения клиник)</li>
+<li>Убран B2B 30 000₽/мес из базовой модели — пилот</li>
+<li>Убран тариф «Проактивный 90₽» — заменён на «Бесплатно (0₽)»</li>
+<li>Добавлены каталоги: Сертификат (2 500₽), Профилактика инсульта (1 900₽)</li>
+<li>Добавлен CPA-доход: Т-Партнёрс (8 офферов) + AliExpress Portals (на проверке)</li>
+<li>ЮKassa: карты 3.5%, СБП 0.5% (вместо единой 4%)</li>
+</ul>
+</div>
+
+<div class="pilot-box">
+<strong>Пилотные услуги (не в базовой модели):</strong> Консультация специалиста 1 000₽, программы 30/90 дней, B2B для клиник 30 000₽/мес — скрыты до подключения клиник-партнёров.
+</div>
+
+<h2>Налоговый режим: Сколково vs УСН</h2>
+<table>
+<tr><th>Параметр</th><th>УСН 15% (до Сколково)</th><th>Сколково (резидент)</th><th>Разница</th></tr>
+<tr><td>Налог на прибыль</td><td>15% от (доход − расход)</td><td style="color:#1b998b;font-weight:700">0%</td><td style="color:#1b998b;font-weight:700">+15 п.п. маржи</td></tr>
+<tr><td>НДС</td><td>Не платится (УСН)</td><td style="color:#1b998b;font-weight:700">0%</td><td>—</td></tr>
+<tr><td>Страховые взносы</td><td>30% от ФОТ</td><td style="color:#1b998b;font-weight:700">14% от ФОТ</td><td style="color:#1b998b;font-weight:700">-16 п.п. на ФОТ</td></tr>
+</table>
+<p style="font-size:13px;color:#666">ООО «РеноваВиа»: ИНН 5029299978, ОГРН 1265000036905, КПП 502901001, ОКПО 88437213. Генеральный директор: Емельянов Константин Александрович, ИНН 502991620859. Юр. адрес: 141021, МО, г.о. Мытищи, г. Мытищи, ул. Благовещенская, д. 15, кв. 86. УСН 15%, НДС не облагается. р/с 40702810410002127836 в АО «ТБанк», БИК 044525974. 3 счёта: операционный + накопительный + целевой.</p>
+
+<h2>Постоянные вычеты — из КАЖДОГО рубля (режим Сколково)</h2>
+<table>
+<tr><th>Кому</th><th>%</th><th>От чего</th><th>Основание</th></tr>
+<tr><td>ЮKassa (эквайринг)</td><td>карты 3.5% / СБП 0.5%</td><td>Брутто</td><td>Комиссия платёжной системы, ShopID 1364135</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог на прибыль (Сколково)</td><td style="color:#1b998b;font-weight:700">0%</td><td>—</td><td>Льгота резидента Сколково</td></tr>
+<tr><td>Фонд «Детям»</td><td>5%</td><td>Брутто</td><td>Благотворительность (публичное обещание)</td></tr>
+</table>
+<p style="font-size:13px;color:#666">ЮKassa: карты 3.5%, СБП 0.5%, T-Pay, SberPay. Средний blended ~2-3%. Т-Банк — резерв + рассрочка (prod терминал 27.05). Итого фиксированных: 7.5-8.5% от брутто (вместо 15% на УСН).</p>
+
+<h2>1. Поддержка — 190₽/мес (пациенты)</h2>
+<p><span class="tag">ПАЦИЕНТЫ</span> Полная библиотека упражнений + книга хирурга + раздел массажа + дневник + AI.</p>
+
+<table>
+<tr><th>Кому</th><th>%</th><th>₽/мес</th></tr>
+<tr><td>Пользователь платит</td><td>—</td><td style="text-align:right">190.00</td></tr>
+<tr><td style="color:#e76f51">ЮKassa карты 3.5%</td><td>3.5%</td><td style="text-align:right;color:#e76f51">-6.65</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог 0% (Сколково)</td><td>0%</td><td style="text-align:right;color:#1b998b">0.00</td></tr>
+<tr><td style="color:#e76f51">Фонд «Детям» 5%</td><td>5%</td><td style="text-align:right;color:#e76f51">-9.50</td></tr>
+<tr><td colspan="2"><em>Нетто-выручка</em></td><td style="text-align:right"><em>173.85</em></td></tr>
+<tr><td style="color:#e76f51">Хирург 25% от нетто</td><td>25%</td><td style="text-align:right;color:#e76f51">-43.46</td></tr>
+<tr><td style="color:#e76f51">Массажист 20% от нетто</td><td>20%</td><td style="text-align:right;color:#e76f51">-34.77</td></tr>
+<tr><td style="color:#1b998b;font-weight:700"><strong>RenovaVia чистыми</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td style="text-align:right;color:#1b998b;font-weight:700"><strong>95.62</strong></td></tr>
+</table>
+
+<p style="font-size:13px;color:#666">Сравнение: УСН 15% → 81.28₽ (42.8%). Сколково → 95.62₽ (50.3%). +7.5% маржи. При оплате СБП (0.5%): нетто 182.95, RV = 109.77₽ (57.7%).</p>
+
+<h2>2. Поддержка+Родственник — 290₽/мес</h2>
+<p><span class="tag">ПАЦИЕНТ + РОДСТВЕННИК</span> Всё из «Поддержки» + еженедельный отчёт родственнику + связь со специалистом.</p>
+
+<table>
+<tr><th>Кому</th><th>%</th><th>₽/мес</th></tr>
+<tr><td>Пользователь платит</td><td>—</td><td style="text-align:right">290.00</td></tr>
+<tr><td style="color:#e76f51">ЮKassa карты 3.5%</td><td>3.5%</td><td style="text-align:right;color:#e76f51">-10.15</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог 0% (Сколково)</td><td>0%</td><td style="text-align:right;color:#1b998b">0.00</td></tr>
+<tr><td style="color:#e76f51">Фонд «Детям» 5%</td><td>5%</td><td style="text-align:right;color:#e76f51">-14.50</td></tr>
+<tr><td colspan="2"><em>Нетто-выручка</em></td><td style="text-align:right"><em>265.35</em></td></tr>
+<tr><td style="color:#e76f51">Хирург 25% от нетто</td><td>25%</td><td style="text-align:right;color:#e76f51">-66.34</td></tr>
+<tr><td style="color:#e76f51">Массажист 20% от нетто</td><td>20%</td><td style="text-align:right;color:#e76f51">-53.07</td></tr>
+<tr><td style="color:#1b998b;font-weight:700"><strong>RenovaVia чистыми</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td style="text-align:right;color:#1b998b;font-weight:700"><strong>145.94</strong></td></tr>
+</table>
+
+<p style="font-size:13px;color:#666">Сравнение: УСН 15% → 124.05₽ (42.8%). Сколково → 145.94₽ (50.3%). +7.5% маржи.</p>
+
+<h2>3. Годовая подписка — 1 900₽/год</h2>
+<p><span class="tag">ГОДОВАЯ</span> Всё из «Поддержки» со скидкой 17%. Эквивалент 158₽/мес.</p>
+
+<table>
+<tr><th>Кому</th><th>%</th><th>₽/год</th></tr>
+<tr><td>Пользователь платит</td><td>—</td><td style="text-align:right">1 900.00</td></tr>
+<tr><td style="color:#e76f51">ЮKassa карты 3.5%</td><td>3.5%</td><td style="text-align:right;color:#e76f51">-66.50</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог 0% (Сколково)</td><td>0%</td><td style="text-align:right;color:#1b998b">0.00</td></tr>
+<tr><td style="color:#e76f51">Фонд «Детям» 5%</td><td>5%</td><td style="text-align:right;color:#e76f51">-95.00</td></tr>
+<tr><td colspan="2"><em>Нетто-выручка</em></td><td style="text-align:right"><em>1 738.50</em></td></tr>
+<tr><td style="color:#e76f51">Хирург 25% от нетто</td><td>25%</td><td style="text-align:right;color:#e76f51">-434.63</td></tr>
+<tr><td style="color:#e76f51">Массажист 20% от нетто</td><td>20%</td><td style="text-align:right;color:#e76f51">-347.70</td></tr>
+<tr><td style="color:#1b998b;font-weight:700"><strong>RenovaVia чистыми</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td style="text-align:right;color:#1b998b;font-weight:700"><strong>956.18</strong></td></tr>
+</table>
+
+<p style="font-size:13px;color:#666">Сравнение: УСН 15% → 812.75₽ (42.8%). Сколково → 956.18₽ (50.3%). +7.5% маржи.</p>
+
+<h2>4. Каталог: Сертификат — 2 500₽ (разовый)</h2>
+<p><span class="tag">РАЗОВЫЙ</span> Подарочный сертификат на реабилитацию. Доступ к платформе + рекомендации.</p>
+
+<table>
+<tr><th>Кому</th><th>%</th><th>₽</th></tr>
+<tr><td>Пользователь платит</td><td>—</td><td style="text-align:right">2 500.00</td></tr>
+<tr><td style="color:#e76f51">ЮKassa карты 3.5%</td><td>3.5%</td><td style="text-align:right;color:#e76f51">-87.50</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог 0% (Сколково)</td><td>0%</td><td style="text-align:right;color:#1b998b">0.00</td></tr>
+<tr><td style="color:#e76f51">Фонд «Детям» 5%</td><td>5%</td><td style="text-align:right;color:#e76f51">-125.00</td></tr>
+<tr><td colspan="2"><em>Нетто-выручка</em></td><td style="text-align:right"><em>2 287.50</em></td></tr>
+<tr><td style="color:#e76f51">Хирург 25% от нетто</td><td>25%</td><td style="text-align:right;color:#e76f51">-571.88</td></tr>
+<tr><td style="color:#e76f51">Массажист 20% от нетто</td><td>20%</td><td style="text-align:right;color:#e76f51">-457.50</td></tr>
+<tr><td style="color:#1b998b;font-weight:700"><strong>RenovaVia чистыми</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td style="text-align:right;color:#1b998b;font-weight:700"><strong>1 258.13</strong></td></tr>
+</table>
+
+<h2>5. Каталог: Профилактика инсульта — 1 900₽ (разовый)</h2>
+<p><span class="tag">РАЗОВЫЙ</span> Программа профилактики: калькулятор риска, анализы, книга хирурга «Профилактика».</p>
+
+<table>
+<tr><th>Кому</th><th>%</th><th>₽</th></tr>
+<tr><td>Пользователь платит</td><td>—</td><td style="text-align:right">1 900.00</td></tr>
+<tr><td style="color:#e76f51">ЮKassa карты 3.5%</td><td>3.5%</td><td style="text-align:right;color:#e76f51">-66.50</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог 0% (Сколково)</td><td>0%</td><td style="text-align:right;color:#1b998b">0.00</td></tr>
+<tr><td style="color:#e76f51">Фонд «Детям» 5%</td><td>5%</td><td style="text-align:right;color:#e76f51">-95.00</td></tr>
+<tr><td colspan="2"><em>Нетто-выручка</em></td><td style="text-align:right"><em>1 738.50</em></td></tr>
+<tr><td style="color:#e76f51">Хирург 25% от нетто</td><td>25%</td><td style="text-align:right;color:#e76f51">-434.63</td></tr>
+<tr><td style="color:#e76f51">Массажист 20% от нетто</td><td>20%</td><td style="text-align:right;color:#e76f51">-347.70</td></tr>
+<tr><td style="color:#1b998b;font-weight:700"><strong>RenovaVia чистыми</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td style="text-align:right;color:#1b998b;font-weight:700"><strong>956.18</strong></td></tr>
+</table>
+
+<h2>6. CPA-доход: Т-Партнёрс + AliExpress</h2>
+<p><span class="tag">CPA</span> Партнёрские программы без затрат на контент.</p>
+<table>
+<tr><th>Источник</th><th>Офферы</th><th>Примерный CPA</th><th>Маржа RV</th><th>Статус</th></tr>
+<tr><td>Т-Партнёрс</td><td>8: Eduson, НИИДПО, НЦРДО, Skillbox, Netology, Профи.ру, Учи.Дома, Т-Банк Кредит</td><td>500-5 000₽/лид</td><td>~90%</td><td>Подключены</td></tr>
+<tr><td>AliExpress Portals</td><td>Оборудование (тренажёры, массажёры, ходунки)</td><td>до 11%</td><td>~90%</td><td>На проверке</td></tr>
+</table>
+
+<h2>Сводная таблица — маржа по тарифам (Сколково, карты 3.5%)</h2>
+<table>
+<tr><th>Тариф</th><th>Цена</th><th>ЮKassa</th><th>Налог</th><th>Фонд</th><th>Хирург</th><th>Массаж</th><th><strong>RV чисто</strong></th><th><strong>Маржа</strong></th><th><strong>Маржа УСН</strong></th></tr>
+<tr><td>Поддержка</td><td>190₽</td><td>6.65</td><td style="color:#1b998b">0</td><td>9.50</td><td>43.46</td><td>34.77</td><td style="color:#1b998b;font-weight:700"><strong>95.62</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td>42.8%</td></tr>
+<tr><td>+Родственник</td><td>290₽</td><td>10.15</td><td style="color:#1b998b">0</td><td>14.50</td><td>66.34</td><td>53.07</td><td style="color:#1b998b;font-weight:700"><strong>145.94</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td>42.8%</td></tr>
+<tr><td>Годовая</td><td>1 900₽/г</td><td>66.50</td><td style="color:#1b998b">0</td><td>95.00</td><td>434.63</td><td>347.70</td><td style="color:#1b998b;font-weight:700"><strong>956.18</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td>42.8%</td></tr>
+<tr><td>Сертификат</td><td>2 500₽</td><td>87.50</td><td style="color:#1b998b">0</td><td>125.00</td><td>571.88</td><td>457.50</td><td style="color:#1b998b;font-weight:700"><strong>1 258</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td>42.8%</td></tr>
+<tr><td>Профилактика</td><td>1 900₽</td><td>66.50</td><td style="color:#1b998b">0</td><td>95.00</td><td>434.63</td><td>347.70</td><td style="color:#1b998b;font-weight:700"><strong>956</strong></td><td style="color:#1b998b;font-weight:700"><strong>50.3%</strong></td><td>42.8%</td></tr>
+<tr><td>CPA</td><td>var</td><td>—</td><td style="color:#1b998b">0</td><td>5%</td><td>—</td><td>—</td><td style="color:#1b998b;font-weight:700"><strong>~90%</strong></td><td style="color:#1b998b;font-weight:700"><strong>~85%</strong></td><td>~72%</td></tr>
+</table>
+
+<h2>Сценарий — 1 000 подписчиков через 6 месяцев БЕЗ пилотных услуг (Сколково)</h2>
+<p>Реалистичный микс: 500 поддержка + 300 родственник + 100 годовая + 20 сертификат/мес + 15 профилактика/мес + CPA</p>
+
+<table>
+<tr><th>Тариф</th><th>Кол-во</th><th>Выручка/мес</th><th>RV чисто/мес (Сколково)</th><th>RV чисто/мес (УСН)</th></tr>
+<tr><td>Поддержка 190₽</td><td>500</td><td>95 000₽</td><td style="color:#1b998b;font-weight:700">47 810₽</td><td>40 640₽</td></tr>
+<tr><td>+Родственник 290₽</td><td>300</td><td>87 000₽</td><td style="color:#1b998b;font-weight:700">43 782₽</td><td>37 215₽</td></tr>
+<tr><td>Годовая 1 900₽</td><td>100 (×12=8.3/мес)</td><td>15 833₽</td><td style="color:#1b998b;font-weight:700">7 968₽</td><td>6 773₽</td></tr>
+<tr><td>Сертификат 2 500₽</td><td>20/мес</td><td>50 000₽</td><td style="color:#1b998b;font-weight:700">25 163₽</td><td>21 375₽</td></tr>
+<tr><td>Профилактика 1 900₽</td><td>15/мес</td><td>28 500₽</td><td style="color:#1b998b;font-weight:700">14 343₽</td><td>12 191₽</td></tr>
+<tr><td>CPA (Т-Партнёрс)</td><td>~20 лидов</td><td>15 000₽</td><td style="color:#1b998b;font-weight:700">12 750₽</td><td>10 800₽</td></tr>
+<tr><td style="font-weight:800">ИТОГО</td><td style="font-weight:800">~1 000</td><td style="font-weight:800">291 333₽</td><td style="font-weight:800;color:#1b998b">151 816₽</td><td style="font-weight:800">128 994₽</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Сколково vs УСН при 1 000 подписчиков (БЕЗ пилота):</strong><br>
+Сколково: <strong>151 816₽/мес</strong> чистыми (52.1% маржа)<br>
+УСН 15%: 128 994₽/мес чистыми (44.3% маржа)<br>
+<strong>Разница: +22 822₽/мес, +7.8% маржи</strong> — это 273 864₽/год дополнительного дохода от налоговой льготы.
+</div>
+
+<h2>Кому сколько — в месяц при 1 000 подписчиков (Сколково)</h2>
+<table>
+<tr><th>Получатель</th><th>₽/мес</th><th>% от выручки</th><th>За что</th></tr>
+<tr><td><strong>RenovaVia</strong></td><td style="color:#1b998b;font-weight:700"><strong>151 816</strong></td><td style="color:#1b998b;font-weight:700"><strong>52.1%</strong></td><td>Платформа, разработка, маркетинг, поддержка, инфра</td></tr>
+<tr><td>Хирург</td><td>33 774</td><td>11.6%</td><td>25% от подписок с книгой (пассивный)</td></tr>
+<tr><td>Массажист</td><td>27 019</td><td>9.3%</td><td>20% от подписок с разделом массажа</td></tr>
+<tr><td>Фонд «Детям»</td><td>14 567</td><td>5.0%</td><td>Благотворительность</td></tr>
+<tr><td>ЮKassa</td><td>10 197</td><td>3.5%</td><td>Эквайринг (карты)</td></tr>
+<tr><td style="color:#1b998b;font-weight:700">Налог (Сколково)</td><td style="color:#1b998b;font-weight:700">0</td><td style="color:#1b998b;font-weight:700">0%</td><td>Льгота резидента</td></tr>
+</table>
+
+<div class="gold-box">
+<strong>Главный вывод:</strong> При 1 000 подписчиков и статусе Сколково RenovaVia получает <strong>151 816₽/мес</strong> чистыми (52.1% маржи) — на 22 822₽/мес больше, чем на УСН. CPA-доход — самая маржинальная модель (~85%). Каталоги (сертификат + профилактика) добавляют 39 506₽/мес чистыми. Пилотные услуги (B2B, консультации) при подключении дадут дополнительно ~70 000₽/мес.
+</div>
+
+<h2>Риски и точки оптимизации</h2>
+<table>
+<tr><th>Риск</th><th>Влияние</th><th>Решение</th></tr>
+<tr><td>Маржа 50.3% на тарифах 190/290 — два автора = 45% нетто</td><td>Ниже 55%</td><td>При 3 000+ подписчиков — пересмотреть % (20%+15%)</td></tr>
+<tr><td>ЮKassa 3.5% на картах — дорого для 190₽ подписок</td><td>6.65₽ с 190₽</td><td>Стимулировать СБП (0.5%) через скидку; Т-Банк резерв</td></tr>
+<tr><td>Годовая — предоплата, но авторы хотят ежемесячные выплаты</td><td>Кассовый разрыв</td><td>Выплачивать авторам ежемесячно из резерва</td></tr>
+<tr><td>Потеря статуса Сколково</td><td>-7.8% маржи</td><td>Выполнять обязательства: годовой отчёт, минимум 1 сотрудник</td></tr>
+<tr><td>CPA-доход нестабилен</td><td>Волатильность</td><td>Не включать в базовый план, считать бонусом</td></tr>
+<tr><td>Страховщик — % ещё не согласован</td><td>Неизвестно</td><td>Согласовать в договоре: referral 5% от премии</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Лучшая стратегия роста маржи:</strong>
+<ol>
+<li><strong>Год 1:</strong> 50.3% маржа (Сколково) — отлично для стартапа с готовым контентом</li>
+<li><strong>Год 2:</strong> При 3 000+ подписчиков — перезаключить договоры: хирург 20%, массажист 15%</li>
+<li><strong>Год 2+:</strong> CPA = ~85% маржи → фокус на партнёрки = основной драйвер роста</li>
+<li><strong>Год 3:</strong> B2B подключен (пилот завершён) → 79.6% маржа на клиниках</li>
+</ol>
+</div>
+
+<div class="footer">
+Финансовая модель v3.0 (Сколково). Июнь 2026. Не для публичного распространения. | Печать: Ctrl+P
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Дорожная карта восстановления — RenovaVia</title>
+    <meta property="og:title" content="Дорожная карта восстановления — RenovaVia">
+    <meta property="og:url" content="https://renovavia.ru/roadmap.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <style>
+        .road-wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px;color:#e0e1dd;font-size:15px;line-height:1.7}
+        .road-hero{background:rgba(0,0,0,0.5);border:2px solid rgba(233,196,106,0.6);border-radius:18px;padding:36px;margin-bottom:28px;text-align:center}
+        .road-hero h1{color:#f0ece2;font-size:28px;font-weight:700;margin:0 0 6px}
+        .road-hero .road-subtitle{color:#e9c46a;font-size:16px;font-weight:700;margin:0 0 14px}
+        .road-hero p{color:rgba(255,255,255,0.9);font-size:16px;line-height:1.7;margin:0;max-width:640px;margin-left:auto;margin-right:auto}
+        .road-lock{text-align:center;padding:60px 20px}
+        .road-lock h2{color:#f0ece2;font-size:22px;margin:0 0 12px}
+        .road-lock p{color:rgba(255,255,255,0.9);font-size:16px;margin:0 0 20px}
+        .road-lock a{color:#e9c46a;font-weight:700}
+        .road-toc{background:rgba(13,27,42,0.85);border:2px solid rgba(233,196,106,0.5);border-radius:14px;padding:24px;margin-bottom:28px}
+        .road-toc h2{color:#e9c46a;font-size:18px;margin:0 0 16px;font-weight:700}
+        .road-toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        @media(max-width:600px){.road-toc-grid{grid-template-columns:1fr}}
+        .road-toc-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(233,196,106,0.25);cursor:pointer;transition:all .2s;text-decoration:none}
+        .road-toc-item:hover{border-color:rgba(233,196,106,0.5);background:rgba(233,196,106,0.08)}
+        .road-toc-num{width:30px;height:30px;border-radius:8px;background:rgba(233,196,106,0.15);color:#e9c46a;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+        .road-toc-text{color:#f0ece2;font-size:15px;font-weight:600}
+        .road-toc-text small{color:rgba(255,255,255,0.6);font-size:12px;display:block;margin-top:2px}
+        .road-toc-flagship{background:linear-gradient(135deg,rgba(233,196,106,0.25),rgba(233,196,106,0.08));border:2px solid rgba(233,196,106,0.6);font-size:11px;width:auto;min-width:30px;padding:0 8px}
+        .guide{background:rgba(13,27,42,0.85);border:2px solid rgba(27,153,139,0.35);border-radius:14px;padding:28px;margin-bottom:24px;scroll-margin-top:20px}
+        .guide-locked{opacity:0.5;border-color:rgba(255,255,255,0.1)}
+        .guide-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid rgba(233,196,106,0.25)}
+        .guide-num{width:44px;height:44px;border-radius:12px;background:rgba(233,196,106,0.15);color:#e9c46a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;border:2px solid rgba(233,196,106,0.4)}
+        .guide h2{color:#f0ece2;font-size:22px;font-weight:700;margin:0}
+        .guide h2 small{color:#e9c46a;font-size:13px;font-weight:400;display:block;margin-top:2px}
+        .guide-num-flagship{background:linear-gradient(135deg,rgba(233,196,106,0.2),rgba(27,153,139,0.15));border:2px solid rgba(233,196,106,0.6);width:auto;min-width:44px;padding:4px 10px}
+        .section{margin-bottom:24px;padding:20px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);border-radius:12px}
+        .section h3{color:#2dd4bf;font-size:17px;font-weight:700;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(27,153,139,0.25)}
+        .section p,.section li{color:rgba(255,255,255,0.9);font-size:15px;line-height:1.7}
+        .section ul{list-style:none;padding:0;margin:0}
+        .section li{padding:6px 0;display:flex;align-items:flex-start;gap:8px}
+        .section li::before{content:'>';color:#2dd4bf;font-weight:700;flex-shrink:0;margin-top:2px}
+        .warn{background:rgba(233,196,106,0.1)!important;border-color:rgba(233,196,106,0.3)!important}
+        .warn h3{color:#e9c46a!important}
+        .warn li::before{content:'?';color:#e9c46a}
+        .field-group{margin:14px 0}
+        .field-group label{display:block;color:#f0ece2;font-size:15px;font-weight:600;margin-bottom:6px}
+        .field-group label small{color:rgba(255,255,255,0.6);font-size:13px;font-weight:400}
+        .field-input{width:100%;max-width:300px;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.25);color:#f0ece2;font-size:15px;font-family:inherit}
+        .field-input:focus{outline:none;border-color:rgba(233,196,106,0.5)}
+        .field-input::placeholder{color:rgba(255,255,255,0.5)}
+        .field-textarea{width:100%;min-height:80px;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.25);color:#f0ece2;font-size:15px;font-family:inherit;resize:vertical}
+        .field-textarea:focus{outline:none;border-color:rgba(233,196,106,0.5)}
+        .upload-area{margin:14px 0;padding:16px;background:rgba(0,0,0,0.3);border:2px dashed rgba(233,196,106,0.3);border-radius:10px;text-align:center;cursor:pointer;transition:border-color .2s}
+        .upload-area:hover{border-color:rgba(233,196,106,0.6)}
+        .upload-area input{display:none}
+        .upload-area span{color:#e9c46a;font-size:15px;font-weight:600}
+        .upload-area small{color:rgba(255,255,255,0.5);font-size:13px;display:block;margin-top:4px}
+        .upload-preview{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+        .upload-thumb{width:80px;height:80px;border-radius:8px;border:1px solid rgba(233,196,106,0.3);object-fit:cover;cursor:pointer}
+        .upload-pdf{width:80px;height:80px;border-radius:8px;border:1px solid rgba(233,196,106,0.3);background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;color:#e9c46a;font-size:12px;font-weight:700}
+        .cl{list-style:none;padding:0;margin:0}
+        .cl li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:15px;color:rgba(255,255,255,0.9);display:flex;align-items:center;gap:10px}
+        .cl li:last-child{border-bottom:none}
+        .chk{width:22px;height:22px;border-radius:6px;border:2px solid rgba(27,153,139,0.5);background:rgba(0,0,0,0.35);cursor:pointer;display:flex;align-items:center;justify-content:center;color:transparent;font-size:13px;transition:all .2s;flex-shrink:0}
+        .chk.checked{background:rgba(27,153,139,0.25);color:#2dd4bf;border-color:#2dd4bf}
+        .chk:hover{border-color:#2dd4bf}
+        .milestone{display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(233,196,106,0.08);border:2px solid rgba(233,196,106,0.3);border-radius:10px;margin:14px 0}
+        .milestone-icon{font-size:22px;flex-shrink:0}
+        .milestone-text{font-size:15px;color:rgba(255,255,255,0.9);line-height:1.5}
+        .milestone-text strong{color:#e9c46a}
+        .progress-bar{height:24px;background:rgba(0,0,0,0.4);border-radius:12px;overflow:hidden;margin:10px 0}
+        .progress-fill{height:100%;background:linear-gradient(90deg,#1b998b,#2dd4bf);border-radius:12px;transition:width .3s;display:flex;align-items:center;justify-content:center;color:#0d1b2a;font-size:13px;font-weight:700;min-width:30px}
+        .research-links{margin-top:14px;padding:14px;background:rgba(0,0,0,0.25);border-radius:8px;border:1px solid rgba(255,255,255,0.08)}
+        .research-links h4{color:rgba(255,255,255,0.7);font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.5px}
+        .research-links a{display:block;color:#2dd4bf;font-size:14px;text-decoration:none;padding:4px 0;transition:color .2s}
+        .research-links a:hover{color:#e9c46a}
+        @media(max-width:700px){.road-wrap{padding:16px 8px 40px}.guide{padding:20px}.section{padding:16px}.field-input,.field-textarea{max-width:100%}}
+
+.diary-card{background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px;text-align:center}
+.diary-card-label{color:#f0ece2;font-size:13px;font-weight:600;margin-bottom:6px}
+.diary-num{padding:6px 10px;border-radius:6px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);color:#2dd4bf;font-size:16px;font-weight:700;font-family:inherit;text-align:center;max-width:80px}
+.diary-unit{color:rgba(255,255,255,0.5);font-size:13px;margin-left:2px}
+.diary-card-wide{background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px 18px}
+.diary-input{padding:8px 12px;border-radius:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.25);color:#f0ece2;font-size:15px;font-family:inherit;max-width:120px}
+        #labTable td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.06)}
+#labTable tr:hover{background:rgba(255,255,255,0.03)}
+#labTable .lab-name{color:#f0ece2;font-weight:500;white-space:nowrap}
+#labTable .lab-group{color:#e9c46a;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;padding:12px 12px 6px!important;border-bottom:1px solid rgba(233,196,106,0.15)!important}
+#labTable .lab-input{width:80px;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);color:#f0ece2;font-size:14px;font-family:inherit;text-align:center}
+#labTable .lab-input:focus{outline:none;border-color:rgba(233,196,106,0.5)}
+#labTable .lab-norm{color:rgba(255,255,255,0.45);font-size:12px;text-align:center;white-space:nowrap}
+#labTable .lab-unit{color:rgba(255,255,255,0.35);font-size:11px;margin-left:2px}
+.lab-ok{color:#2dd4bf;font-size:16px;text-align:center}
+.lab-warn{color:#e9c46a;font-size:16px;text-align:center}
+.lab-bad{color:#e76f51;font-size:16px;text-align:center}
+.lab-trend-up{color:#2dd4bf}
+.lab-trend-down{color:#e76f51}
+.lab-trend-same{color:rgba(255,255,255,0.3)}
+@media(max-width:600px){#scalesGrid{grid-template-columns:1fr!important}#nutritionGrid{grid-template-columns:1fr 1fr!important}#labTable{font-size:12px}#labTable .lab-input{width:60px}}
+    </style>
+</head>
+<body>
+    <div id="nav"></div>
+    <div class="road-wrap" id="roadContent">
+        <a href="me.php" style="display:inline-flex;align-items:center;gap:6px;color:#e9c46a;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:20px;padding:8px 16px;background:rgba(0,0,0,0.4);border:1px solid rgba(233,196,106,0.4);border-radius:8px">< Личный кабинет</a>
+
+        <div class="road-hero">
+            <h1>Дорожная карта восстановления</h1>
+            <div class="road-subtitle">Флагман RenovaVia</div>
+            <p>8 методичек, чек-листы, дневник анализов — ваш практический маршрут. Что делать сегодня, завтра, через месяц. Как понять, что вы двигаетесь вперёд.</p>
+        </div>
+
+        <div class="road-toc">
+            <h2>Методички</h2>
+            <div class="road-toc-grid" id="tocGrid"></div>
+        </div>
+
+        <div id="guidesContainer"></div>
+        <div id="guideView" style="display:none"></div>
+
+        <div class="road-toc" style="margin-top:32px" id="diarySection">
+            <h2>?? Дневник восстановления</h2>
+            <p style="color:rgba(255,255,255,0.7);font-size:14px;margin:0 0 12px">Данные за сегодня — сохраняются на сервере <span id="diarySyncStatus" style="font-size:13px;color:rgba(255,255,255,0.5)">?? Загрузка...</span> <a href="/auth.php?action=diary-export" style="display:inline-flex;align-items:center;gap:4px;color:#e9c46a;font-size:13px;font-weight:600;text-decoration:none;padding:4px 12px;background:rgba(0,0,0,0.4);border:1px solid rgba(233,196,106,0.4);border-radius:6px;margin-left:8px">?? Скачать CSV (90 дней)</a></p>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+                <label style="color:#f0ece2;font-size:15px;font-weight:600">Дата:</label>
+                <input type="date" id="diaryDate" style="padding:8px 12px;border-radius:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.25);color:#f0ece2;font-size:15px;font-family:inherit">
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:0 0 12px">?? Шкалы самочувствия</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" id="scalesGrid"></div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Питание</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px" id="nutritionGrid">
+                <div class="diary-card"><div class="diary-card-label">Белки</div><input type="number" id="diary_protein" min="0" max="300" placeholder="0" class="diary-num"> <span class="diary-unit">г</span></div>
+                <div class="diary-card"><div class="diary-card-label">Жиры</div><input type="number" id="diary_fat" min="0" max="200" placeholder="0" class="diary-num"> <span class="diary-unit">г</span></div>
+                <div class="diary-card"><div class="diary-card-label">Углеводы</div><input type="number" id="diary_carbs" min="0" max="500" placeholder="0" class="diary-num"> <span class="diary-unit">г</span></div>
+                <div class="diary-card"><div class="diary-card-label">Калории</div><input type="number" id="diary_calories" min="0" max="5000" placeholder="0" class="diary-num"> <span class="diary-unit">ккал</span></div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Вода</h3>
+            <div class="diary-card-wide">
+                <span style="color:#f0ece2;font-weight:600">Стаканов воды сегодня:</span>
+                <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+                    <button onclick="diaryWater(-1)" style="width:36px;height:36px;border-radius:8px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#f0ece2;font-size:18px;cursor:pointer">&#8722;</button>
+                    <span id="diary_water" style="font-size:28px;font-weight:700;color:#2dd4bf;min-width:30px;text-align:center">0</span>
+                    <button onclick="diaryWater(1)" style="width:36px;height:36px;border-radius:8px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#f0ece2;font-size:18px;cursor:pointer">+</button>
+                </div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Курение</h3>
+            <div class="diary-card-wide">
+                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                    <label style="display:flex;align-items:center;gap:8px;color:#f0ece2;font-size:15px;cursor:pointer"><input type="checkbox" id="diary_smoked" style="accent-color:#e76f51;width:18px;height:18px"> Курил сегодня</label>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <span style="color:rgba(255,255,255,0.7);font-size:14px">Сигарет:</span>
+                        <input type="number" id="diary_cigs" min="0" max="60" value="0" class="diary-num" style="width:60px">
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Алкоголь</h3>
+            <div class="diary-card-wide">
+                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                    <label style="display:flex;align-items:center;gap:8px;color:#f0ece2;font-size:15px;cursor:pointer"><input type="checkbox" id="diary_alcohol" style="accent-color:#e76f51;width:18px;height:18px"> Пил алкоголь</label>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <span style="color:rgba(255,255,255,0.7);font-size:14px">Порций:</span>
+                        <input type="number" id="diary_drinks" min="0" max="20" value="0" class="diary-num" style="width:60px">
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Приём лекарств</h3>
+            <div class="diary-card-wide">
+                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                    <label style="display:flex;align-items:center;gap:8px;color:#f0ece2;font-size:15px;cursor:pointer"><input type="checkbox" id="diary_meds_morning" style="accent-color:#2dd4bf;width:18px;height:18px"> Утренние</label>
+                    <label style="display:flex;align-items:center;gap:8px;color:#f0ece2;font-size:15px;cursor:pointer"><input type="checkbox" id="diary_meds_day" style="accent-color:#2dd4bf;width:18px;height:18px"> Дневные</label>
+                    <label style="display:flex;align-items:center;gap:8px;color:#f0ece2;font-size:15px;cursor:pointer"><input type="checkbox" id="diary_meds_evening" style="accent-color:#2dd4bf;width:18px;height:18px"> Вечерние</label>
+                </div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Физическая активность</h3>
+            <div class="diary-card-wide">
+                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px">
+                    <label style="display:flex;align-items:center;gap:8px;color:#f0ece2;font-size:15px;cursor:pointer"><input type="checkbox" id="diary_exercise_done" style="accent-color:#2dd4bf;width:18px;height:18px"> Занимался</label>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px">
+                    <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Упражнения (мин)</span><input type="number" id="diary_exercise_min" min="0" max="300" value="0" class="diary-num" style="width:80px"></div>
+                    <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Прогулка (мин)</span><input type="number" id="diary_walk_min" min="0" max="300" value="0" class="diary-num" style="width:80px"></div>
+                    <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Шаги</span><input type="number" id="diary_steps" min="0" max="50000" value="0" class="diary-num" style="width:80px"></div>
+                    <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Расстояние (км)</span><input type="number" id="diary_km" min="0" max="50" step="0.1" value="0" class="diary-num" style="width:80px"></div>
+                </div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Давление и пульс</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:500px">
+                <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Утро (сист/диаст)</span><input type="text" id="diary_bp_morning" placeholder="120/80" class="diary-input"></div>
+                <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Пульс утром</span><input type="number" id="diary_pulse_morning" min="40" max="200" placeholder="72" class="diary-num" style="width:80px"></div>
+                <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Вечер (сист/диаст)</span><input type="text" id="diary_bp_evening" placeholder="130/85" class="diary-input"></div>
+                <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Пульс вечером</span><input type="number" id="diary_pulse_evening" min="40" max="200" placeholder="68" class="diary-num" style="width:80px"></div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Сон</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:300px">
+                <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Часов сна</span><input type="number" id="diary_sleep_hours" min="0" max="24" step="0.5" value="7" class="diary-num" style="width:80px"></div>
+                <div><span style="color:rgba(255,255,255,0.7);font-size:13px">Качество (1-10)</span><input type="number" id="diary_sleep_quality" min="1" max="10" value="5" class="diary-num" style="width:80px"></div>
+            </div>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Заметки дня</h3>
+            <textarea id="diary_notes" class="field-textarea" placeholder="Что сегодня получилось, что не получилось, цель на завтра..." style="max-width:100%"></textarea>
+
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Анализы</h3>
+            <p style="color:rgba(255,255,255,0.6);font-size:13px;margin:0 0 12px">Вносите результаты анализов. Система оценит отклонения от нормы и покажет тренд.</p>
+            <div style="overflow-x:auto">
+            <table id="labTable" style="width:100%;border-collapse:separate;border-spacing:0;font-size:14px">
+                <thead>
+                    <tr style="background:rgba(0,0,0,0.4)">
+                        <th style="text-align:left;padding:10px 12px;color:#e9c46a;font-weight:600;border-bottom:2px solid rgba(233,196,106,0.3);white-space:nowrap">Показатель</th>
+                        <th style="text-align:center;padding:10px 8px;color:#e9c46a;font-weight:600;border-bottom:2px solid rgba(233,196,106,0.3);min-width:80px">Значение</th>
+                        <th style="text-align:center;padding:10px 8px;color:#e9c46a;font-weight:600;border-bottom:2px solid rgba(233,196,106,0.3);white-space:nowrap">Норма</th>
+                        <th style="text-align:center;padding:10px 8px;color:#e9c46a;font-weight:600;border-bottom:2px solid rgba(233,196,106,0.3);min-width:50px">Статус</th>
+                        <th style="text-align:center;padding:10px 8px;color:#e9c46a;font-weight:600;border-bottom:2px solid rgba(233,196,106,0.3);min-width:50px">Тренд</th>
+                    </tr>
+                </thead>
+                <tbody id="labBody"></tbody>
+            </table>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                <button onclick="labPrevDate()" style="padding:6px 14px;border-radius:6px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#f0ece2;font-size:13px;cursor:pointer">< Пред. сдача</button>
+                <button onclick="labNextDate()" style="padding:6px 14px;border-radius:6px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#f0ece2;font-size:13px;cursor:pointer">След. сдача ></button>
+                <span id="labDateLabel" style="color:rgba(255,255,255,0.5);font-size:13px;display:flex;align-items:center"></span>
+            </div>
+            <h3 style="color:#e9c46a;font-size:16px;margin:24px 0 12px">?? Динамика за 30 дней</h3>
+            <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;height:220px;position:relative" id="wellbeingChart">
+                <canvas id="wbCanvas" style="width:100%;height:100%"></canvas>
+                <p style="color:rgba(255,255,255,0.4);text-align:center;margin:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)" id="wbEmpty">Заполняйте дневник — график появится</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script>
+    var GUIDES = [
+        {
+            num: 8,
+            emoji: '',
+            title: 'Флагман RenovaVia',
+            subtitle: 'Дорожная карта восстановления после инсульта — главная книга проекта',
+            sections: [
+                {
+                    title: 'Что произошло',
+                    html: '<p>Запишите всё, что знаете о своём инсульте. Это поможет врачу, родственникам и вам самому — потом будете перечитывать и видеть, как далеко ушли.</p><div class="field-group"><label>Дата инсульта</label><input class="field-input" type="date" data-guide="8" data-field="stroke_date" style="max-width:200px"></div><div class="field-group"><label>Тип инсульта</label><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="stroke_type" data-guide="8" data-field="stroke_type" value="ischemic" style="accent-color:#2dd4bf"> Ишемический (закупорка)</label><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="stroke_type" data-guide="8" data-field="stroke_type" value="hemorrhagic" style="accent-color:#2dd4bf"> Геморрагический (разрыв)</label><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="stroke_type" data-guide="8" data-field="stroke_type" value="unknown" style="accent-color:#2dd4bf"> Не знаю</label></div></div><div class="field-group"><label>Какой участок мозга пострадал</label><input class="field-input" data-guide="8" data-field="brain_area" placeholder="Левое полушарие / правое / ствол / мозжечок"></div><div class="field-group"><label>Как быстро попал в больницу</label><input class="field-input" data-guide="8" data-field="hospital_time" placeholder="Через 2 часа / через сутки"></div><div class="field-group"><label>Сколько дней в больнице</label><input class="field-input" data-guide="8" data-field="hospital_days" placeholder="14 дней" style="max-width:120px"></div><div class="field-group"><label>Что помню о первых часах</label><textarea class="field-textarea" data-guide="8" data-field="first_hours" placeholder="Что чувствовал, кто рядом был, как понял что что-то не так..."></textarea></div><div class="field-group"><label>Что потеряно (на момент инсульта)</label><textarea class="field-textarea" data-guide="8" data-field="what_lost" placeholder="Речь / движение руки / ходьба / зрение / память..."></textarea></div><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="8" data-field="upload_discharge"><span>?? Выписка из больницы</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_discharge"></div></div>'
+                },
+                {
+                    title: 'Первые 30 дней',
+                    html: '<p>Первый месяц — самый трудный и самый важный. Мозг максимально пластичен. Каждое усилие — инвестиция в будущее.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Главное в первый месяц:</strong> начать двигаться, начать заниматься, установить режим. Не «идеально» — а «начать».</span></div><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Что я мог в конце первого месяца</h4><div class="field-group"><label>Движение</label><textarea class="field-textarea" data-guide="8" data-field="m1_motion" placeholder="Сидел без поддержки / стоял с опорой / делал 5 шагов / пока лёжа..."></textarea></div><div class="field-group"><label>Речь</label><textarea class="field-textarea" data-guide="8" data-field="m1_speech" placeholder="Молчал / отдельные слова / короткие фразы / нормально говорил..."></textarea></div><div class="field-group"><label>Самообслуживание</label><textarea class="field-textarea" data-guide="8" data-field="m1_selfcare" placeholder="Нужна помощь во всём / сам ел / сам одевался / сам ходил в туалет..."></textarea></div><div class="field-group"><label>Эмоции и настроение</label><textarea class="field-textarea" data-guide="8" data-field="m1_emotions" placeholder="Плакал каждый день / злился / был в шоке / принимал ситуацию..."></textarea></div><ul class="cl" id="cl_month1"></ul><div class="field-group"><label>Самое трудное в первый месяц</label><textarea class="field-textarea" data-guide="8" data-field="m1_hardest" placeholder="Бессонница / боль / бессилие / страх / зависимость от других..."></textarea></div><div class="field-group"><label>Самая большая победа первого месяца</label><textarea class="field-textarea" data-guide="8" data-field="m1_victory" placeholder="Первый шаг / первое слово / сам выпил воду / продержался без слёз..."></textarea></div>'
+                },
+                {
+                    title: 'Первые 3 месяца',
+                    html: '<p>Три месяца — рубеж. Мозг перестроил первые маршруты. Виден реальный прогресс — даже если кажется медленным.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>К 3 месяцам:</strong> большинство пациентов ходят (хотя бы с опорой), говорят (хотя бы фразами), обслуживают себя базово.</span></div><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Мой прогресс к 3 месяцам</h4><div class="field-group"><label>Ходьба</label><input class="field-input" data-guide="8" data-field="m3_walk" placeholder="Не хожу / с ходунками / с тростью / без опоры 10м / гуляю на улице"></div><div class="field-group"><label>Рука (поражённая сторона)</label><input class="field-input" data-guide="8" data-field="m3_arm" placeholder="Не двигается / сжимаю мячик / поднимаю до плеча / ем ложкой / застёгиваю пуговицы"></div><div class="field-group"><label>Речь</label><input class="field-input" data-guide="8" data-field="m3_speech" placeholder="Молчу / слова / фразы / говорю, но невнятно / почти нормально"></div><div class="field-group"><label>Бытовая самостоятельность</label><input class="field-input" data-guide="8" data-field="m3_selfcare" placeholder="Полная зависимость / частично сам / сам, но медленно / почти как до инсульта"></div><ul class="cl" id="cl_month3"></ul><div class="field-group"><label>Как изменилось настроение к 3 месяцам</label><textarea class="field-textarea" data-guide="8" data-field="m3_mood" placeholder="Стало лучше / всё ещё тяжело / появились планы / принял ситуацию..."></textarea></div><div class="field-group"><label>Главная победа трёх месяцев</label><textarea class="field-textarea" data-guide="8" data-field="m3_victory" placeholder=""></textarea></div>'
+                },
+                {
+                    title: 'Первые 6 месяцев',
+                    html: '<p>Полгода — середина пути. Основные функции восстановлены, но тонкости ещё формируются. Мелкая моторика, точность движений, беглая речь — это работа второго полугодия.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>К 6 месяцам:</strong> вы уже не «пациент в кровати». Вы — человек, который восстанавливается. Это принципиально другая позиция.</span></div><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Мой статус к 6 месяцам</h4><div class="field-group"><label>Что вернулось</label><textarea class="field-textarea" data-guide="8" data-field="m6_returned" placeholder="Хожу без трости / говорю / работаю рукой / вернулся к работе / вожу машину..."></textarea></div><div class="field-group"><label>Что ещё не получается</label><textarea class="field-textarea" data-guide="8" data-field="m6_struggling" placeholder="Мелкая моторика / быстрая речь / усталость / память..."></textarea></div><div class="field-group"><label>Уровень энергии (1-10)</label><input class="field-input" data-guide="8" data-field="m6_energy" placeholder="6" style="max-width:80px"></div><div class="field-group"><label>Вышел ли на улицу самостоятельно</label><div style="display:flex;gap:12px"><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="m6_outdoor" data-guide="8" data-field="m6_outdoor" value="yes" style="accent-color:#2dd4bf"> Да</label><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="m6_outdoor" data-guide="8" data-field="m6_outdoor" value="with_help" style="accent-color:#2dd4bf"> С сопровождающим</label><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="m6_outdoor" data-guide="8" data-field="m6_outdoor" value="no" style="accent-color:#2dd4bf"> Нет</label></div></div><ul class="cl" id="cl_month6"></ul><div class="field-group"><label>Главная победа шести месяцев</label><textarea class="field-textarea" data-guide="8" data-field="m6_victory" placeholder=""></textarea></div>'
+                },
+                {
+                    title: 'Первый год',
+                    html: '<p>Год — это итоговый рубеж. Вы не тот, кем были до инсульта — и это нормально. Вы — новый человек, который прошёл через испытание и вышел сильнее.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Год спустя:</strong> большинство функций восстановлено или компенсировано. Вы живёте — не лечитесь, а живёте. Пусть по-другому, но живёте.</span></div><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Итоги первого года</h4><div class="field-group"><label>Что полностью восстановилось</label><textarea class="field-textarea" data-guide="8" data-field="y1_recovered" placeholder="Ходьба / речь / работа / вождение / хобби..."></textarea></div><div class="field-group"><label>Что осталось как ограничения</label><textarea class="field-textarea" data-guide="8" data-field="y1_limits" placeholder="Устаю быстрее / рука не на 100% / иногда забываю слова..."></textarea></div><div class="field-group"><label>Вернулся ли к работе</label><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="y1_work" data-guide="8" data-field="y1_work" value="same" style="accent-color:#2dd4bf"> На ту же работу</label><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="y1_work" data-guide="8" data-field="y1_work" value="new" style="accent-color:#2dd4bf"> На новую работу</label><label style="color:#f0ece2;font-size:15px;display:flex;align-items:center;gap:6px"><input type="radio" name="y1_work" data-guide="8" data-field="y1_work" value="no" style="accent-color:#2dd4bf"> Не работаю</label></div></div><div class="field-group"><label>Новые привычки, которые появились после инсульта</label><textarea class="field-textarea" data-guide="8" data-field="y1_habits" placeholder="Каждый день гуляю / замеряю давление / делаю упражнения / правильно питаюсь..."></textarea></div><div class="field-group"><label>Что я теперь ценю (чего не ценил до инсульта)</label><textarea class="field-textarea" data-guide="8" data-field="y1_appreciate" placeholder="Здоровье / каждый шаг / способность говорить / семья / время..."></textarea></div><ul class="cl" id="cl_year1"></ul>'
+                },
+                {
+                    title: 'Дневники контроля',
+                    html: '<p>Записывайте ключевые моменты. Через год перечитаете — удивитесь, как далеко ушли.</p><div class="field-group"><label>Дата записи</label><input class="field-input" type="date" data-guide="8" data-field="log_date" style="max-width:200px"></div><div class="field-group"><label>Что сегодня получилось</label><textarea class="field-textarea" data-guide="8" data-field="log_good" placeholder=""></textarea></div><div class="field-group"><label>Что не получилось</label><textarea class="field-textarea" data-guide="8" data-field="log_bad" placeholder=""></textarea></div><div class="field-group"><label>Цель на следующую неделю</label><textarea class="field-textarea" data-guide="8" data-field="log_goal" placeholder=""></textarea></div><div style="margin-top:16px"><a href="diary.html" style="display:inline-block;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;background:rgba(0,0,0,0.4);border:1px solid rgba(233,196,106,0.4);border-radius:8px">?? Полный дневник восстановления ></a></div>'
+                },
+                {
+                    title: 'Повторный инсульт',
+                    html: '<p>Риск повторного инсульта — 25-30% в течение 5 лет. Каждый контролируемый фактор снижает вероятность.</p><div class="milestone"><span class="milestone-icon">???</span><span class="milestone-text"><strong>Главное:</strong> давление, холестерин, курение — вы можете на них влиять.</span></div><p><strong>5 факторов повторного инсульта:</strong></p><ul><li><strong>Неконтролируемое давление</strong> — причина №1</li><li><strong>Холестерин</strong> — бляшки в сосудах</li><li><strong>Сахарный диабет</strong> — повреждает сосуды</li><li><strong>Курение</strong> — спазм и повреждение стенок</li><li><strong>Малоподвижность</strong> — замедляет восстановление</li></ul><p><strong>Правило УДАР — вызывайте 103:</strong></p><ul><li><strong>У</strong>лыбка — лицо перекошено?</li><li><strong>Д</strong>вижение — рука/нога не поднимается?</li><li><strong>А</strong>ртикуляция — речь невнятная?</li><li><strong>Р</strong>ешение — вызывайте скорую, время = мозг</li></ul><div class="field-group"><label>Мои контролируемые факторы</label><textarea class="field-textarea" data-guide="8" data-field="controlled_risks" placeholder="Давление — замеряю 2 раза в день&#10;Не курю&#10;Лекарства по расписанию..."></textarea></div><a href="javascript:void(0)" onclick="openGuide(2)" style="display:inline-block;margin-top:10px;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none">?? Полная методичка о предотвращении повторного инсульта ></a>'
+                },
+                {
+                    title: 'Родственники',
+                    html: '<p>Родственники — главная опора восстановления. Но их состояние напрямую влияет на пациента.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Правило:</strong> помогайте, но не заменяйте. Пациент делает сам — вы рядом.</span></div><p><strong>Что важно знать:</strong></p><ul><li>Депрессия после инсульта — не слабость, а симптом повреждения мозга</li><li>Не делайте всё за пациента — он должен пытаться сам</li><li>Хвалите за любое усилие, даже минимальное</li><li>Ваше выгорание = хуже для пациента — берегите себя</li><li>Говорите «мы справимся», а не «ты должен»</li></ul><div class="field-group"><label>Кто мой основной помощник</label><input class="field-input" data-guide="8" data-field="helper_name" placeholder="Жена / Сын / Мама / Реабилитолог"></div><div class="field-group"><label>Телефон помощника</label><input class="field-input" data-guide="8" data-field="helper_phone" placeholder="+7 (___) ___-__-__"></div><a href="javascript:void(0)" onclick="openGuide(3)" style="display:inline-block;margin-top:10px;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none">?? Полное руководство для родственников ></a>'
+                },
+                {
+                    title: 'Чек-листы',
+                    html: '<p>Отмечайте выполненное. Каждая галочка — шаг вперёд.</p><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Безопасность дома</h4><ul class="cl" id="cl_safety8"></ul><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Контроль рисков</h4><ul class="cl" id="cl_risks8"></ul><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Контроль лекарств</h4><ul class="cl" id="cl_control8"></ul>'
+                },
+                {
+                    title: 'Полезные ресурсы',
+                    html: '<div class="research-links"><h4>Организации</h4><a href="https://www.world-stroke.org" target="_blank" rel="noopener">World Stroke Organization</a><a href="https://www.stroke.org" target="_blank" rel="noopener">American Stroke Association</a><a href="https://www.stroke.org.uk" target="_blank" rel="noopener">Stroke Association UK</a></div><div class="research-links" style="margin-top:10px"><h4>Научные источники</h4><a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD001920.pub3/full" target="_blank" rel="noopener">Cochrane — реабилитация после инсульта</a><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9738261/" target="_blank" rel="noopener">NIH — депрессия после инсульта (2022)</a><a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1200303" target="_blank" rel="noopener">NEJM — PREDIMED: диета и сосудистый риск</a></div><div class="research-links" style="margin-top:10px"><h4>Инструменты RenovaVia</h4><a href="diary.html">?? Дневник восстановления</a><a href="me.php">?? Личный кабинет</a></div>'
+                }
+            ]
+        },
+        {
+            num: 1,
+            emoji: '??',
+            title: 'Жизнь после инсульта: первые 90 дней',
+            subtitle: 'Что делать каждый день после выписки',
+            sections: [
+                {
+                    title: 'Что происходит с организмом после инсульта',
+                    html: '<p>Инсульт — это когда часть мозга внезапно остаётся без кислорода. Клетки начинают гибнуть за минуты. Чем быстрее вы в больнице — тем больше мозга удаётся спасти.</p><p><strong>Два типа инсульта:</strong> ишемический (закупорка сосуда — 85% случаев) и геморрагический (разрыв сосуда — 15%). Лечение разное, но путь восстановления похож.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Ключевой факт:</strong> мозг способен перестраиваться. Здоровые участки берут на себя функции повреждённых. Это называется нейропластичность — и она работает лучше всего в первые 90 дней.</span></div>'
+                },
+                {
+                    title: 'Первые дни дома',
+                    html: '<p>Выписка из больницы — радость и страх одновременно. Дома нет врачей рядом, но есть привычная обстановка. Вот что нужно сделать в первый день:</p><ul><li>Попросите родственника позвать реабилитолога — чем раньше, тем лучше</li><li>Составьте список лекарств — название, доза, время приёма</li><li>Установите чат-бот RenovaVia — ежедневные упражнения и напоминания</li><li>Начните дневник восстановления — записывайте каждый день</li></ul><div class="field-group"><label>Мои лекарства (название — доза — время)</label><textarea class="field-textarea" data-guide="1" data-field="medicines" placeholder="Аспирин 100мг — утром после еды&#10;Лизиноприл 10мг — утром&#10;..."></textarea></div>'
+                },
+                {
+                    title: 'Как организовать безопасное пространство',
+                    html: '<p>Большинство падений и травм происходит дома в первые недели. Подготовьте квартиру до возвращения пациента.</p><ul class="cl" id="cl_safety"></ul>'
+                },
+                {
+                    title: 'Режим дня',
+                    html: '<p>Режим — это не тюрьма, это каркас восстановления. Мозг любит предсказуемость. Одинаковые действия в одно время снижают тревогу и улучшают сон.</p><div class="field-group"><label>Мой режим дня</label><div style="display:grid;grid-template-columns:100px 1fr;gap:6px 10px;max-width:400px"><span style="color:rgba(255,255,255,0.7);font-size:14px">Подъём</span><input class="field-input" data-guide="1" data-field="wakeup" placeholder="7:00"><span style="color:rgba(255,255,255,0.7);font-size:14px">Упражнения</span><input class="field-input" data-guide="1" data-field="ex_time" placeholder="7:30-8:00"><span style="color:rgba(255,255,255,0.7);font-size:14px">Лекарства</span><input class="field-input" data-guide="1" data-field="med_time" placeholder="8:00"><span style="color:rgba(255,255,255,0.7);font-size:14px">Обед</span><input class="field-input" data-guide="1" data-field="lunch" placeholder="13:00"><span style="color:rgba(255,255,255,0.7);font-size:14px">Сон</span><input class="field-input" data-guide="1" data-field="sleep_time" placeholder="22:00"></div></div>'
+                },
+                {
+                    title: 'Давление и дневник наблюдения',
+                    html: '<p>Контроль давления — главная защита от повторного инсульта. Замеряйте утром и вечером, сидя, после 5 минут покоя. Записывайте в дневник.</p><p><strong>Норма:</strong> ниже 140/90. Если выше — не меняйте дозу самостоятельно, звоните врачу.</p><div class="field-group"><label>Утреннее давление <small>замер после пробуждения, до лекарств</small></label><div style="display:flex;gap:8px"><input class="field-input" data-guide="1" data-field="bp_morning" placeholder="120/80" style="max-width:120px"><input class="field-input" data-guide="1" data-field="bp_morning_pulse" placeholder="Пульс 72" style="max-width:120px"></div></div><div class="field-group"><label>Вечернее давление <small>перед сном</small></label><div style="display:flex;gap:8px"><input class="field-input" data-guide="1" data-field="bp_evening" placeholder="130/85" style="max-width:120px"><input class="field-input" data-guide="1" data-field="bp_evening_pulse" placeholder="Пульс 68" style="max-width:120px"></div></div><a href="diary.html" style="display:inline-block;margin-top:10px;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none">?? Открыть дневник восстановления ></a>'
+                },
+                {
+                    title: 'Когда срочно обращаться к врачу',
+                    html: '<div class="section warn"><h3>Правило УДАР — вызывайте 103</h3><ul><li><strong>У</strong>лыбка — лицо перекошено?</li><li><strong>Д</strong>вижение — рука/нога не поднимается?</li><li><strong>А</strong>ртикуляция — речь невнятная?</li><li><strong>Р</strong>ешение — вызывайте скорую, время = мозг</li></ul></div><p>Также срочно к врачу если:</p><ul><li>Давление выше 180/100 и не снижается после лекарства</li><li>Сильная головная боль, которой раньше не было</li><li>Нарастающая слабость в руке или ноге</li><li>Затруднённое глотание, попёрхивание при еде</li><li>Боль в груди, одышка</li></ul><div class="field-group"><label>Телефон моего врача</label><input class="field-input" data-guide="1" data-field="doctor_phone" placeholder="+7 (___) ___-__-__"></div>'
+                },
+                {
+                    title: 'Частые ошибки семьи',
+                    html: '<p>Родственники хотят помочь, но иногда делают хуже. Вот самые частые ошибки:</p><ul><li><strong>Делают всё за пациента</strong> — он должен пытаться сам, даже если медленно</li><li><strong>Критикуют за ошибки</strong> — каждое усилие заслуживает поддержки</li><li><strong>Не дают отдыхать</strong> — мозг восстанавливается во сне</li><li><strong>Сравнивают с другими</strong> — каждый путь уникальный</li><li><strong>Игнорируют депрессию</strong> — это болезнь, а не слабость характера</li><li><strong>Пропускают лекарства</strong> — «я себя хорошо чувствую» ? можно не пить</li><li><strong>Не ведут записи</strong> — без дневника не видно прогресса</li></ul><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Правило:</strong> помогайте, но не заменяйте. Пациент делает сам — вы рядом.</span></div>'
+                },
+                {
+                    title: 'План восстановления на 90 дней',
+                    html: '<p>90 дней — три фазы восстановления. Каждая со своими задачами.</p><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Фаза 1: Дни 1-30 — Адаптация</h4><ul><li>Пассивные движения > активные</li><li>Сесть без поддержки</li><li>Встать с опорой</li><li>Начать глотать нормально</li><li>Установить режим дня</li></ul><div class="progress-bar"><div class="progress-fill" id="prog1" style="width:0%">0%</div></div><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Фаза 2: Дни 31-60 — Наращивание</h4><ul><li>Ходьба с опорой > без опоры</li><li>Бытовые действия: одеться, поесть, умыться</li><li>Упражнения 3 раза в день по 15-20 минут</li><li>Общение: фразы, ответы на вопросы</li></ul><div class="progress-bar"><div class="progress-fill" id="prog2" style="width:0%">0%</div></div><h4 style="color:#e9c46a;margin:16px 0 8px;font-size:16px">Фаза 3: Дни 61-90 — Закрепление</h4><ul><li>Ходьба по улице</li><li>Мелкая моторика: пуговицы, застёжки</li><li>Выход на улицу с сопровождающим</li><li>Конкретная цель: «дойти до магазина»</li></ul><div class="progress-bar"><div class="progress-fill" id="prog3" style="width:0%">0%</div></div><ul class="cl" id="cl_90days"></ul>'
+                },
+                {
+                    title: 'Чек-лист контроля',
+                    html: '<p>Отмечайте выполненное. Каждая галочка — шаг вперёд.</p><ul class="cl" id="cl_control"></ul>'
+                },
+                {
+                    title: 'Результаты обследований',
+                    html: '<p>Загрузите фото или PDF результатов — врач сможет посмотреть на следующем приёме. Хранятся в вашем браузере.</p><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="1" data-field="upload_mri"><span>?? МРТ / КТ головного мозга</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_mri"></div></div><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="1" data-field="upload_blood"><span>?? Общий анализ крови</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_blood"></div></div><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="1" data-field="upload_lipid"><span>?? Липидограмма (холестерин)</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_lipid"></div></div><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="1" data-field="upload_coag"><span>?? Коагулограмма (свёртываемость)</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_coag"></div></div><div class="field-group"><label>Дата следующего обследования</label><input class="field-input" type="date" data-guide="1" data-field="next_checkup" style="max-width:200px"></div>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://www.world-stroke.org" target="_blank" rel="noopener">World Stroke Organization — глобальные рекомендации по реабилитации</a><a href="https://www.world-stroke.org/publications-and-resources/resources/roadmap-to-delivering-quality-stroke-care-resource/" target="_blank" rel="noopener">WSO Roadmap to Delivering Quality Stroke Care</a><a href="https://www.world-stroke.org/publications-and-resources/resources/global-stroke-fact-sheet/" target="_blank" rel="noopener">Global Stroke Fact Sheet — статистика и факты</a></div>'
+                }
+            ]
+        },
+        {
+            num: 2,
+            emoji: '???',
+            title: 'Как избежать повторный инсульт',
+            subtitle: 'Контроль рисков и факторов',
+            sections: [
+                {
+                    title: 'Почему случаются повторные инсульты',
+                    html: '<p>После первого инсульта риск повторного — 25-30% в течение 5 лет. Это не приговор, а повод контролировать факторы риска. Каждый контролируемый фактор снижает вероятность повторного инсульта.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Факт:</strong> контроль давления снижает риск повторного инсульта на 35-40%. Отказ от курения — ещё на 30%. Вместе — более чем вдвое.</span></div><p>5 главных факторов повторного инсульта:</p><ul><li><strong>Неконтролируемое давление</strong> — причина №1</li><li><strong>Холестерин</strong> — бляшки в сосудах</li><li><strong>Сахарный диабет</strong> — повреждает сосуды</li><li><strong>Курение</strong> — спазм и повреждение стенок</li><li><strong>Малоподвижность</strong> — замедляет восстановление</li></ul>'
+                },
+                {
+                    title: 'Контроль давления',
+                    html: '<p>Давление — самый контролируемый фактор. Цель: стабильно ниже 140/90, для диабетиков — ниже 130/80.</p><p><strong>Правила замера:</strong></p><ul><li>Утром после пробуждения, до лекарств и кофе</li><li>Вечером перед сном</li><li>Сидя, спина опирается, ноги на полу</li><li>5 минут покоя перед замером</li><li>Два замера с интервалом 1-2 минуты, записать среднее</li></ul><div class="field-group"><label>Моя цель по давлению</label><div style="display:flex;gap:8px"><input class="field-input" data-guide="2" data-field="bp_target" placeholder="130/80" style="max-width:120px"><input class="field-input" data-guide="2" data-field="bp_meds" placeholder="Препарат и доза" style="max-width:180px"></div></div><a href="diary.html" style="display:inline-block;margin-top:10px;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none">?? Дневник давления ></a>'
+                },
+                {
+                    title: 'Холестерин и сосуды',
+                    html: '<p>Холестерин откладывается на стенках сосудов, образуя бляшки. Бляшка может разорваться > тромб > инсульт.</p><p><strong>Что сдавать (липидограмма):</strong></p><ul><li>Общий холестерин — норма &lt;5.0 ммоль/л</li><li>ЛПНП («плохой») — норма &lt;2.5 ммоль/л</li><li>ЛПВП («хороший») — норма &gt;1.0 ммоль/л</li><li>Триглицериды — норма &lt;1.7 ммоль/л</li></ul><div class="field-group"><label>Мои показатели холестерина</label><div style="display:grid;grid-template-columns:140px 1fr;gap:6px 8px;max-width:350px"><span style="color:rgba(255,255,255,0.7);font-size:14px">Общий</span><input class="field-input" data-guide="2" data-field="chol_total" placeholder="4.5 ммоль/л" style="max-width:140px"><span style="color:rgba(255,255,255,0.7);font-size:14px">ЛПНП</span><input class="field-input" data-guide="2" data-field="chol_ldl" placeholder="2.3 ммоль/л" style="max-width:140px"><span style="color:rgba(255,255,255,0.7);font-size:14px">ЛПВП</span><input class="field-input" data-guide="2" data-field="chol_hdl" placeholder="1.2 ммоль/л" style="max-width:140px"><span style="color:rgba(255,255,255,0.7);font-size:14px">Триглицериды</span><input class="field-input" data-guide="2" data-field="chol_tg" placeholder="1.5 ммоль/л" style="max-width:140px"></div></div><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="2" data-field="upload_lipid2"><span>?? Загрузить результаты липидограммы</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_lipid2"></div></div>'
+                },
+                {
+                    title: 'Диабет и уровень сахара',
+                    html: '<p>Диабет повреждает мелкие сосуды мозга. Если у вас диабет — контроль сахара так же важен, как контроль давления.</p><p><strong>Нормы:</strong></p><ul><li>Глюкоза натощак — 4.0-5.9 ммоль/л</li><li>Глюкоза через 2ч после еды — &lt;7.8 ммоль/л</li><li>HbA1c (гликированный гемоглобин) — &lt;6.5%</li></ul><div class="field-group"><label>Мои показатели сахара</label><div style="display:grid;grid-template-columns:140px 1fr;gap:6px 8px;max-width:350px"><span style="color:rgba(255,255,255,0.7);font-size:14px">Глюкоза</span><input class="field-input" data-guide="2" data-field="glucose" placeholder="5.2 ммоль/л" style="max-width:140px"><span style="color:rgba(255,255,255,0.7);font-size:14px">HbA1c</span><input class="field-input" data-guide="2" data-field="hba1c" placeholder="5.8%" style="max-width:140px"></div></div><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="2" data-field="upload_glucose"><span>?? Загрузить результаты анализа сахара</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_glucose"></div></div>'
+                },
+                {
+                    title: 'Курение',
+                    html: '<p>Курение сужает сосуды, повышает давление, ускоряет образование бляшек. Отказ от курения — один из самых мощных способов снизить риск повторного инсульта.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Через 2-5 лет после отказа от курения</strong> риск инсульта приближается к уровню некурящего.</span></div><p><strong>Как отказаться:</strong></p><ul><li>Назначьте конкретную дату — «брошу 1 числа»</li><li>Уберите всё: сигареты, пепельницы, зажигалки</li><li>Попросите домашних не курить рядом</li><li>Никотинзаместительная терапия (пластырь, жвачка) — работает</li><li>Когда хочется курнуть — 10 глубоких вдохов, стакан воды, короткая прогулка</li></ul><ul class="cl" id="cl_smoking"></ul>'
+                },
+                {
+                    title: 'Алкоголь',
+                    html: '<p>Миф: «бокал красного вина полезен для сосудов». Факт: алкоголь повышает давление, нарушает ритм сердца, взаимодействует с лекарствами.</p><p><strong>Рекомендации:</strong></p><ul><li>После инсульта — минимальный алкоголь или полный отказ</li><li>Не более 1 стандартной порции в день (30мг крепкого / 150мл вина / 330мл пива)</li><li>Никогда не совмещайте с лекарствами, влияющими на давление</li><li>Запой = критический риск повторного инсульта</li></ul>'
+                },
+                {
+                    title: 'Физическая активность',
+                    html: '<p>Движение — лекарство. Регулярная ходьба снижает давление, улучшает холестерин, укрепляет сосуды.</p><p><strong>Цель:</strong> 30 минут ходьбы 5 дней в неделю. Не сразу — наращивайте постепенно.</p><div class="field-group"><label>Моя цель: шагов/км в день</label><div style="display:flex;gap:8px"><input class="field-input" data-guide="2" data-field="walk_goal" placeholder="3000 шагов" style="max-width:140px"><input class="field-input" data-guide="2" data-field="walk_today" placeholder="Сегодня: км" style="max-width:140px"></div></div><a href="diary.html" style="display:inline-block;margin-top:10px;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none">?? Записать в дневник ></a>'
+                },
+                {
+                    title: 'Сон',
+                    html: '<p>Сон &lt;6 часов или &gt;9 часов — повышенный риск инсульта. Оптимально: 7-8 часов.</p><p><strong>Гигиена сна:</strong></p><ul><li>Ложитесь и вставайте в одно время</li><li>Никакого экрана за 1 час до сна</li><li>Спальня — прохладная (18-20°C) и тёмная</li><li>Ужин за 3 часа до сна</li><li>Если не спится — не ворочайтесь, встаньте, почитайте 20 минут</li></ul><div class="field-group"><label>Часы сна сегодня</label><input class="field-input" data-guide="2" data-field="sleep_hours" placeholder="7.5" style="max-width:100px"></div>'
+                },
+                {
+                    title: 'Стресс',
+                    html: '<p>Хронический стресс повышает давление, нарушает сон, провоцирует аритмию. Управление стрессом — не роскошь, а необходимость.</p><p><strong>5 техник на каждый день:</strong></p><ul><li><strong>Дыхание 4-7-8:</strong> вдох 4 секунды > задержка 7 > выдох 8. 3 цикла</li><li><strong>Прогулка 15 минут</strong> — без телефона, просто идите</li><li><strong>Записать 3 хороших вещи</strong> за день — меняет фокус мозга</li><li><strong>Сказать «нет»</strong> одному делу, которое вас перегружает</li><li><strong>Позвонить близкому</strong> — разговор снижает кортизол</li></ul><div class="field-group"><label>Мои 3 хороших вещи сегодня</label><textarea class="field-textarea" data-guide="2" data-field="good_things" placeholder="1.&#10;2.&#10;3."></textarea></div>'
+                },
+                {
+                    title: 'Чек-лист контроля рисков',
+                    html: '<p>Отмечайте то, что вы контролируете. Каждый пункт — снижает вероятность повторного инсульта.</p><ul class="cl" id="cl_risks"></ul>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://eso-stroke.org/guidelines/" target="_blank" rel="noopener">European Stroke Organisation — клинические руководства по профилактике</a><a href="https://www.stroke.org/en/about-stroke/stroke-risk-factors" target="_blank" rel="noopener">American Stroke Association — факторы риска и профилактика</a><a href="https://www.stroke.org/en/about-stroke/stroke-risk-factors/stroke-risk-factors-not-treated-to-target" target="_blank" rel="noopener">ASA — контролируемые факторы риска</a></div>'
+                }
+            ]
+        },
+        {
+            num: 3,
+            emoji: '????????',
+            title: 'Руководство для родственников',
+            subtitle: 'Как помогать и не выгореть',
+            sections: [
+                {
+                    title: 'Что чувствует человек после инсульта',
+                    html: '<p>Инсульт — это не только физическая потеря. Это потеря себя. Человек просыпается и не может сделать то, что раньше было автоматом: сказать слово, поднять чашку, сделать шаг.</p><p><strong>Частые эмоции пациента:</strong></p><ul><li><strong>Страх</strong> — «это снова случится?»</li><li><strong>Гнев</strong> — «почему я?»</li><li><strong>Стыд</strong> — «я обуза»</li><li><strong>Апатия</strong> — «всё бессмысленно»</li><li><strong>Тревога</strong> — «я не справлюсь»</li></ul><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Ваша задача:</strong> не исправлять эмоции, а быть рядом. «Я здесь. Мы справимся. Один день за раз.»</span></div><div class="field-group"><label>Что я наблюдаю у близкого</label><textarea class="field-textarea" data-guide="3" data-field="observations" placeholder="Какие эмоции вижу чаще всего&#10;Что его/её радует&#10;Что вызывает слёзы или гнев"></textarea></div>'
+                },
+                {
+                    title: 'Депрессия после инсульта',
+                    html: '<p>Депрессия после инсульта — не слабость характера, а повреждение мозга. Встречается у 30-50% пациентов. Без лечения замедляет восстановление.</p><p><strong>Признаки (когда к врачу):</strong></p><ul><li>Отказывается от упражнений больше 3 дней подряд</li><li>Говорит «всё бессмысленно» или «лучше бы я не выжил»</li><li>Не спит или спит весь день</li><li>Потеря аппетита</li><li>Плачет каждый день или наоборот — полная эмоциональная замороженность</li></ul><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Депрессия лечится.</strong> Антидепрессанты + психотерапия ускоряют восстановление движений и речи. Не ждите «пройдёт само».</span></div><ul class="cl" id="cl_depression"></ul>'
+                },
+                {
+                    title: 'Апатия: как отличить от усталости',
+                    html: '<p>Апатия — это «не хочу», усталость — это «не могу». При апатии человек не начинает действие, даже когда может. При усталости — старается, но сил нет.</p><p><strong>Как помочь при апатии:</strong></p><ul><li>Не ждите инициативы — предлагайте конкретное маленькое действие</li><li>«Давай сожмём мячик 5 раз» лучше чем «давай позанимаемся»</li><li>Хвалите за любое усилие, даже минимальное</li><li>Не обвиняйте — апатия — симптом повреждения мозга</li><li>Поговорите с врачом — иногда нужна медикаментозная помощь</li></ul>'
+                },
+                {
+                    title: 'Агрессия и раздражительность',
+                    html: '<p>Повреждение мозга может менять характер. Человек, который был спокойным, может стать агрессивным. Это не он — это инсульт.</p><p><strong>Как реагировать:</strong></p><ul><li>Не принимайте на свой счёт — это болезнь говорит</li><li>Не спорьте — снизьте тон, подождите</li><li>Через 10-15 минут агрессия обычно проходит</li><li>Если агрессия частая — скажите врачу, это корректируется</li></ul><div class="field-group"><label>Мои стратегии реагирования</label><textarea class="field-textarea" data-guide="3" data-field="aggression_strategies" placeholder="Когда близкий злится, я...&#10;Что помогает успокоиться&#10;Чего точно НЕ делаю"></textarea></div>'
+                },
+                {
+                    title: 'Нарушения памяти',
+                    html: '<p>После инсульта может страдать кратковременная память: человек забывает, что ел час назад, но помнит молодость.</p><p><strong>Как помочь:</strong></p><ul><li>Дневник — записывайте всё: что делали, что завтра</li><li>Стикеры на видных местах: «лекарства в 8:00», «упражнения после завтрака»</li><li>Повторяйте без раздражения — мозг учится через повтор</li><li>Рутина — одинаковый порядок действий каждый день</li><li>Не говорите «я же тебе говорил» — это ранит</li></ul>'
+                },
+                {
+                    title: '10 правил мотивации',
+                    html: '<ul class="cl" id="cl_motivation"></ul>'
+                },
+                {
+                    title: 'Как не выгореть самому',
+                    html: '<p>Выгорание опекуна — реальная проблема. Если вы сломаетесь, кому будет хуже? Берегите себя — это не эгоизм, это необходимость.</p><p><strong>Признаки выгорания:</strong></p><ul><li>Раздражаетесь по мелочам</li><li>Плохо спите</li><li>Забываете поесть</li><li>Ничего не хотите для себя</li><li>Чувствуете вину за отдых</li></ul><p><strong>План самосохранения:</strong></p><ul><li>Минимум 30 минут в день — только для вас</li><li>Один выходной в неделю — другой человек дежурит</li><li>Говорите «мне нужна помощь» — это не слабость</li><li>Общайтесь с людьми, которые понимают (группы поддержки)</li><li>Собственное здоровье: давление, сон, еда</li></ul><ul class="cl" id="cl_burnout"></ul>'
+                },
+                {
+                    title: 'Ошибки родственников',
+                    html: '<p>Хотите как лучше — получается как всегда. Вот топ-10 ошибок:</p><ul><li><strong>Всё делать за пациента</strong> — он отвыкает пытаться</li><li><strong>Кричать</strong> — он не глухой, ему трудно</li><li><strong>Жалеть постоянно</strong> — «бедненький» убивает мотивацию</li><li><strong>Сравнивать</strong> — «а вот сосед уже ходит» — каждый путь свой</li><li><strong>Игнорировать прогресс</strong> — не замечать маленьких побед</li><li><strong>Говорить «попробуй ещё»</strong> когда он устал — мозг устал, не лень</li><li><strong>Стыдить</strong> — «ты даже чашку не можешь поднять»</li><li><strong>Не давать плакать</strong> — слёзы — это выход эмоций</li><li><strong>Скрывать правду</strong> — честко и мягко, но правдиво</li><li><strong>Забывать о себе</strong> — выгорание = хуже для пациента</li></ul>'
+                },
+                {
+                    title: 'План общения на неделю',
+                    html: '<div class="field-group"><label>Фразы, которые помогают</label><textarea class="field-textarea" data-guide="3" data-field="good_phrases" placeholder="«Мы справимся»&#10;«Ты делаешь прогресс, даже если не видишь»&#10;«Давай попробуем вместе»"></textarea></div><div class="field-group"><label>Фразы, которых избегать</label><textarea class="field-textarea" data-guide="3" data-field="bad_phrases" placeholder="«Ты должен стараться больше»&#10;«Почему ты не можешь?»&#10;«А вот...»"></textarea></div><div class="field-group"><label>Мой план на эту неделю</label><textarea class="field-textarea" data-guide="3" data-field="weekly_plan" placeholder="Пн: упр + прогулка&#10;Вт: врач + отдых&#10;..."></textarea></div>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://www.nia.nih.gov/health/caregiving" target="_blank" rel="noopener">National Institute on Aging — ресурсы для опекунов</a><a href="https://www.stroke.org.uk/what-is-stroke/stroke-recovery/life-after-stroke" target="_blank" rel="noopener">Stroke Association UK — жизнь после инсульта</a><a href="https://www.stroke.org.uk/what-is-stroke/stroke-recovery/life-after-stroke/carers-and-families" target="_blank" rel="noopener">Stroke Association UK — для родственников</a></div>'
+                }
+            ]
+        },
+        {
+            num: 4,
+            emoji: '??',
+            title: 'Питание после инсульта',
+            subtitle: 'DASH и средиземноморская диета для сосудов',
+            sections: [
+                {
+                    title: 'Что происходит с сосудами',
+                    html: '<p>Сосуды — это трубы. Когда на стенках откладывается холестерин, просвет сужается. Когда повышается давление — стенки повреждаются. Питание напрямую влияет на оба процесса.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Исследование PREDIMED:</strong> средиземноморская диета + оливковое масло снижает риск инсульта на 33%.</span></div>'
+                },
+                {
+                    title: 'DASH диета: принципы',
+                    html: '<p>DASH = Dietary Approaches to Stop Hypertension. Создана специально для снижения давления.</p><p><strong>Принципы:</strong></p><ul><li>Больше овощей и фруктов (5+ порций в день)</li><li>Цельнозерновой хлеб вместо белого</li><li>Молочные с низким жиром</li><li>Меньше красного мяса — больше рыбы и птицы</li><li>Соль — не более 5 г в день (1 чайная ложка)</li><li>Ограничить сладости</li></ul><ul class="cl" id="cl_dash"></ul>'
+                },
+                {
+                    title: 'Средиземноморское питание',
+                    html: '<p>Средиземноморская диета — самая изученная в мире. Снижает риск инсульта, инфаркта, диабета.</p><p><strong>Основа:</strong></p><ul><li>Оливковое масло — главный источник жира</li><li>Рыба 2-3 раза в неделю</li><li>Овощи при каждом приёме пищи</li><li>Бобовые (чечевица, нут, фасоль) 3+ раза в неделю</li><li>Орехи 30г в день</li><li>Мало красного мяса (1-2 раза в месяц)</li><li>Красное вино — опционально, 1 бокал (после инсульта — с осторожностью)</li></ul>'
+                },
+                {
+                    title: 'Соль: нормы и где прячется',
+                    html: '<p>Соль повышает давление. Норма: не более 5 г в день (1 чайная ложка). Большинство людей едят 10-12 г.</p><p><strong>Где прячется соль:</strong></p><ul><li>Хлеб — 1 ломтик = 0.5 г соли</li><li>Сыр — 30г = 0.6 г</li><li>Колбаса — 50г = 1 г</li><li>Консервы — 100г = 1-2 г</li><li>Соусы (соевый, кетчуп) — 1 ст.л. = 1 г</li><li>Чипсы, сухарики — пачка = 2-3 г</li></ul><div class="field-group"><label>Моё потребление соли сегодня (оценка)</label><input class="field-input" data-guide="4" data-field="salt_intake" placeholder="~6 г" style="max-width:120px"></div>'
+                },
+                {
+                    title: 'Сахар и замены',
+                    html: '<p>Избыток сахара > лишний вес > диабет > повреждение сосудов. Норма: не более 25 г добавленного сахара в день (6 чайных ложек).</p><p><strong>Замены:</strong></p><ul><li>Фрукты вместо конфет</li><li>Мёд вместо сахара (но тоже меру — 1-2 чайные ложки)</li><li>Вода с лимоном вместо сока (в стакане сока 5-6 ложек сахара)</li><li>Овсянка с ягодами вместо мюсли с сахаром</li></ul>'
+                },
+                {
+                    title: 'Холестерин в продуктах',
+                    html: '<p>Продукты, которые повышают «плохой» холестерин:</p><ul><li>Жирное мясо (свинина, баранина)</li><li>Субпродукты (печень, почки)</li><li>Копчёности, колбасы</li><li>Маргарин, пальмовое масло</li><li>Жирные молочные продукты</li></ul><p>Продукты, которые снижают холестерин:</p><ul><li>Овсяные хлопья (3г бета-глюкана в день)</li><li>Оливковое масло</li><li>Авокадо</li><li>Орехи (грецкие, миндаль)</li><li>Бобовые</li><li>Жирная рыба (лосось, скумбрия, сардины)</li></ul><div class="upload-area"><input type="file" accept="image/*,.pdf" data-guide="4" data-field="upload_lipid4"><span>?? Загрузить результаты липидограммы</span><small>Фото или PDF, макс. 5 МБ</small><div class="upload-preview" id="preview_upload_lipid4"></div></div>'
+                },
+                {
+                    title: 'Белок для восстановления',
+                    html: '<p>После инсульта потребность в белке выше — мозг и мышцы восстанавливаются. Цель: 1.2-1.5 г белка на кг веса в день.</p><p><strong>Источники белка:</strong></p><ul><li>Куриная грудка — 30г белка / 100г</li><li>Рыба — 20г / 100г</li><li>Творог 5% — 16г / 100г</li><li>Яйцо — 6г / шт</li><li>Чечевица — 9г / 100г (сухой)</li><li>Гречка — 13г / 100г (сухой)</li></ul><div class="field-group"><label>Мой вес (кг) и цель по белку</label><div style="display:flex;gap:8px"><input class="field-input" data-guide="4" data-field="body_weight" placeholder="70 кг" style="max-width:100px"><input class="field-input" data-guide="4" data-field="protein_goal" placeholder="90 г/день" style="max-width:120px"></div></div>'
+                },
+                {
+                    title: 'Вода',
+                    html: '<p>Обезвоживание сгущает кровь > риск тромбов. Норма: 30 мл на кг веса. Для 70 кг — 2.1 литра.</p><p><strong>Советы:</strong></p><ul><li>Стакан воды сразу после пробуждения</li><li>Бутылка воды всегда рядом</li><li>Считайте стаканы — проще чем миллилитры</li><li>Чай и суп — тоже вода, но не кофе и не алкоголь</li></ul><div class="field-group"><label>Стаканов воды сегодня</label><input class="field-input" data-guide="4" data-field="water_glasses" placeholder="8" style="max-width:80px"></div>'
+                },
+                {
+                    title: 'Пример меню на неделю',
+                    html: '<p><strong>Понедельник:</strong></p><ul><li>Завтрак: овсянка с ягодами + грецкие орехи</li><li>Обед: суп из чечевицы + куриная грудка + салат</li><li>Ужин: запечённая рыба + овощи на пару + оливковое масло</li></ul><p><strong>Вторник:</strong></p><ul><li>Завтрак: творог с фруктами</li><li>Обед: гречка + тушёные овощи + рыба</li><li>Ужин: курица + салат с авокадо</li></ul><p><strong>Среда:</strong></p><ul><li>Завтрак: омлет из 2 яиц + помидоры</li><li>Обед: борщ на курином бульоне + хлеб цельнозерновой</li><li>Ужин: скумбрия запечённая + рис + овощи</li></ul><div class="field-group"><label>Моё меню на неделю</label><textarea class="field-textarea" data-guide="4" data-field="my_menu" placeholder="Пн:&#10;Вт:&#10;Ср:&#10;Чт:&#10;Пт:&#10;Сб:&#10;Вс:"></textarea></div>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1200303" target="_blank" rel="noopener">NEJM — исследование PREDIMED: средиземноморская диета и сердечно-сосудистый риск</a><a href="https://www.nhlbi.nih.gov/education/dash-eating-plan" target="_blank" rel="noopener">NHLBI — план питания DASH для снижения давления</a></div>'
+                }
+            ]
+        },
+        {
+            num: 5,
+            emoji: '??',
+            title: 'Восстановление движения',
+            subtitle: 'Ходьба, баланс, нейропластичность',
+            sections: [
+                {
+                    title: 'Почему движение восстанавливается медленно',
+                    html: '<p>После инсульта сигналы от мозга к мышцам нарушены. Мозг «забыл», как посылать команды. Но он способен переучиться — через повторение.</p><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Нейропластичность:</strong> мозг создаёт новые связи. Каждое повторение движения — новый путь для сигнала. Тысячи повторений = уверенный путь.</span></div><p><strong>Принцип 1000 повторений:</strong> Исследования показывают, что для устойчивого улучшения нужно 1000+ повторений движения. Это не за один день — это неделями, по чуть-чуть.</p>'
+                },
+                {
+                    title: 'Этапы восстановления ходьбы',
+                    html: '<p>Ходьба — не «может/не может». Это лестница из этапов:</p><ul><li><strong>Этап 1:</strong> Двигаю ногой лёжа</li><li><strong>Этап 2:</strong> Сижу на краю кровати, ноги на полу</li><li><strong>Этап 3:</strong> Стою с опорой 30 секунд</li><li><strong>Этап 4:</strong> Переношу вес с ноги на ногу</li><li><strong>Этап 5:</strong> Шаг с опорой (ходунки/трость)</li><li><strong>Этап 6:</strong> 10 метров с опорой</li><li><strong>Этап 7:</strong> Хожу без опоры по комнате</li><li><strong>Этап 8:</strong> Гуляю на улице</li></ul><div class="field-group"><label>Мой текущий этап и metres сегодня</label><div style="display:flex;gap:8px"><input class="field-input" data-guide="5" data-field="walk_stage" placeholder="Этап 5" style="max-width:120px"><input class="field-input" data-guide="5" data-field="walk_meters" placeholder="20 м" style="max-width:120px"></div></div><a href="diary.html" style="display:inline-block;margin-top:10px;color:#e9c46a;font-weight:600;font-size:15px;text-decoration:none">?? Записать в дневник ></a>'
+                },
+                {
+                    title: 'Упражнения для баланса',
+                    html: '<p>Баланс — основа ходьбы. Без него каждый шаг — риск падения.</p><ul class="cl" id="cl_balance"></ul>'
+                },
+                {
+                    title: '10 упражнений дома',
+                    html: '<p>Эти упражнения можно делать дома, без оборудования. Делайте каждое 10 раз, 2-3 подхода.</p><ul class="cl" id="cl_exercises"></ul>'
+                },
+                {
+                    title: 'Ошибки при восстановлении движения',
+                    html: '<ul><li><strong>Только лёгкие упражнения</strong> — нужен вызов, мозг должен стараться</li><li><strong>Нет повторений</strong> — 5 раз недостаточно, нужно 50-100 за день</li><li><strong>Только поражённая сторона</strong> — работайте обеими, но поражённой больше</li><li><strong>Пропуск дней</strong> — мозг «забывает» за 48 часов без практики</li><li><strong>Боль = плохо</strong> — лёгкая мышечная усталость нормальна, острая боль — нет</li><li><strong>Ждать реабилитолога</strong> — занимайтесь сами между сеансами</li><li><strong>Слишком ambitious</strong> — маленькие шаги каждый день лучше рывков</li></ul>'
+                },
+                {
+                    title: 'Как измерять прогресс',
+                    html: '<p>Прогресс нелинейный. Некоторые дни будут хуже — это нормально. Смотрите на тренд за неделю, а не за один день.</p><p><strong>Что записывать:</strong></p><ul><li>Метры ходьбы (> дневник)</li><li>Шаги (если есть шагомер)</li><li>Секунды стояния без опоры</li><li>Количество повторений упражнений</li></ul><div class="field-group"><label>Моя цель на эту неделю</label><textarea class="field-textarea" data-guide="5" data-field="week_goal" placeholder="Дойти до кухни без трости&#10;10 раз сжать мячик поражённой рукой&#10;..."></textarea></div>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD001920.pub3/full" target="_blank" rel="noopener">Cochrane — физическая реабилитация после инсульта</a><a href="https://www.ninds.nih.gov/about-ninds/impact/ninds-contributions-approved-therapies/stroke-rehabilitation" target="_blank" rel="noopener">NINDS — исследования реабилитации после инсульта</a></div>'
+                }
+            ]
+        },
+        {
+            num: 6,
+            emoji: '??',
+            title: 'Восстановление речи',
+            subtitle: 'Афазия, дизартрия, упражнения',
+            sections: [
+                {
+                    title: 'Афазия: типы и признаки',
+                    html: '<p>Афазия — нарушение речи из-за повреждения речевых зон мозга. Человек слышит, понимает (или нет), но не может сказать.</p><p><strong>Типы афазии:</strong></p><ul><li><strong>Моторная (Брока):</strong> понимает речь, но не может говорить. Произносит отдельные слова, короткие фразы</li><li><strong>Сенсорная (Вернике):</strong> говорит, но бессвязно. Не понимает чужую речь</li><li><strong>Глобальная:</strong> не говорит и не понимает — самый тяжёлый тип</li><li><strong>Амнестическая:</strong> забывает названия предметов, но описывает их («то, чем пишут» вместо «ручка»)</li></ul><ul class="cl" id="cl_aphasia_type"></ul>'
+                },
+                {
+                    title: 'Дизартрия: отличие от афазии',
+                    html: '<p>Дизартрия — нарушение произношения. Человек знает, что сказать, но звуки получаются невнятными. Как будто «каша во рту».</p><p><strong>Отличие:</strong></p><ul><li>Афазия = проблема с языком (что сказать)</li><li>Дизартрия = проблема с артикуляцией (как сказать)</li><li>Могут быть одновременно</li></ul><p><strong>При дизартрии:</strong> замедлить речь, преувеличивать артикуляцию, тренировать мышцы рта и языка.</p>'
+                },
+                {
+                    title: 'Что можно восстановить',
+                    html: '<p>Степень восстановления зависит от типа и объёма повреждения, но:</p><ul><li>Наибольший прогресс — первые 3-6 месяцев</li><li>Восстановление продолжается годами</li><li>Регулярные упражнения = лучший результат</li><li>Логопед ускоряет восстановление в 2-3 раза</li></ul><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Реалистичная цель:</strong> не «говорить как до инсульта», а «передавать смысл». Да, жена, мне нужна помощь — это победа.</span></div>'
+                },
+                {
+                    title: 'Как заниматься дома: 15 минут в день',
+                    html: '<p>15 минут каждый день лучше, чем 1 час раз в неделю. Мозг учится через ежедневное повторение.</p><p><strong>Структура занятия:</strong></p><ul><li>3 мин: разминка (гимнастика для лица)</li><li>5 мин: повторение слов и фраз</li><li>5 мин: называние предметов</li><li>2 мин: свободная речь (любой ценой)</li></ul>'
+                },
+                {
+                    title: '10 упражнений для речи',
+                    html: '<ul class="cl" id="cl_speech_ex"></ul>'
+                },
+                {
+                    title: 'Ошибки родственников при общении',
+                    html: '<ul><li><strong>Говорить за пациента</strong> — ждите, дайте время</li><li><strong>«Скажи нормально»</strong> — он не может, это не лень</li><li><strong>Много вопросов подряд</strong> — один вопрос, ждать ответ</li><li><strong>Громкая речь</strong> — он не глухой, говорите медленно, не громко</li><li><strong>Перебивать</strong> — дайте закончить, даже если долго</li></ul>'
+                },
+                {
+                    title: 'Общение без давления',
+                    html: '<p>Когда слова не идут — используйте другие каналы:</p><ul><li>Показывать на предметы</li><li>Кивки/покачивания для да/нет</li><li>Карточки с картинками (еда, помощь, боль)</li><li>Записывать (если может писать)</li><li>Телефон — набрать текст</li></ul><div class="field-group"><label>Мои фразы для общения</label><textarea class="field-textarea" data-guide="6" data-field="comm_phrases" placeholder="Да / Нет / Помоги / Хочу есть / Больно&#10;..."></textarea></div>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://www.asha.org/practice-portal/clinical-topics/aphasia/" target="_blank" rel="noopener">ASHA — клинические рекомендации по афазии</a><a href="https://www.asha.org/practice-portal/clinical-topics/motor-speech-disorders-dysarthria-and-apraxia-of-speech/" target="_blank" rel="noopener">ASHA — дизартрия и апраксия речи</a></div>'
+                }
+            ]
+        },
+        {
+            num: 7,
+            emoji: '??',
+            title: 'Психология восстановления',
+            subtitle: 'Депрессия, тревога, мотивация',
+            sections: [
+                {
+                    title: 'Что происходит с психикой после инсульта',
+                    html: '<p>Инсульт — это не только физическая травма. Это потеря: работы, независимости, прежнего себя. Горе — нормальная реакция.</p><p><strong>Эмоции, которые нормальны:</strong></p><ul><li>Гнев — «почему я?»</li><li>Страх — «это повторится?»</li><li>Печаль — «я больше не могу...»</li><li>Вина — «я обуза для семьи»</li><li>Безнадёжность — «всё бессмысленно»</li></ul><div class="milestone"><span class="milestone-icon">??</span><span class="milestone-text"><strong>Важно:</strong> эти эмоции — не слабость. Они — нормальная реакция на ненормальную ситуацию. Но если они не проходят неделями — нужна помощь.</span></div>'
+                },
+                {
+                    title: 'Депрессия: шкала самооценки',
+                    html: '<p>Оцените за последнюю неделю (1 = совсем нет, 10 = постоянно):</p><div class="field-group"><label>Подавленность, грусть</label><input class="field-input" type="range" min="1" max="10" value="5" data-guide="7" data-field="mood_sad" style="max-width:250px;accent-color:#2dd4bf"></div><div class="field-group"><label>Потеря интереса к жизни</label><input class="field-input" type="range" min="1" max="10" value="5" data-guide="7" data-field="mood_interest" style="max-width:250px;accent-color:#2dd4bf"></div><div class="field-group"><label>Бессонница или слишком много сна</label><input class="field-input" type="range" min="1" max="10" value="5" data-guide="7" data-field="mood_sleep" style="max-width:250px;accent-color:#2dd4bf"></div><div class="field-group"><label>Усталость, отсутствие сил</label><input class="field-input" type="range" min="1" max="10" value="5" data-guide="7" data-field="mood_fatigue" style="max-width:250px;accent-color:#2dd4bf"></div><div class="field-group"><label>Чувство бесполезности</label><input class="field-input" type="range" min="1" max="10" value="5" data-guide="7" data-field="mood_worthless" style="max-width:250px;accent-color:#2dd4bf"></div><p style="color:rgba(255,255,255,0.7);font-size:14px;margin-top:10px">Если средний балл > 7 или пункт > 8 — обсудите с врачом.</p>'
+                },
+                {
+                    title: 'Тревога: техники снижения',
+                    html: '<p>Тревога после инсульта — ожидание худшего. «А если снова?» — мысль, которая крутится в голове.</p><p><strong>Техники:</strong></p><ul><li><strong>Дыхание 4-7-8:</strong> вдох 4с > задержка 7с > выдох 8с. 5 циклов</li><li><strong>Заземление 5-4-3-2-1:</strong> назовите 5 вещей, которые видите, 4 — слышите, 3 — трогаете, 2 — нюхаете, 1 — пробуете</li><li><strong>Факты vs страх:</strong> «Мой риск повторного инсульта X%. Я контролирую Y факторов. Это не 100%.»</li><li><strong>Время для тревоги:</strong> 15 минут в день «тревожусь», остальное время — живу</li><li><strong>Тело:</strong> прогулка, тёплый душ, массаж — снижают кортизол</li></ul>'
+                },
+                {
+                    title: 'Потеря мотивации: как вернуть',
+                    html: '<p>Мотивация не появляется сама. Она рождается из действия. Сначала делаете — потом появляется мотивация продолжать.</p><p><strong>Как начать:</strong></p><ul><li>Правило 2 минут: если не хочется — пообещайте только 2 минуты</li><li>Один маленький шаг сегодня: сжать мячик 5 раз</li><li>Запишите, что сделали — увидите прогресс</li><li>Награда: после упражнений — что-то приятное</li><li>Не ругайте себя за «мало» — любое усилие — победа</li></ul><div class="field-group"><label>Моя цель на сегодня (одна маленькая)</label><input class="field-input" data-guide="7" data-field="today_goal" placeholder="Сжать мячик 10 раз" style="max-width:300px"></div>'
+                },
+                {
+                    title: 'Выгорание семьи',
+                    html: '<p>Если вы — родственник, ваше состояние напрямую влияет на пациента.</p><ul class="cl" id="cl_family_burnout"></ul>'
+                },
+                {
+                    title: 'Метод маленьких шагов',
+                    html: '<p>Не «я буду ходить» — а «я сегодня сделаю 3 шага». Не «я восстановлю речь» — а «я сегодня назову 5 предметов».</p><div class="field-group"><label>3 цели на эту неделю</label><textarea class="field-textarea" data-guide="7" data-field="weekly_goals" placeholder="1.&#10;2.&#10;3."></textarea></div>'
+                },
+                {
+                    title: 'Дневник маленьких побед',
+                    html: '<p>Каждый день записывайте одну победу. Через месяц вы увидите, как далеко продвинулись.</p><div class="field-group"><label>Сегодняшняя маленькая победа</label><textarea class="field-textarea" data-guide="7" data-field="today_win" placeholder="Встал сам&#10;Сказал слово&#10;Прошёл 5 метров"></textarea></div>'
+                },
+                {
+                    title: 'Исследования',
+                    html: '<div class="research-links"><h4>Научные источники</h4><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9738261/" target="_blank" rel="noopener">NIH — депрессия после инсульта: обзор и лечение (2022)</a><a href="https://www.stroke.org/en/about-stroke/emotional-changes-after-stroke" target="_blank" rel="noopener">ASA — эмоциональные изменения после инсульта</a></div>'
+                }
+            ]
+        }
+    ];
+
+    var CL_SAFETY = [
+        'Коврики убраны или закреплены на скотч',
+        'Пороги сняты или помечены ярким скотчем',
+        'Ручки в ванной и туалете установлены',
+        'Резиновый коврик в ванной/душе',
+        'Ночник в коридоре и ванной',
+        'Провода убраны с проходов',
+        'Кровать не выше 50 см, рядом стул для опоры',
+        'Телефон/кнопка вызова рядом с кроватью',
+        'Стулья с подлокотниками в каждой комнате',
+        'Пороги дверей — не выше 2 см'
+    ];
+
+    var CL_90DAYS = [
+        'День 1: Позвали реабилитолога',
+        'День 1: Составлен список лекарств',
+        'День 1: Установлен чат-бот RenovaVia',
+        'День 7: Могу сжимать кулак',
+        'День 14: Сижу без поддержки 5 минут',
+        'День 21: Встаю с опорой',
+        'День 30: Прошёл первые обследования',
+        'День 45: Хожу с опорой 10 метров',
+        'День 60: Самостоятельно ем и одеваюсь',
+        'День 75: Хожу без опоры',
+        'День 90: Гуляю на улице'
+    ];
+
+    var CL_CONTROL = [
+        'Список лекарств составлен и висит на видном месте',
+        'Давление замеряется 2 раза в день',
+        'Режим дня соблюдается',
+        'Упражнения выполняются минимум 2 раза в день',
+        'Дневник восстановления заполняется',
+        'Обследования пройдены по расписанию',
+        'Безопасное пространство организовано',
+        'Родственник ознакомлен с разделом «Частые ошибки»',
+        'Телефон врача записан',
+        'Знаю правило УДАР и когда звонить 103'
+    ];
+
+    var CL_SMOKING = [
+        'Назначил дату отказа от курения',
+        'Убрал сигареты и пепельницы из дома',
+        'Купил никотиновый пластырь / жвачку',
+        'Попросил домашних не курить рядом',
+        'Записал 3 ситуации, когда хочется курить — и замены',
+        'Продержался 1 день без сигарет',
+        'Продержался 1 неделю без сигарет',
+        'Продержался 1 месяц без сигарет'
+    ];
+
+    var CL_RISKS = [
+        'Давление стабильно ниже 140/90',
+        'Липидограмма сдана, показатели в норме',
+        'Сахар/HbA1c под контролем',
+        'Не курю (или отказался и держусь)',
+        'Алкоголь — минимум или отказ',
+        'Хожу минимум 30 минут 5 дней в неделю',
+        'Сплю 7-8 часов',
+        'Стресс контролирую (дыхание, прогулки)',
+        'Лекарства принимаю по расписанию',
+        'Обследования прохожу вовремя',
+        'Вес в пределах нормы (ИМТ 18.5-25)',
+        'Посещаю врача по расписанию'
+    ];
+
+    var CL_DEPRESSION = [
+        'Знаю признаки депрессии после инсульта',
+        'Если признаки есть — обсудил с врачом',
+        'Не говорю «возьми себя в руки»',
+        'Предлагаю конкретные маленькие действия',
+        'Хвалю за любое усилие',
+        'Не жду, что депрессия «пройдёт сама»'
+    ];
+
+    var CL_MOTIVATION = [
+        'Хвалю за каждую маленькую победу',
+        'Не делаю за пациента — помогаю начать',
+        'Говорю «мы справимся», а не «ты должен»',
+        'Разбиваю задачу на микро-шаги',
+        'Не сравниваю с другими пациентами',
+        'Даю отдых — мозгу нужно время',
+        'Замечаю прогресс — даже минимальный',
+        'Предлагаю, а не заставляю',
+        'Смеёмся вместе — юмор лечит',
+        'Напоминаю: один день за раз'
+    ];
+
+    var CL_BURNOUT = [
+        '30 минут в день только для себя',
+        'Один выходной в неделю — другой дежурит',
+        'Сон 7+ часов',
+        'Ем регулярно, не забываю',
+        'Говорю «нужна помощь» без вины',
+        'Общаюсь с людьми, которые понимают',
+        'Замерил своё давление на этой неделе',
+        'Сходил к врачу для себя'
+    ];
+
+    var CL_DASH = [
+        '5+ порций овощей/фруктов сегодня',
+        'Хлеб цельнозерновой вместо белого',
+        'Рыба или птица вместо красного мяса',
+        'Соль — менее 5 г сегодня',
+        'Без сладостей и газировки',
+        'Оливковое масло — основной жир',
+        'Орехи 30г сегодня',
+        'Бобовые хотя бы 1 раз на этой неделе'
+    ];
+
+    var CL_BALANCE = [
+        'Стою без опоры 10 секунд',
+        'Стою без опоры 30 секунд',
+        'Переношу вес влево-вправо 10 раз',
+        'Стою на одной ноге 5 секунд (с опорой)',
+        'Поворот туловища стоя 10 раз',
+        'Наклон вперёд-назад без потери баланса',
+        'Подъём на носки 10 раз',
+        'Шаг в сторону 10 раз'
+    ];
+
+    var CL_EXERCISES = [
+        'Сжатие мяча/эспандера поражённой рукой',
+        'Сгибание-разгибание кисти',
+        'Круговые движения в плечевом суставе',
+        'Подъём прямой ноги лёжа',
+        'Сгибание-разгибание стопы',
+        'Скольжение пяткой по кровати (лёжа)',
+        'Отведение ноги в сторону (стоя с опорой)',
+        'Перекат с пятки на носок',
+        'Ходьба на месте (с опорой)',
+        'Приседание у стула (частичное)'
+    ];
+
+    var CL_APHASIA_TYPE = [
+        'Знаю тип афазии у близкого',
+        'Обсудили с логопедом',
+        'Понимаю, что можно восстановить',
+        'Не давлю — даю время на ответ',
+        'Используем карточки/жесты при затруднении'
+    ];
+
+    var CL_SPEECH_EX = [
+        'Гимнастика лица: надуть щёки, втянуть',
+        'Улыбка — широко, удержать 5 сек',
+        'Высовывание языка — вверх, вниз, в стороны',
+        'Облизывание губ по кругу',
+        'Свист, имитация поцелуя',
+        'Повторение слогов: ма-ма-ма, па-па-па',
+        'Повторение слов: дом, кот, рука, вода',
+        'Называние предметов (10 штук вокруг)',
+        'Дописывание фраз: «Я хочу...»',
+        'Чтение вслух по 1 абзацу'
+    ];
+
+    var CL_FAMILY_BURNOUT = [
+        'Я сплю 7+ часов',
+        'Я ем регулярно',
+        'У меня есть 30 мин/день для себя',
+        'Я говорю о своих чувствах',
+        'Я прошу помощь, когда нужна',
+        'Я не чувствую вину за отдых',
+        'Я замечаю свой прогресс как опекун',
+        'Я знаю: выгорание = хуже для пациента'
+    ];
+
+    var CL_MONTH1 = [
+        'Позвал реабилитолога',
+        'Составил список лекарств',
+        'Установил режим дня',
+        'Начал упражнения (даже пассивные)',
+        'Замеряю давление каждый день',
+        'Могу сидеть без поддержки',
+        'Начал глотать нормально',
+        'Записываю прогресс в дневник',
+        'Родственник знает правило УДАР',
+        'Знаю свои лекарства и дозы'
+    ];
+
+    var CL_MONTH3 = [
+        'Хожу (хотя бы с опорой)',
+        'Говорю (хотя бы фразами)',
+        'Самостоятельно ем',
+        'Самостоятельно одеваюсь',
+        'Упражнения 2+ раза в день',
+        'Вышел на улицу',
+        'Прошёл обследования по расписанию',
+        'Давление стабильно ниже 140/90',
+        'Нет депрессии (или лечу)',
+        'Есть конкретная цель на месяц'
+    ];
+
+    var CL_MONTH6 = [
+        'Хожу без опоры по улице',
+        'Речь разборчивая',
+        'Мелкая моторика: пуговицы, ключи',
+        'Вернулся к хотя бы одному хобби',
+        'Работаю рукой (поражённой стороной)',
+        'Самостоятельно выхожу из дома',
+        'Энергия ? 6 из 10',
+        'Лекарства по расписанию без пропусков',
+        'Питаюсь правильно (DASH/средиземноморская)',
+        'Сплю 7+ часов'
+    ];
+
+    var CL_YEAR1 = [
+        'Хожу без ограничений',
+        'Говорю свободно',
+        'Вернулся к работе или нашёл новую деятельность',
+        'Контролирую факторы риска (давление, холестерин)',
+        'Ежедневные полезные привычки закреплены',
+        'Не боюсь будущего',
+        'Помогаю другим (делюсь опытом)',
+        'Ценю то, что раньше воспринимал как должное',
+        'Прошёл полный год без повторного инсульта',
+        'Я — не жертва инсульта, я — человек, который его прошёл'
+    ];
+
+    var STORAGE = 'rv_roadmap_';
+
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+    function loadChecks(guideNum) {
+        try { return JSON.parse(localStorage.getItem(STORAGE + guideNum + '_checks')) || {}; } catch(e) { return {}; }
+    }
+    function loadFields(guideNum) {
+        try { return JSON.parse(localStorage.getItem(STORAGE + guideNum + '_fields')) || {}; } catch(e) { return {}; }
+    }
+    function loadUploads(guideNum) {
+        try { return JSON.parse(localStorage.getItem(STORAGE + guideNum + '_uploads')) || {}; } catch(e) { return {}; }
+    }
+
+    function buildToc() {
+        var grid = document.getElementById('tocGrid');
+        GUIDES.forEach(function(g) {
+            var a = document.createElement('a');
+            a.className = 'road-toc-item';
+            a.href = 'javascript:void(0)';
+            a.onclick = function() { openGuide(g.num); };
+            a.innerHTML = (g.num === 8 ? '<span class="road-toc-num road-toc-flagship"><span style="color:#1b998b;font-weight:700">RenovaVia</span></span>' : '<span class="road-toc-num" style="font-size:18px">' + g.emoji + '</span>') + '<span class="road-toc-text">' + esc(g.title) + (g.subtitle ? '<small>' + esc(g.subtitle) + '</small>' : '') + '</span>';
+            grid.appendChild(a);
+        });
+    }
+
+    function openGuide(num) {
+        var g = GUIDES.filter(function(x){ return x.num === num; })[0];
+        if (!g) return;
+        var toc = document.querySelector('.road-toc');
+        var container = document.getElementById('guidesContainer');
+        var view = document.getElementById('guideView');
+        toc.style.display = 'none';
+        container.style.display = 'none';
+        view.style.display = '';
+
+        var numHtml = g.num === 8 ? '<span class="guide-num guide-num-flagship"><span style="font-size:14px;line-height:1.1;text-align:center"><span style="color:#1b998b;font-weight:700">RenovaVia</span><br><span style="color:#e9c46a;font-size:11px">ФЛАГМАН</span></span></span>' : '<span class="guide-num" style="font-size:22px">' + g.emoji + '</span>';
+        var html = '<a href="javascript:void(0)" onclick="closeGuide()" style="display:inline-flex;align-items:center;gap:6px;color:#e9c46a;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:20px;padding:8px 16px;background:rgba(0,0,0,0.4);border:1px solid rgba(233,196,106,0.4);border-radius:8px">< Все методички</a>';
+        html += '<div class="guide">';
+        html += '<div class="guide-header">' + numHtml + '<h2>' + esc(g.title) + (g.subtitle ? '<small>' + esc(g.subtitle) + '</small>' : '') + '</h2></div>';
+        if (g.locked) {
+            html += '<p style="color:rgba(255,255,255,0.7);font-size:16px;text-align:center;padding:30px 0">Скоро — методичка будет доступна</p>';
+        } else {
+            g.sections.forEach(function(s) {
+                html += '<div class="section"><h3>' + esc(s.title) + '</h3>' + s.html + '</div>';
+            });
+        }
+        html += '</div>';
+        view.innerHTML = html;
+
+        if (!g.locked) {
+            buildChecklistsForGuide(g.num);
+            initFieldSavesInView(view, g.num);
+            initUploadAreasInView(view, g.num);
+        }
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function closeGuide() {
+        var toc = document.querySelector('.road-toc');
+        var container = document.getElementById('guidesContainer');
+        var view = document.getElementById('guideView');
+        toc.style.display = '';
+        container.style.display = '';
+        view.style.display = 'none';
+        view.innerHTML = '';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function buildChecklistsForGuide(guideNum) {
+        var map = {
+            1: [['cl_safety', CL_SAFETY, 'safety'], ['cl_90days', CL_90DAYS, '90days'], ['cl_control', CL_CONTROL, 'control']],
+            2: [['cl_smoking', CL_SMOKING, 'smoking'], ['cl_risks', CL_RISKS, 'risks']],
+            3: [['cl_depression', CL_DEPRESSION, 'depression'], ['cl_motivation', CL_MOTIVATION, 'motivation'], ['cl_burnout', CL_BURNOUT, 'burnout']],
+            4: [['cl_dash', CL_DASH, 'dash']],
+            5: [['cl_balance', CL_BALANCE, 'balance'], ['cl_exercises', CL_EXERCISES, 'exercises']],
+            6: [['cl_aphasia_type', CL_APHASIA_TYPE, 'aphasia_type'], ['cl_speech_ex', CL_SPEECH_EX, 'speech_ex']],
+            7: [['cl_family_burnout', CL_FAMILY_BURNOUT, 'family_burnout']],
+            8: [['cl_month1', CL_MONTH1, 'month1'], ['cl_month3', CL_MONTH3, 'month3'], ['cl_month6', CL_MONTH6, 'month6'], ['cl_year1', CL_YEAR1, 'year1'], ['cl_safety8', CL_SAFETY, 'safety8'], ['cl_risks8', CL_RISKS, 'risks8'], ['cl_control8', CL_CONTROL, 'control8']]
+        };
+        var lists = map[guideNum] || [];
+        lists.forEach(function(arr) {
+            buildChecklist(arr[0], arr[1], guideNum, arr[2]);
+        });
+        initCheckTogglesInView();
+        updateProgress();
+    }
+
+    function buildChecklist(id, items, guideNum, prefix) {
+        var ul = document.getElementById(id);
+        if (!ul) return;
+        var checks = loadChecks(guideNum);
+        ul.innerHTML = '';
+        items.forEach(function(item, i) {
+            var key = prefix + '_' + i;
+            var checked = checks[key] ? ' checked' : '';
+            var li = document.createElement('li');
+            li.innerHTML = '<span class="chk' + checked + '" data-guide="' + guideNum + '" data-key="' + key + '">' + (checks[key] ? '?' : '') + '</span><span>' + esc(item) + '</span>';
+            ul.appendChild(li);
+        });
+    }
+
+    function initCheckTogglesInView() {
+        var view = document.getElementById('guideView');
+        view.addEventListener('click', function(e) {
+            var chk = e.target.closest('.chk');
+            if (!chk) return;
+            var guideNum = chk.dataset.guide;
+            var key = chk.dataset.key;
+            var c = loadChecks(guideNum);
+            c[key] = !c[key];
+            localStorage.setItem(STORAGE + guideNum + '_checks', JSON.stringify(c));
+            chk.classList.toggle('checked', c[key]);
+            chk.textContent = c[key] ? '?' : '';
+            updateProgress();
+        });
+    }
+
+    function initFieldSavesInView(view, guideNum) {
+        view.querySelectorAll('.field-input, .field-textarea').forEach(function(el) {
+            var field = el.dataset.field;
+            var gn = el.dataset.guide;
+            if (field && gn == guideNum) {
+                var f = loadFields(guideNum);
+                if (f[field]) el.value = f[field];
+            }
+        });
+        view.addEventListener('input', function(e) {
+            if (!e.target.classList.contains('field-input') && !e.target.classList.contains('field-textarea')) return;
+            var gn = e.target.dataset.guide;
+            var field = e.target.dataset.field;
+            if (!gn || !field) return;
+            var f = loadFields(gn);
+            f[field] = e.target.value;
+            localStorage.setItem(STORAGE + gn + '_fields', JSON.stringify(f));
+        });
+    }
+
+    function initUploadAreasInView(view, guideNum) {
+        view.querySelectorAll('.upload-area').forEach(function(area) {
+            var input = area.querySelector('input[type="file"]');
+            if (!input) return;
+            var gn = input.dataset.guide;
+            var field = input.dataset.field;
+            area.addEventListener('click', function(e) {
+                if (e.target.closest('.upload-preview')) return;
+                input.click();
+            });
+            input.addEventListener('change', function() {
+                var file = input.files[0];
+                if (!file) return;
+                if (file.size > 5 * 1024 * 1024) { alert('Файл слишком большой (макс 5 МБ)'); return; }
+                var reader = new FileReader();
+                reader.onload = function(ev) {
+                    var u = loadUploads(gn);
+                    u[field] = { name: file.name, type: file.type, data: ev.target.result, date: new Date().toISOString() };
+                    try {
+                        localStorage.setItem(STORAGE + gn + '_uploads', JSON.stringify(u));
+                    } catch(e) {
+                        alert('Не хватает места в браузере для файла.');
+                        delete u[field];
+                        return;
+                    }
+                    renderUploadPreview(gn, field);
+                };
+                reader.readAsDataURL(file);
+            });
+            renderUploadPreview(gn, field);
+        });
+    }
+
+    function renderUploadPreview(guideNum, field) {
+        var u = loadUploads(guideNum);
+        if (!u[field]) return;
+        var preview = document.getElementById('preview_' + field);
+        if (!preview) return;
+        preview.innerHTML = '';
+        var item = u[field];
+        if (item.type && item.type.indexOf('image') >= 0) {
+            var img = document.createElement('img');
+            img.className = 'upload-thumb';
+            img.src = item.data;
+            img.alt = item.name;
+            img.title = item.name + ' (' + item.date + ')';
+            preview.appendChild(img);
+        } else {
+            var div = document.createElement('div');
+            div.className = 'upload-pdf';
+            div.textContent = item.name.split('.').pop().toUpperCase();
+            div.title = item.name + ' (' + item.date + ')';
+            preview.appendChild(div);
+        }
+    }
+
+    function updateProgress() {
+        var checks = loadChecks(1);
+        var total = CL_90DAYS.length;
+        var phase1 = [0,1,2,3,4];
+        var phase2 = [5,6,7];
+        var phase3 = [8,9,10];
+        var done1 = 0, done2 = 0, done3 = 0;
+        phase1.forEach(function(i){ if(checks['90days_'+i]) done1++; });
+        phase2.forEach(function(i){ if(checks['90days_'+i]) done2++; });
+        phase3.forEach(function(i){ if(checks['90days_'+i]) done3++; });
+        var pct1 = Math.round((done1/phase1.length)*100);
+        var pct2 = Math.round((done2/phase2.length)*100);
+        var pct3 = Math.round((done3/phase3.length)*100);
+        var el1 = document.getElementById('prog1');
+        var el2 = document.getElementById('prog2');
+        var el3 = document.getElementById('prog3');
+        if (el1) { el1.style.width = pct1 + '%'; el1.textContent = pct1 + '%'; }
+        if (el2) { el2.style.width = pct2 + '%'; el2.textContent = pct2 + '%'; }
+        if (el3) { el3.style.width = pct3 + '%'; el3.textContent = pct3 + '%'; }
+    }
+
+    function checkAccess() {
+        fetch('/auth.php?action=me', {credentials:'same-origin'})
+        .then(function(r){ return r.status === 401 ? null : r.json(); })
+        .then(function(data){
+            if (!data || !data.ok) {
+                showLock('Войдите в аккаунт для доступа к дорожной карте. <a href="login.html">Войти</a>');
+                return;
+            }
+            var payments = data.payments || [];
+            var activeService = '';
+            var isKinshipConfirmed = data.user && data.user.kinship_confirmed;
+            var priority = {yearly:5, support:4, support_family:3, prevention:2, start:1};
+            payments.forEach(function(p) {
+                if (p.is_subscription == 1 && p.subscription_active == 1 && p.status === 'succeeded' && parseFloat(p.amount) >= 0) {
+                    if (!activeService || (priority[p.service]||0) > (priority[activeService]||0)) {
+                        activeService = p.service;
+                    }
+                }
+            });
+            if (activeService === 'support' || activeService === 'yearly') { buildToc(); return; }
+            if (activeService === 'support_family') {
+                if (isKinshipConfirmed) { buildToc(); return; }
+                showLock('Для доступа к дорожной карте подтвердите родство с пациентом. <a href="me.php">Личный кабинет</a>');
+                return;
+            }
+            if (activeService === 'start' || activeService === 'prevention') {
+                showLock('Дорожная карта доступна с тарифом RenovaVia Восстановление (490 ?/мес). <a href="pricing.html">Сменить тариф</a>');
+                return;
+            }
+            showLock('Дорожная карта доступна с тарифом RenovaVia Восстановление. <a href="pricing.html">Оформить подписку</a>');
+        })
+        .catch(function() {
+            showLock('Не удалось проверить доступ. Проверьте интернет и перезагрузите страницу.');
+        });
+    }
+
+    function showLock(msg) {
+        var wrap = document.getElementById('roadContent');
+        var lock = document.createElement('div');
+        lock.className = 'road-lock';
+        lock.innerHTML = '<h2>?? Дорожная карта восстановления</h2><p>' + msg + '</p>';
+        wrap.innerHTML = '';
+        wrap.appendChild(lock);
+    }
+
+    checkAccess();
+    </script>
+
+    <script>
+    (function(){
+        var DKEY = 'rv_diary_';
+        var scales = [
+            {id:'mobility', label:'Подвижность', desc:'Ходьба, баланс', icon:'??', min:0, max:10},
+            {id:'speech', label:'Речь', desc:'Понимание, произношение', icon:'??', min:0, max:10},
+            {id:'mood', label:'Настроение', desc:'Эмоциональное состояние', icon:'??', min:0, max:10},
+            {id:'energy', label:'Энергия', desc:'Силы, бодрость', icon:'?', min:0, max:10},
+            {id:'pain', label:'Боль', desc:'Меньше = лучше', icon:'??', min:0, max:10, invert:true},
+            {id:'sleep', label:'Сон', desc:'Качество и длительность', icon:'??', min:0, max:10},
+            {id:'cognition', label:'Когнитивные', desc:'Память, внимание', icon:'??', min:0, max:10},
+            {id:'selfcare', label:'Самостоятельность', desc:'Одевание, еда, гигиена', icon:'??', min:0, max:10}
+        ];
+
+        var dateInput = document.getElementById('diaryDate');
+        if (!dateInput) return;
+        dateInput.value = new Date().toISOString().slice(0,10);
+
+        var syncEl = document.getElementById('diarySyncStatus');
+        var saveTimer = null;
+
+        function getDate() { return dateInput.value || new Date().toISOString().slice(0,10); }
+        function loadDay() { try { return JSON.parse(localStorage.getItem(DKEY + getDate()) || '{}'); } catch(e) { return {}; } }
+        function saveDay(d) { localStorage.setItem(DKEY + getDate(), JSON.stringify(d)); }
+
+        function syncStatus(status) {
+            if (!syncEl) return;
+            if (status === 'saving') { syncEl.textContent = '?? Сохранение...'; syncEl.style.color = '#e9c46a'; }
+            else if (status === 'saved') { syncEl.textContent = '? Сохранено'; syncEl.style.color = '#2dd4bf'; }
+            else if (status === 'error') { syncEl.textContent = '?? Ошибка синхронизации (данные в браузере)'; syncEl.style.color = '#e76f51'; }
+            else if (status === 'offline') { syncEl.textContent = '?? Оффлайн (данные в браузере)'; syncEl.style.color = 'rgba(255,255,255,0.5)'; }
+        }
+
+        function serverSave(date, data) {
+            if (!navigator.onLine) { syncStatus('offline'); return; }
+            syncStatus('saving');
+            fetch('/auth.php?action=diary-save', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({date: date, data: data}),
+                credentials: 'same-origin'
+            }).then(function(r) { return r.json(); }).then(function(j) {
+                if (j.ok) syncStatus('saved');
+                else syncStatus('error');
+            }).catch(function() { syncStatus('error'); });
+        }
+
+        function serverLoad(from, to) {
+            if (!navigator.onLine) { syncStatus('offline'); return Promise.resolve({}); }
+            return fetch('/auth.php?action=diary-load&from=' + from + '&to=' + to, {credentials:'same-origin'})
+                .then(function(r) { return r.status === 401 ? null : r.json(); })
+                .then(function(j) {
+                    if (!j || !j.ok) return {};
+                    return j.entries || {};
+                }).catch(function() { return {}; });
+        }
+
+        var grid = document.getElementById('scalesGrid');
+        scales.forEach(function(s) {
+            var day = loadDay();
+            var curVal = (day.scales && day.scales[s.id]) !== undefined ? day.scales[s.id] : 5;
+            var card = document.createElement('div');
+            card.style.cssText = 'background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px';
+            card.innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:20px">' + s.icon + '</span><strong style="color:#f0ece2;font-size:14px">' + s.label + '</strong></div>' +
+                '<input type="range" min="' + s.min + '" max="' + s.max + '" value="' + curVal + '" data-scale="' + s.id + '" style="width:100%;accent-color:#1b998b">' +
+                '<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px"><span>' + s.min + '</span><span style="color:#2dd4bf;font-weight:700;font-size:14px" id="val_' + s.id + '">' + curVal + '</span><span>' + s.max + '</span></div>';
+            grid.appendChild(card);
+        });
+
+        function loadDiaryUI() {
+            var d = loadDay();
+            document.getElementById('diary_protein').value = d.protein || '';
+            document.getElementById('diary_fat').value = d.fat || '';
+            document.getElementById('diary_carbs').value = d.carbs || '';
+            document.getElementById('diary_calories').value = d.calories || '';
+            document.getElementById('diary_water').textContent = d.water || 0;
+            document.getElementById('diary_smoked').checked = !!d.smoked;
+            document.getElementById('diary_cigs').value = d.cigs || 0;
+            document.getElementById('diary_alcohol').checked = !!d.alcohol;
+            document.getElementById('diary_drinks').value = d.drinks || 0;
+            document.getElementById('diary_meds_morning').checked = !!(d.meds && d.meds.morning);
+            document.getElementById('diary_meds_day').checked = !!(d.meds && d.meds.day);
+            document.getElementById('diary_meds_evening').checked = !!(d.meds && d.meds.evening);
+            document.getElementById('diary_exercise_done').checked = !!d.exercise_done;
+            document.getElementById('diary_exercise_min').value = d.exercise_min || 0;
+            document.getElementById('diary_walk_min').value = d.walk_min || 0;
+            document.getElementById('diary_steps').value = d.steps || 0;
+            document.getElementById('diary_km').value = d.km || 0;
+            document.getElementById('diary_bp_morning').value = d.bp_morning || '';
+            document.getElementById('diary_pulse_morning').value = d.pulse_morning || '';
+            document.getElementById('diary_bp_evening').value = d.bp_evening || '';
+            document.getElementById('diary_pulse_evening').value = d.pulse_evening || '';
+            document.getElementById('diary_sleep_hours').value = d.sleep_hours || 7;
+            document.getElementById('diary_sleep_quality').value = d.sleep_quality || 5;
+            document.getElementById('diary_notes').value = d.notes || '';
+            scales.forEach(function(s) {
+                var v = (d.scales && d.scales[s.id]) !== undefined ? d.scales[s.id] : 5;
+                var el = grid.querySelector('[data-scale="' + s.id + '"]');
+                if (el) { el.value = v; }
+                var lbl = document.getElementById('val_' + s.id);
+                if (lbl) lbl.textContent = v;
+            });
+        }
+        loadDiaryUI();
+
+        function saveDiary() {
+            var d = loadDay();
+            d.scales = d.scales || {};
+            grid.querySelectorAll('input[type=range]').forEach(function(inp) {
+                d.scales[inp.dataset.scale] = parseInt(inp.value);
+                var lbl = document.getElementById('val_' + inp.dataset.scale);
+                if (lbl) lbl.textContent = inp.value;
+            });
+            d.protein = parseInt(document.getElementById('diary_protein').value) || 0;
+            d.fat = parseInt(document.getElementById('diary_fat').value) || 0;
+            d.carbs = parseInt(document.getElementById('diary_carbs').value) || 0;
+            d.calories = parseInt(document.getElementById('diary_calories').value) || 0;
+            d.water = parseInt(document.getElementById('diary_water').textContent) || 0;
+            d.smoked = document.getElementById('diary_smoked').checked;
+            d.cigs = parseInt(document.getElementById('diary_cigs').value) || 0;
+            d.alcohol = document.getElementById('diary_alcohol').checked;
+            d.drinks = parseInt(document.getElementById('diary_drinks').value) || 0;
+            d.meds = { morning: document.getElementById('diary_meds_morning').checked, day: document.getElementById('diary_meds_day').checked, evening: document.getElementById('diary_meds_evening').checked };
+            d.exercise_done = document.getElementById('diary_exercise_done').checked;
+            d.exercise_min = parseInt(document.getElementById('diary_exercise_min').value) || 0;
+            d.walk_min = parseInt(document.getElementById('diary_walk_min').value) || 0;
+            d.steps = parseInt(document.getElementById('diary_steps').value) || 0;
+            d.km = parseFloat(document.getElementById('diary_km').value) || 0;
+            d.bp_morning = document.getElementById('diary_bp_morning').value;
+            d.pulse_morning = parseInt(document.getElementById('diary_pulse_morning').value) || 0;
+            d.bp_evening = document.getElementById('diary_bp_evening').value;
+            d.pulse_evening = parseInt(document.getElementById('diary_pulse_evening').value) || 0;
+            d.sleep_hours = parseFloat(document.getElementById('diary_sleep_hours').value) || 0;
+            d.sleep_quality = parseInt(document.getElementById('diary_sleep_quality').value) || 5;
+            d.notes = document.getElementById('diary_notes').value;
+            saveDay(d);
+            drawChart();
+            // Debounced server save
+            if (saveTimer) clearTimeout(saveTimer);
+            saveTimer = setTimeout(function() { serverSave(getDate(), d); }, 1500);
+        }
+
+        window.diaryWater = function(delta) {
+            var el = document.getElementById('diary_water');
+            var v = parseInt(el.textContent) + delta;
+            if (v < 0) v = 0;
+            el.textContent = v;
+            saveDiary();
+        };
+
+        // ===== LAB RESULTS =====
+        var LAB_KEY = 'rv_lab_';
+        var labDates = [];
+        var labDateIdx = -1;
+
+        var LAB_TESTS = [
+            {group:'Общий анализ крови',items:[
+                {id:'hgb',name:'Гемоглобин',unit:'г/л',min:120,max:160,fmin:110,fmax:150,gender:'detect'},
+                {id:'rbc',name:'Эритроциты',unit:'10??/л',min:4.0,max:5.8,fmin:3.7,fmax:5.1,gender:'detect',step:0.1},
+                {id:'wbc',name:'Лейкоциты',unit:'10?/л',min:4.0,max:9.0,step:0.1},
+                {id:'plt',name:'Тромбоциты',unit:'10?/л',min:150,max:400},
+                {id:'esr',name:'СОЭ',unit:'мм/ч',min:0,max:15,fmin:0,fmax:20,gender:'detect',invert:true}
+            ]},
+            {group:'Липидограмма',items:[
+                {id:'chol_total',name:'Холестерин общий',unit:'ммоль/л',min:0,max:5.0,invert:true,step:0.1},
+                {id:'ldl',name:'ЛПНП (плохой)',unit:'ммоль/л',min:0,max:2.5,invert:true,step:0.1},
+                {id:'hdl',name:'ЛПВП (хороший)',unit:'ммоль/л',min:1.0,max:3.0,step:0.1},
+                {id:'tg',name:'Триглицериды',unit:'ммоль/л',min:0,max:1.7,invert:true,step:0.1}
+            ]},
+            {group:'Сахар и диабет',items:[
+                {id:'glucose',name:'Глюкоза натощак',unit:'ммоль/л',min:3.5,max:5.9,invert:true,step:0.1},
+                {id:'hba1c',name:'HbA1c (гликированный)',unit:'%',min:4.0,max:6.0,invert:true,step:0.1}
+            ]},
+            {group:'Свертывание крови',items:[
+                {id:'inr',name:'МНО (INR)',unit:'',min:0.8,max:1.3,step:0.1},
+                {id:'pt',name:'Протромбин',unit:'%',min:70,max:120,step:1},
+                {id:'aptt',name:'АЧТВ',unit:'сек',min:25,max:37,step:1}
+            ]},
+            {group:'Почки',items:[
+                {id:'creatinine',name:'Креатинин',unit:'мкмоль/л',min:44,max:110,fmin:44,fmax:97,gender:'detect',invert:true,step:1},
+                {id:'urea',name:'Мочевина',unit:'ммоль/л',min:2.5,max:8.3,invert:true,step:0.1},
+                {id:'gfr',name:'СКФ (eGFR)',unit:'мл/мин',min:60,max:150}
+            ]},
+            {group:'Печень',items:[
+                {id:'alt',name:'АЛТ',unit:'Ед/л',min:0,max:40,fmin:0,fmax:31,gender:'detect',invert:true,step:1},
+                {id:'ast',name:'АСТ',unit:'Ед/л',min:0,max:40,fmin:0,fmax:31,gender:'detect',invert:true,step:1},
+                {id:'bilirubin',name:'Билирубин общий',unit:'мкмоль/л',min:3.4,max:20.5,invert:true,step:0.1}
+            ]},
+            {group:'Электролиты',items:[
+                {id:'potassium',name:'Калий',unit:'ммоль/л',min:3.5,max:5.1,step:0.1},
+                {id:'sodium',name:'Натрий',unit:'ммоль/л',min:136,max:145,step:1}
+            ]}
+        ];
+
+        function labNorm(t) {
+            var nMin = t.min, nMax = t.max;
+            // For gender-detect: we don't have gender in diary, use wider range
+            if (t.fmin !== undefined) { nMin = Math.min(t.min, t.fmin); nMax = Math.max(t.max, t.fmax); }
+            return {min: nMin, max: nMax};
+        }
+
+        function labStatus(val, t) {
+            if (val === '' || val === undefined || val === null) return {cls:'', icon:''};
+            var v = parseFloat(val);
+            if (isNaN(v)) return {cls:'', icon:''};
+            var n = labNorm(t);
+            if (t.invert) {
+                if (v <= n.max) return {cls:'lab-ok', icon:'?'};
+                if (v <= n.max * 1.2) return {cls:'lab-warn', icon:'?'};
+                return {cls:'lab-bad', icon:'?'};
+            }
+            if (v >= n.min && v <= n.max) return {cls:'lab-ok', icon:'?'};
+            var lo = v < n.min, hi = v > n.max;
+            var margin = (n.max - n.min) * 0.2;
+            if (lo && v >= n.min - margin) return {cls:'lab-warn', icon:'?'};
+            if (hi && v <= n.max + margin) return {cls:'lab-warn', icon:'?'};
+            return {cls:'lab-bad', icon:'?'};
+        }
+
+        function labTrend(id, val) {
+            if (val === '' || val === undefined || labDateIdx <= 0) return {cls:'lab-trend-same', arrow:'—'};
+            var prevDate = labDates[labDateIdx - 1];
+            if (!prevDate) return {cls:'lab-trend-same', arrow:'—'};
+            var prevData = {};
+            try { prevData = JSON.parse(localStorage.getItem(LAB_KEY + prevDate) || '{}'); } catch(e) {}
+            var prevVal = parseFloat(prevData[id]);
+            var curVal = parseFloat(val);
+            if (isNaN(prevVal) || isNaN(curVal)) return {cls:'lab-trend-same', arrow:'—'};
+            var diff = curVal - prevVal;
+            var pct = prevVal !== 0 ? Math.abs(diff / prevVal * 100) : 0;
+            if (pct < 5) return {cls:'lab-trend-same', arrow:'—'};
+            return diff > 0 ? {cls:'lab-trend-up', arrow:'^'} : {cls:'lab-trend-down', arrow:'v'};
+        }
+
+        function buildLabTable() {
+            var body = document.getElementById('labBody');
+            if (!body) return;
+            body.innerHTML = '';
+            var currentDate = (labDateIdx >= 0 && labDates[labDateIdx]) ? labDates[labDateIdx] : new Date().toISOString().slice(0,10);
+            var currentData = {};
+            try { currentData = JSON.parse(localStorage.getItem(LAB_KEY + currentDate) || '{}'); } catch(e) {}
+            LAB_TESTS.forEach(function(group) {
+                var tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="5" class="lab-group">' + group.group + '</td>';
+                body.appendChild(tr);
+                group.items.forEach(function(t) {
+                    var val = currentData[t.id] || '';
+                    var st = labStatus(val, t);
+                    var tr2 = labTrend(t.id, val);
+                    var n = labNorm(t);
+                    var normStr = n.min + '–' + n.max;
+                    if (t.unit) normStr += ' ' + t.unit;
+                    var stepAttr = t.step ? ' step="' + t.step + '"' : '';
+                    var tr = document.createElement('tr');
+                    tr.innerHTML = '<td class="lab-name">' + t.name + '</td>' +
+                        '<td style="text-align:center"><input type="number" class="lab-input" data-lab="' + t.id + '"' + stepAttr + ' value="' + val + '"></td>' +
+                        '<td class="lab-norm">' + normStr + '</td>' +
+                        '<td class="' + st.cls + '">' + st.icon + '</td>' +
+                        '<td class="' + tr2.cls + '" style="text-align:center;font-weight:700;font-size:16px">' + tr2.arrow + '</td>';
+                    body.appendChild(tr);
+                });
+            });
+            // Date label
+            var label = document.getElementById('labDateLabel');
+            if (label) {
+                var hasVals = false;
+                document.querySelectorAll('.lab-input').forEach(function(inp){ if(inp.value) hasVals=true; });
+                label.textContent = hasVals ? 'Сдача: ' + currentDate : currentDate + ' — введите результаты анализов';
+            }
+        }
+
+        function loadLabDates() {
+            labDates = [];
+            for (var i = 0; i < 365; i++) {
+                var dt = new Date(Date.now() - i*86400000).toISOString().slice(0,10);
+                var labData = localStorage.getItem(LAB_KEY + dt);
+                // Also check if diary data contains _lab
+                if (!labData) {
+                    var diaryData = localStorage.getItem(DKEY + dt);
+                    if (diaryData) {
+                        try {
+                            var dd = JSON.parse(diaryData);
+                            if (dd._lab) { localStorage.setItem(LAB_KEY + dt, JSON.stringify(dd._lab)); labData = 'found'; }
+                        } catch(e) {}
+                    }
+                }
+                if (labData) labDates.push(dt);
+            }
+            labDates = labDates.filter(function(v,i,a){ return a.indexOf(v)===i; });
+            labDates.sort().reverse();
+            // Always include today so table is always active
+            var today = new Date().toISOString().slice(0,10);
+            if (labDates.indexOf(today) === -1) labDates.push(today);
+            labDates.sort().reverse();
+            if (labDateIdx < 0 || labDateIdx >= labDates.length) labDateIdx = 0;
+        }
+
+        function saveLabRow() {
+            var currentDate = labDates[labDateIdx];
+            if (!currentDate) {
+                // New entry — use diary date or today
+                currentDate = getDate();
+            }
+            var data = {};
+            try { data = JSON.parse(localStorage.getItem(LAB_KEY + currentDate) || '{}'); } catch(e) {}
+            document.querySelectorAll('.lab-input').forEach(function(inp) {
+                var id = inp.dataset.lab;
+                if (id) data[id] = inp.value;
+            });
+            localStorage.setItem(LAB_KEY + currentDate, JSON.stringify(data));
+            // Server sync
+            if (saveTimer) clearTimeout(saveTimer);
+            saveTimer = setTimeout(function() {
+                fetch('/auth.php?action=diary-save', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({date: currentDate, data: data, type: 'lab'}),
+                    credentials: 'same-origin'
+                }).then(function(r) { return r.json(); }).then(function(j) {
+                    if (j.ok) syncStatus('saved'); else syncStatus('error');
+                }).catch(function() { syncStatus('error'); });
+            }, 1500);
+            // Re-evaluate statuses
+            buildLabTable();
+        }
+
+        window.labPrevDate = function() {
+            if (labDateIdx < labDates.length - 1) { labDateIdx++; buildLabTable(); }
+        };
+        window.labNextDate = function() {
+            if (labDateIdx > 0) { labDateIdx--; buildLabTable(); }
+        };
+
+        // Init lab table
+        loadLabDates();
+        buildLabTable();
+
+        // Listen for lab input changes
+        document.getElementById('diarySection').addEventListener('input', function(e) {
+            if (e.target.classList.contains('lab-input')) saveLabRow();
+        });
+
+        var diary = document.getElementById('diarySection');
+        diary.addEventListener('input', saveDiary);
+        diary.addEventListener('change', saveDiary);
+
+        dateInput.addEventListener('change', function() {
+            var dt = getDate();
+            // Try server first, fallback to localStorage
+            serverLoad(dt, dt).then(function(entries) {
+                if (entries && entries[dt]) {
+                    localStorage.setItem(DKEY + dt, JSON.stringify(entries[dt]));
+                    if (entries[dt]._lab) localStorage.setItem(LAB_KEY + dt, JSON.stringify(entries[dt]._lab));
+                }
+                loadDiaryUI();
+                syncStatus('saved');
+            }).catch(function() {
+                loadDiaryUI();
+                syncStatus('offline');
+            });
+        });
+
+        ['diary_protein','diary_fat','diary_carbs'].forEach(function(id) {
+            document.getElementById(id).addEventListener('input', function() {
+                var p = parseInt(document.getElementById('diary_protein').value) || 0;
+                var f = parseInt(document.getElementById('diary_fat').value) || 0;
+                var c = parseInt(document.getElementById('diary_carbs').value) || 0;
+                var cal = p * 4 + f * 9 + c * 4;
+                document.getElementById('diary_calories').value = cal || '';
+            });
+        });
+
+        // Initial server load: merge last 14 days from server into localStorage
+        (function initialSync() {
+            var to = new Date().toISOString().slice(0,10);
+            var from = new Date(Date.now() - 29*86400000).toISOString().slice(0,10);
+            serverLoad(from, to).then(function(entries) {
+                if (!entries) return;
+                Object.keys(entries).forEach(function(dt) {
+                    var serverData = entries[dt];
+                    var localRaw = localStorage.getItem(DKEY + dt);
+                    var localData = {};
+                    try { localData = JSON.parse(localRaw || '{}'); } catch(e) {}
+                    // Server wins if server has data and local doesn't, or server is newer
+                    if (serverData && (!localData || !localData.scales)) {
+                        localStorage.setItem(DKEY + dt, JSON.stringify(serverData));
+                    }
+                    // Also sync lab data from server
+                    if (serverData && serverData._lab) {
+                        localStorage.setItem(LAB_KEY + dt, JSON.stringify(serverData._lab));
+                    }
+                });
+                loadDiaryUI();
+                drawChart();
+                syncStatus('saved');
+            }).catch(function() {
+                syncStatus('offline');
+            });
+        })();
+
+        function drawChart() {
+            var canvas = document.getElementById('wbCanvas');
+            var empty = document.getElementById('wbEmpty');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            var dates = [];
+            var today = new Date();
+            for (var i = 29; i >= 0; i--) {
+                var d = new Date(today);
+                d.setDate(d.getDate() - i);
+                dates.push(d.toISOString().slice(0,10));
+            }
+
+            var hasData = false;
+            dates.forEach(function(dt) {
+                try { var x = JSON.parse(localStorage.getItem(DKEY + dt)); if (x && x.scales) hasData = true; } catch(e) {}
+            });
+            if (!hasData) { if (empty) empty.style.display = ''; return; }
+            if (empty) empty.style.display = 'none';
+
+            var colors = ['#1b998b','#e9c46a','#2dd4bf','#f4a261','#e76f51','#7c3aed','#2563eb','#e9c46a'];
+            var pad = 35;
+            var w = canvas.width - pad*2;
+            var h = canvas.height - pad*2;
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            for (var j = 0; j <= 10; j += 2) {
+                var y = pad + h - (j/10)*h;
+                ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad+w, y); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                ctx.font = '10px PT Sans';
+                ctx.textAlign = 'right';
+                ctx.fillText(j, pad-4, y+3);
+            }
+
+            scales.forEach(function(s, idx) {
+                ctx.strokeStyle = colors[idx];
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                var first = true;
+                dates.forEach(function(dt, di) {
+                    try {
+                        var dayData = JSON.parse(localStorage.getItem(DKEY + dt));
+                        if (!dayData || !dayData.scales || dayData.scales[s.id] === undefined) return;
+                        var x = pad + (di/(dates.length-1))*w;
+                        var val = s.invert ? (10 - dayData.scales[s.id]) : dayData.scales[s.id];
+                        var y = pad + h - (val/10)*h;
+                        if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
+                    } catch(e) {}
+                });
+                ctx.stroke();
+            });
+
+            ctx.fillStyle = 'rgba(255,255,255,0.4)';
+            ctx.font = '10px PT Sans';
+            ctx.textAlign = 'center';
+            dates.forEach(function(dt, di) {
+                if (di % 2 === 0 || di === dates.length - 1) {
+                    var x = pad + (di/(dates.length-1))*w;
+                    ctx.fillText(dt.slice(5), x, canvas.height - 5);
+                }
+            });
+        }
+        drawChart();
+    })();
+    </script>
+</body>
+</html>

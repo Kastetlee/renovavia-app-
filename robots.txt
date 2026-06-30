@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /skolkovo/
+Disallow: /content/
+Disallow: /bot/
+Disallow: /skills/
+Disallow: /*.log$
+Disallow: /*.md$
+Disallow: /*.db$
+Disallow: /*.sql$
+Disallow: /*.sqlite$
+Disallow: /auth.php
+Disallow: /send-prereg.php
+Disallow: /send-form.php
+Disallow: /pay.php
+Disallow: /callback.php
+Disallow: /gate.php
+Disallow: /csp-nonce.php
+Crawl-delay: 1
+
+Sitemap: https://renovavia.ru/sitemap.xml

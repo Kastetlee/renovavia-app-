@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="RenovaVia">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="RenovaVia — Цифровой маршрут восстановления после инсульта">
+<meta property="og:description" content="Не лечение. Не обещание чуда. А навигатор, где каждый день — шаг вперёд. Для пациента и семьи.">
+<meta property="og:url" content="https://renovavia.ru/">
+<meta property="og:image" content="https://renovavia.ru/og-banner.png">
+<meta name="twitter:card" content="summary">
+<title>RenovaVia — Цифровой маршрут восстановления после инсульта</title>
+<meta name="description" content="RenovaVia — цифровой маршрут восстановления после инсульта. Для пациента и семьи. Не лечение — навигатор, где каждый день шаг вперёд.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=52">
+<style>
+:root{--bg:#0d1b2a;--bg2:#1b2838;--card:#1b2838;--card-h:#213045;--text:#e0e1dd;--muted:#6b7c8d;--border:#2a3a4e;--accent:#1b998b;--accent-l:#5eead4;--gold:#c8a84e;--green:#22a55b;--sky:#0e8fcc;--rose:#d94466;--warm:#f5f0e8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'PT Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:var(--accent-l)}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(13,27,42,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav .logo{gap:0;font-family:'PT Serif',serif;font-size:1.6rem;font-weight:700}
+nav .logo span{color:var(--accent-l)}
+nav .logo-icon-img{width:48px;height:48px;border-radius:14px;filter:drop-shadow(0 2px 10px rgba(94,234,212,.3));margin-right:10px}
+
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{font-size:.92rem;font-weight:600;color:#c9d1d9;transition:color .15s;padding:6px 0}
+.nav-links a:hover{color:var(--accent-l)}
+.nav-cta{display:inline-flex;padding:14px 32px;border-radius:14px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:800;transition:all .2s;letter-spacing:.5px;box-shadow:0 4px 16px rgba(27,153,139,.3);text-transform:uppercase}
+.nav-cta:hover{background:var(--accent-l);color:#0d1b2a;transform:translateY(-2px);box-shadow:0 6px 24px rgba(94,234,212,.4)}
+@media(max-width:768px){.nav-links .nav-hide{display:none}.logo span{color:var(--accent-l)}.nav-cta{padding:12px 24px;font-size:.95rem;letter-spacing:.3px}}
+
+.hero{padding:80px 0 60px;position:relative;overflow:hidden}
+.hero .container{display:flex;gap:48px;align-items:center}
+@media(max-width:768px){.hero .container{flex-direction:column;text-align:center;gap:24px}}
+.hero-bg{position:absolute;bottom:-60px;right:-20px;opacity:.03;font-size:340px;line-height:1;pointer-events:none;color:var(--accent-l)}
+.hero h1{font-family:'PT Serif',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:12px;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--accent-l)}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.6;margin-bottom:24px;max-width:520px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-green{display:inline-flex;align-items:center;gap:6px;padding:14px 32px;border-radius:12px;background:var(--accent);color:#fff;font-size:.95rem;font-weight:700;border:none;cursor:pointer;transition:all .15s}
+.btn-green:hover{background:var(--accent-l);color:var(--bg)}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:14px 32px;border-radius:12px;background:transparent;color:var(--text);font-size:.95rem;font-weight:700;border:1px solid var(--border);cursor:pointer;transition:all .15s}
+.btn-ghost:hover{border-color:var(--accent-l);color:var(--accent-l)}
+.hero-note{font-size:.78rem;color:var(--muted);margin-top:10px;font-style:italic}
+.hero-photo{flex-shrink:0;text-align:center}
+.hero-photo img{width:160px;height:auto;border-radius:14px;border:3px solid var(--accent);object-fit:cover;box-shadow:0 8px 30px rgba(27,153,139,.15)}
+.hero-photo-cap{font-size:.68rem;color:var(--muted);margin-top:8px;line-height:1.3}
+.hero-photo-cap span{color:var(--accent-l);font-weight:600}
+@media(max-width:768px){.hero-photo img{width:120px}.hero .container{flex-direction:column}}
+
+.formula{padding:60px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.formula-ttl{font-family:'PT Serif',serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:24px;color:var(--text)}
+.formula-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:768px){.formula-grid{grid-template-columns:1fr 1fr}}
+.formula-card{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-align:center;transition:all .2s}
+.formula-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.formula-icon{font-size:28px;margin-bottom:8px}
+.formula-who{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.formula-what{font-size:.72rem;color:var(--muted);font-style:italic}
+.formula-arrow{text-align:center;font-size:.82rem;color:var(--accent-l);font-weight:700;margin-bottom:20px}
+.formula-model{text-align:center;font-size:.88rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.fm-life{color:var(--accent-l)}.fm-path{color:var(--accent)}.fm-family{color:var(--gold)}.fm-progress{color:var(--green)}.fm-new{color:#5eead4}
+.formula-note{text-align:center;font-size:.72rem;color:var(--muted);font-style:italic;margin-top:8px}
+
+.path-section{padding:60px 0}
+.path-ttl{font-family:'PT Serif',serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:6px;color:var(--text)}
+.path-sub{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:24px}
+.path-h{display:flex;align-items:stretch;gap:0;margin-bottom:24px;overflow-x:auto;padding-bottom:8px}
+.path-step{flex:1;min-width:140px;padding:18px 12px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center;transition:all .2s}
+.path-step:hover{border-color:var(--accent);transform:translateY(-2px)}
+.path-step.now{border-color:var(--accent);background:rgba(27,153,139,.08)}
+.path-arr{display:flex;align-items:center;color:var(--border);font-size:1.2rem;flex-shrink:0;padding:0 2px}
+.path-emoji{font-size:32px;margin-bottom:6px;display:block}
+.path-name{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.path-desc{font-size:.62rem;color:var(--muted);line-height:1.3}
+.path-note{text-align:center;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:8px}
+.routes-box{padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.routes-ttl{font-size:.82rem;font-weight:700;text-align:center;margin-bottom:12px;color:var(--text)}
+.routes-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:768px){.routes-grid{grid-template-columns:1fr 1fr 1fr}}
+.route-card{padding:10px;border-radius:8px;border:1px solid rgba(27,153,139,.15);text-align:center;transition:all .15s}
+.route-card:hover{border-color:var(--accent)}
+.route-card.b{border-color:rgba(94,234,212,.3);background:rgba(27,153,139,.06)}
+.route-icon{font-size:18px}
+.route-name{font-size:.72rem;font-weight:700;color:var(--text)}
+.route-desc{font-size:.58rem;color:var(--muted)}
+
+.tariffs{padding:60px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.tariffs-ttl{font-family:'PT Serif',serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:24px;color:var(--text)}
+.tariffs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.tariffs-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tariffs-grid{grid-template-columns:1fr}}
+.t3-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.62rem;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.t3-badge:not(.pilot):not(.year-badge):not(.b2b-badge){background:rgba(94,234,212,.12);color:var(--accent-l)}
+.t3-badge.pilot{background:rgba(200,168,78,.12);color:var(--gold)}
+.t3-badge.year-badge{background:rgba(34,165,91,.12);color:var(--green)}
+.t3-badge.b2b-badge{background:rgba(14,143,204,.12);color:var(--sky)}
+.t3.year{border-color:var(--green)}
+.t3.year::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--accent-l))}
+.t3.b2b{border-color:var(--sky)}
+.t3.b2b::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--accent-l))}
+.t3{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden}.t3-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.62rem;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;background:rgba(94,234,212,.12);color:var(--accent-l)}.t3-badge.pilot{background:rgba(200,168,78,.12);color:var(--gold)}.t3-badge.year-badge{background:rgba(34,165,91,.12);color:var(--green)}.t3-badge.b2b-badge{background:rgba(14,143,204,.12);color:var(--sky)}.t3.year{border-color:var(--green)}.t3.year::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--accent-l))}.t3.b2b{border-color:var(--sky)}.t3.b2b::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--accent-l))}
+.t3.flag{border-color:var(--accent);box-shadow:0 0 30px rgba(27,153,139,.08)}
+.t3.flag::before{content:'РЕКОМЕНДУЕМ';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-l),var(--gold))}
+.t3-icon{font-size:28px;margin-bottom:8px}
+.t3-name{font-size:.92rem;font-weight:700;margin-bottom:3px;color:var(--text)}
+.t3-desc{font-size:.72rem;color:var(--muted);margin-bottom:10px}
+.t3-price{font-size:1.6rem;font-weight:800;color:var(--accent-l)}
+.t3-price span{font-size:.72rem;font-weight:400;color:var(--muted)}
+.t3-period{font-size:.62rem;color:var(--muted);margin-bottom:12px;display:none}
+.t3-list{list-style:none;margin-bottom:14px}
+.t3-list li{font-size:.72rem;color:var(--muted);padding-left:14px;position:relative;margin-bottom:4px;line-height:1.3}
+.t3-list li::before{content:'?';position:absolute;left:0;color:var(--accent-l);font-weight:700}
+.t3-cta{display:block;text-align:center;padding:10px;border-radius:10px;font-size:.82rem;font-weight:700;text-decoration:none;transition:all .15s}
+.t3-cta.fill{background:var(--accent);color:#fff}
+.t3-cta.fill:hover{background:var(--accent-l);color:var(--bg)}
+.t3-cta.outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.t3-cta.outline:hover{border-color:var(--accent-l);color:var(--accent-l)}
+
+.stories{padding:60px 0}
+.stories-ttl{font-family:'PT Serif',serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:24px;color:var(--text)}
+.stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
+@media(max-width:768px){.stories-grid{grid-template-columns:1fr}}
+.story-card{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.story-name{font-size:.88rem;font-weight:700;margin-bottom:3px;color:var(--text)}
+.story-day{font-size:.68rem;color:var(--accent-l);font-weight:600;margin-bottom:8px}
+.story-text{font-size:.78rem;color:var(--muted);line-height:1.5}
+.story-text strong{color:var(--accent-l)}
+.partners-ttl{font-size:.82rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}
+.partners-row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.partner{padding:10px 18px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--muted)}
+
+footer{padding:30px 0;border-top:1px solid var(--border);background:var(--bg2)}
+footer .container{display:flex;flex-direction:column;gap:10px;font-size:.62rem;color:var(--muted)}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.footer-legal{text-align:center;line-height:1.4}
+.disclaimer-bar{padding:10px 0;text-align:center;font-size:.62rem;color:var(--muted);font-style:italic;background:var(--bg2);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container">
+<a href="index.html" class="logo"><img src="favicon.svg" alt="" class="logo-icon-img">Renova<span>Via</span></a>
+<div class="nav-links">
+<a href="#formula" class="nav-hide">Методология</a>
+<a href="#tariffs">Тарифы</a>
+<a href="patients.html" class="nav-hide">Пациентам</a>
+<a href="about.html" class="nav-hide">О проекте</a>
+<a href="auth.php?action=login-form" id="nav-login">Войти</a>
+<a href="register.html" class="nav-cta" id="nav-start">Начать путь</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-bg">??</div>
+<div class="container">
+<div class="hero-photo"><img src="founder.jpg" alt="Константин Емельянов — основатель RenovaVia" width="160" height="210"><div class="hero-photo-cap">Константин Емельянов<br><span>основатель, 553-й день пути</span></div></div>
+<div>
+<h1>После инсульта жизнь <em>не заканчивается</em></h1>
+<div class="hero-sub">RenovaVia — цифровой маршрут восстановления для пациента и семьи. Не лечение. Не обещание чуда. А навигатор, где каждый день — шаг вперёд.</div>
+<div class="hero-btns">
+<a href="register.html" class="btn-green">?? Начать путь</a>
+<a href="about.html#my-story" class="btn-ghost">? Узнать мою историю</a>
+</div>
+<div class="hero-note">Проект создан человеком, который сам проходит этот путь.</div>
+</div>
+</div>
+</section>
+
+<section class="formula" id="formula">
+<div class="container">
+<div class="formula-ttl">Как работает RenovaVia</div>
+<div class="formula-grid">
+<div class="formula-card"><div class="formula-icon">??</div><div class="formula-who">Пациент</div><div class="formula-what">видит путь</div></div>
+<div class="formula-card"><div class="formula-icon">????????</div><div class="formula-who">Семья</div><div class="formula-what">видит контроль</div></div>
+<div class="formula-card"><div class="formula-icon">?????</div><div class="formula-who">Специалист</div><div class="formula-what">видит динамику</div></div>
+<div class="formula-card"><div class="formula-icon">??</div><div class="formula-who">Система</div><div class="formula-what">видит риски</div></div>
+</div>
+<div class="formula-arrow">Все работают по одной карте восстановления ></div>
+<div class="formula-model">
+<span class="fm-life">Жизнь</span>><span class="fm-path">Путь</span>><span class="fm-family">Семья</span>><span class="fm-progress">Прогресс</span>><span class="fm-new">Новая жизнь</span>
+</div>
+<div class="formula-note">Другие: Статья > Упражнение > Контроль. Мы: Жизнь > Путь > Семья > Прогресс > Новая жизнь</div>
+</div>
+</section>
+
+<section class="path-section" id="path">
+<div class="container">
+<div class="path-ttl">Ваш путь восстановления</div>
+<div class="path-sub">Уровень открывается, когда вы готовы. Не понижается никогда. Достижения не отбираются.</div>
+<div class="path-h">
+<div class="path-step"><span class="path-emoji">??</span><div class="path-name">1. Первые шаги</div><div class="path-desc">Привыкнуть к новой реальности. Давление, дневник, 5 миссий</div></div>
+<div class="path-arr">></div>
+<div class="path-step now"><span class="path-emoji">??</span><div class="path-name">2. Стабильность</div><div class="path-desc">Полезные действия > привычка. Графики, цели, план недели</div></div>
+<div class="path-arr">></div>
+<div class="path-step"><span class="path-emoji">??</span><div class="path-name">3. Возвращение активности</div><div class="path-desc">Конкретные навыки по вашему маршруту</div></div>
+<div class="path-arr">></div>
+<div class="path-step"><span class="path-emoji">??</span><div class="path-name">4. Независимость</div><div class="path-desc">Максимальная самостоятельность</div></div>
+<div class="path-arr">></div>
+<div class="path-step"><span class="path-emoji">??</span><div class="path-name">5. Новый маршрут</div><div class="path-desc">Не восстановление — новая жизнь</div></div>
+</div>
+<div class="path-note">5 маршрутов восстановления — программа подстраивается под вашу ситуацию</div>
+<div class="routes-box">
+<div class="routes-ttl">5 маршрутов</div>
+<div class="routes-grid">
+<div class="route-card"><div class="route-icon">??</div><div class="route-name">А Лёгкое</div><div class="route-desc">Минимальные последствия</div></div>
+<div class="route-card b"><div class="route-icon">??</div><div class="route-name">Б Двигательное</div><div class="route-desc">Движение и координация</div></div>
+<div class="route-card"><div class="route-icon">??</div><div class="route-name">В Речевое</div><div class="route-desc">Речь и коммуникация</div></div>
+<div class="route-card"><div class="route-icon">??</div><div class="route-name">Г Когнитивное</div><div class="route-desc">Память и мышление</div></div>
+<div class="route-card"><div class="route-icon">??</div><div class="route-name">Д Комплексное</div><div class="route-desc">Несколько доменов</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tariffs" id="tariffs">
+<div class="container">
+<div class="tariffs-ttl">Тарифы</div>
+<div class="tariffs-grid">
+<div class="t3">
+<div class="t3-icon">??</div>
+<div class="t3-name">RenovaVia Защита</div>
+<div class="t3-desc">Снижение риска инсульта</div>
+<div class="t3-price">290?<span>/мес</span></div>
+<ul class="t3-list"><li>Профилактические упражнения</li><li>Гимнастика для сосудов</li><li>Трекер давления и пульс</li><li>Чат-бот поддержки</li><li>Дневник здоровья</li><li>Напоминания о контроле показателей</li><li>База полезных материалов</li><li>Рекомендации по профилактике инсульта</li><li>Скидки и предложения партнёров</li></ul>
+<a href="register.html" class="t3-cta outline">Подписаться</a>
+</div>
+<div class="t3 flag">
+<div class="t3-badge">Флагман</div>
+<div class="t3-icon">??</div>
+<div class="t3-name">RenovaVia Восстановление</div>
+<div class="t3-desc">Возвращение к активной жизни</div>
+<div class="t3-price">490?<span>/мес</span></div>
+<ul class="t3-list"><li>Всё из тарифа «Защита»</li><li>Полная библиотека методик восстановления (8 методичек)</li><li>Дневник восстановления с графиками прогресса</li><li>Трекер ежедневной активности</li><li>Упражнения для восстановления движений</li><li>Упражнения для когнитивных функций</li><li>Рекомендации по восстановлению речи</li><li>Календарь занятий</li><li>Цели и этапы восстановления</li><li>Дневник самочувствия</li><li>Методические материалы для родственников</li><li>Приоритетный доступ к новым сервисам платформы</li></ul>
+<a href="register.html" class="t3-cta fill">Подписаться</a>
+</div>
+<div class="t3">
+<div class="t3-badge pilot">Пилотный проект</div>
+<div class="t3-icon">?</div>
+<div class="t3-name">RenovaVia Сопровождение</div>
+<div class="t3-desc">Полная поддержка пациента и семьи</div>
+<div class="t3-price">990?<span>/мес</span></div>
+<ul class="t3-list"><li>Всё из тарифа «RenovaVia Восстановление»</li><li>Персональный маршрут восстановления</li><li>Индивидуальная программа реабилитации</li><li>Контроль выполнения программы</li><li>Персональный куратор восстановления</li><li>Консультационное сопровождение специалистов</li><li>Анализ динамики восстановления</li><li>Ежемесячная корректировка плана</li><li>Приоритетная поддержка</li><li>Закрытое сообщество участников</li><li>Семейный кабинет для родственников</li><li>Подбор медицинских центров и специалистов</li><li>Подбор диагностических обследований</li><li>Рекомендации по повторным обследованиям</li><li>Контроль факторов риска повторного инсульта</li><li>Специализированные программы физической активности</li><li>Восстановительные занятия в бассейне (партнёрские программы)</li><li>Специальные методики реабилитации от партнёров</li><li>Персональные рекомендации по образу жизни</li><li>Расширенная аналитика прогресса</li></ul>
+<span class="t3-cta outline" style="opacity:.5;cursor:default">Скоро</span>
+</div>
+<div class="t3 year">
+<div class="t3-badge year-badge">Годовая защита</div>
+<div class="t3-icon">??</div>
+<div class="t3-name">Годовая подписка</div>
+<div class="t3-desc">На базе тарифа «RenovaVia Восстановление» · 408 ?/мес · Экономия 17%</div>
+<div class="t3-price">4 900?<span>/год</span></div>
+<ul class="t3-list"><li>Всё из тарифа «RenovaVia Восстановление»</li><li>408 ?/мес — экономия 17%</li><li>Один платёж на год</li><li>Дневник восстановления с графиками прогресса</li><li>Упражнения для восстановления движений</li><li>Упражнения для когнитивных функций</li><li>Рекомендации по восстановлению речи</li><li>Календарь занятий</li><li>Методические материалы для родственников</li><li>Приоритетный доступ к новым сервисам</li><li>8 методичек восстановления</li><li>Трекер давления и пульс</li><li>Дневник здоровья</li><li>Чат-бот поддержки</li></ul>
+<a href="register.html" class="t3-cta fill">Подписаться на год</a>
+</div>
+<div class="t3 b2b">
+<div class="t3-badge b2b-badge">B2B — для клиник</div>
+<div class="t3-icon">??</div>
+<div class="t3-name">B2B для клиник</div>
+<div class="t3-desc">Дашборд врача и управление пациентами</div>
+<div class="t3-price">30 000?<span>/мес</span></div>
+<ul class="t3-list"><li>Дашборд врача</li><li>Управление пациентами клиники</li><li>Интеграция с МИС</li><li>API для автоматизации</li><li>Статистика и аналитика</li><li>Размещение программ реабилитации</li><li>Приём пациентов онлайн</li><li>Видеосвязь с пациентами</li><li>Назначения и контроль выполнения</li><li>Рейтинг и отзывы</li><li>Совместная работа с другими специалистами</li><li>Приоритетная техподдержка</li></ul>
+<span class="t3-cta outline" style="opacity:.5;cursor:default">Скоро</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="stories" id="stories">
+<div class="container">
+<div class="stories-ttl">Истории людей</div>
+<div class="stories-grid">
+<div class="story-card"><div class="story-name">Константин</div><div class="story-day">127 день пути · Маршрут Б</div><div class="story-text">Первый <strong>самостоятельный выход на улицу</strong>. Затем — прогулка 15 минут. Затем — поход в магазин. Сейчас — готовит завтрак сам.</div></div>
+<div class="story-card"><div class="story-name">Мария</div><div class="story-day">203 день пути · Маршрут Г</div><div class="story-text">Вернулась к <strong>любимому хобби — вязанию</strong>. Сначала 10 минут, теперь час. Память восстанавливается.</div></div>
+</div>
+<div class="partners-ttl">Партнёры</div>
+<div class="partners-row">
+<div class="partner">?? Клиники</div>
+<div class="partner">?? МРТ-центры</div>
+<div class="partner">?? Реабилитация</div>
+<div class="partner">?? Аптеки</div>
+<div class="partner">?? Нейропсихологи</div>
+</div>
+</div>
+</section>
+
+<div class="disclaimer-bar">
+RenovaVia не заменяет консультацию врача и не оказывает медицинские услуги. Платформа предназначена для информационной поддержки и самоорганизации.
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-links">
+<a href="privacy.html">Политика конфиденциальности</a>
+<a href="terms.html">Условия использования</a>
+<a href="contacts.html">Контакты</a>
+<a href="about.html">О проекте</a>
+<a href="patients.html">Пациентам</a>
+<a href="doctors.html">Специалистам</a>
+</div>
+<div class="footer-legal">ООО «РеноваВиа» · ИНН 5029299978 · ОГРН 1265000036905 · 141014, Мытищи, ул. Благовещенская, д 15, кв 86</div>
+</div>
+</footer>
+
+<script>
+fetch('/auth.php?action=me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+if(d.ok){
+var l=document.getElementById('nav-login');if(l){l.textContent='Маршрут';l.href='/register.html';}
+var s=document.getElementById('nav-start');if(s){s.textContent='Мой путь';s.href='/me.php';}
+}
+}).catch(function(){});
+</script>
+
+</body>
+</html>

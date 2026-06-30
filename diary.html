@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Дневник восстановления — RenovaVia</title>
+    <meta property="og:title" content="Дневник восстановления — RenovaVia">
+    <meta property="og:url" content="https://renovavia.ru/diary.html">
+    <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32"><link rel="icon" type="image/png" href="logo-192.png" sizes="192x192"><link rel="apple-touch-icon" href="logo-180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <style>
+        .diary-wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+        .diary-header{background:rgba(13,27,42,0.85);border:1px solid rgba(27,153,139,0.85);border-radius:16px;padding:28px;margin-bottom:24px}
+        .diary-header h1{color:#2dd4bf;font-size:24px;margin:0 0 8px;font-weight:700}
+        .diary-header p{color:rgba(255,255,255,0.85);margin:0;font-size:15px;line-height:1.6}
+        .diary-intro{background:rgba(233,196,106,0.85);border:2px solid #e9c46a;border-radius:12px;padding:20px;margin-bottom:24px;font-size:16px;line-height:1.7;color:#0d1b2a;font-weight:600}
+        .diary-intro strong{color:#1b3a4b}
+        .diary-nav{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+        .diary-nav button{padding:8px 16px;border-radius:8px;border:1px solid rgba(27,153,139,0.85);background:rgba(27,153,139,0.85);color:#2dd4bf;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+        .diary-nav button:hover,.diary-nav button.active{background:rgba(27,153,139,0.85);border-color:rgba(27,153,139,0.85)}
+        .diary-nav button.current-month{background:rgba(233,196,106,0.25);border-color:rgba(233,196,106,0.85);color:#e9c46a;box-shadow:0 0 10px rgba(233,196,106,0.3)}
+        .diary-nav button.active{box-shadow:0 0 8px rgba(27,153,139,0.85)}
+        .diary-table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(27,153,139,0.85);background:rgba(13,27,42,0.8)}
+        .diary-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+        .diary-table th{background:rgba(27,153,139,0.85);color:#2dd4bf;padding:10px 8px;border-bottom:2px solid rgba(27,153,139,0.85);font-weight:700;text-align:center;white-space:nowrap;font-size:13px}
+        .diary-table th:first-child{text-align:left;padding-left:14px}
+        .diary-table td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,0.85);text-align:center;vertical-align:middle}
+        .diary-table td:first-child{text-align:left;padding-left:14px;color:rgba(255,255,255,0.9);font-weight:600;white-space:nowrap;font-size:14px}
+        .diary-table tr:hover td{background:rgba(27,153,139,0.85)}
+        .month-row td{background:rgba(27,153,139,0.85)!important;font-weight:700;color:#2dd4bf;font-size:15px;padding:10px 8px;border-bottom:1px solid rgba(27,153,139,0.85)}
+        .diary-input{width:100%;max-width:70px;background:rgba(0,0,0,0.85);border:1px solid rgba(255,255,255,0.85);border-radius:6px;padding:7px 8px;color:#f0ece2;font-size:14px;text-align:center;transition:border-color .2s}
+        .diary-input:focus{outline:none;border-color:rgba(27,153,139,0.85);background:rgba(0,0,0,0.85)}
+        .diary-input::placeholder{color:rgba(255,255,255,0.85)}
+        .diary-input.has-value{border-color:rgba(233,196,106,0.85);background:rgba(0,0,0,0.85)}
+        .diary-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+        .diary-actions button{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+        .btn-save{background:linear-gradient(135deg,#1b998b,#2dd4bf);color:#0d1b2a}
+        .btn-save:hover{opacity:0.9;transform:translateY(-1px)}
+        .btn-export{background:rgba(233,196,106,0.85);border:1px solid rgba(233,196,106,0.85);color:#e9c46a}
+        .btn-export:hover{background:rgba(233,196,106,0.85)}
+        .btn-clear{background:rgba(220,50,50,0.85);border:1px solid rgba(220,50,50,0.85);color:#e06060;font-size:13px}
+        .btn-clear:hover{background:rgba(220,50,50,0.85)}
+        .diary-msg{font-size:13px;margin-top:10px;padding:8px 14px;border-radius:8px;display:none}
+        .diary-msg.show{display:block}
+        .diary-msg.ok{background:rgba(27,153,139,0.85);color:#2dd4bf}
+        .diary-vessels{margin-top:32px;background:rgba(13,27,42,0.8);border:1px solid rgba(27,153,139,0.85);border-radius:12px;padding:24px}
+        .diary-vessels h3{color:#2dd4bf;margin:0 0 12px;font-size:17px;font-weight:700}
+        .diary-vessels p{color:rgba(255,255,255,0.8);font-size:15px;line-height:1.7;margin:0 0 16px}
+        .vessel-checklist{list-style:none;padding:0;margin:0}
+        .vessel-checklist li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.85);display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,0.85)}
+        .vessel-checklist li:last-child{border-bottom:none}
+        .vessel-check{width:20px;height:20px;border-radius:6px;border:2px solid rgba(27,153,139,0.85);background:rgba(0,0,0,0.85);cursor:pointer;display:flex;align-items:center;justify-content:center;color:transparent;font-size:12px;transition:all .2s;flex-shrink:0}
+        .vessel-check.checked{background:rgba(27,153,139,0.85);color:#2dd4bf;border-color:#2dd4bf}
+        .vessel-check:hover{border-color:#2dd4bf}
+        .vessel-label{flex:1}
+        .vessel-freq{color:rgba(255,255,255,0.75);font-size:13px;white-space:nowrap}
+        .diary-graphs{margin-top:32px;background:rgba(13,27,42,0.85);border:2px solid rgba(233,196,106,0.6);border-radius:14px;padding:28px}
+        .diary-graphs h3{color:#e9c46a;margin:0 0 8px;font-size:20px;font-weight:700}
+        .diary-graphs>p{color:rgba(255,255,255,0.85);margin:0 0 24px;font-size:15px;line-height:1.6}
+        .graph-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        @media(max-width:700px){.graph-grid{grid-template-columns:1fr}}
+        .graph-card{background:rgba(0,0,0,0.4);border:1px solid rgba(27,153,139,0.5);border-radius:12px;padding:20px}
+        .graph-card h4{color:#2dd4bf;font-size:16px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+        .graph-card h4 span{font-size:13px;color:#e9c46a;font-weight:600}
+        .graph-card .graph-trend{font-size:13px;color:rgba(255,255,255,0.7);margin:0 0 12px}
+        .graph-card canvas{width:100%;border-radius:8px;display:block}
+        .lock-msg{text-align:center;padding:60px 20px}
+        .lock-msg h2{color:#e9c46a;font-size:22px;margin-bottom:12px}
+        .lock-msg p{font-size:16px;color:rgba(255,255,255,0.7)}
+        @media(max-width:700px){.diary-wrap{padding:16px 8px 40px}.diary-header h1{font-size:20px}.diary-input{max-width:54px;font-size:12px;padding:5px 4px}.diary-table{font-size:12px}.graph-grid{grid-template-columns:1fr}}
+    </style>
+<script src="nav.js?v=2" defer></script></head>
+<body style="visibility:hidden">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ti-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14"/><path d="M4 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="ti-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/></symbol>
+  <symbol id="ti-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3l1 2H5l1-2v-3a7 7 0 0 1 4-6"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ti-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 4h-1a2 2 0 0 0-2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 1 0 12 0v-3"/><path d="M11 3v2"/><path d="M6 3v2"/><path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></symbol>
+  <symbol id="ti-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></symbol>
+  <symbol id="ti-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 0 1 7.5 6.572"/></symbol>
+  <symbol id="ti-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M9 12l2 2l4-4"/></symbol>
+  <symbol id="ti-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3-5a9 9 0 0 0 6-8a3 3 0 0 0-3-3a9 9 0 0 0-8 6a6 6 0 0 0-5 3"/><path d="M7 14a6 6 0 0 0-3 6a6 6 0 0 0 6-3"/><path d="M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></symbol>
+  <symbol id="ti-building-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21l18 0"/><path d="M5 21v-16a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/><path d="M10 9l4 0"/><path d="M12 7l0 4"/></symbol>
+  <symbol id="ti-grip-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M5 15m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/><path d="M12 15m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/><path d="M19 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M19 15m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol>
+</svg>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img  src="logo-56.png" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+    <div class="diary-wrap">
+        <a href="me.php" style="display:inline-flex;align-items:center;gap:6px;color:#e9c46a;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:20px;padding:8px 16px;background:rgba(0,0,0,0.85);border:1px solid rgba(233,196,106,0.85);border-radius:8px">&larr; Назад в кабинет</a>
+        <div class="diary-header">
+            <h1>Дневник восстановления</h1>
+            <p>Отслеживайте ежедневные показатели. Записывайте данные о самочувствии и анализируйте динамику.</p>
+        </div>
+        <div class="diary-intro">
+            <strong>Важно: за каждый</strong> отмечайте вы минимум три показателя в неделю. Начните с малого и постепенно увеличивайте нагрузку. Не пропускайте занятия, чтобы не терять набранный прогресс.
+        </div>
+        <div class="diary-quick" id="quickEntry" style="background:rgba(0,0,0,0.85);border:2px solid rgba(233,196,106,0.85);border-radius:12px;padding:20px;margin-bottom:20px">
+            <h3 style="color:#e9c46a;margin:0 0 14px;font-size:17px;font-weight:700">Быстрая запись</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px">
+                <label style="font-size:14px;color:#f0ece2;display:flex;flex-direction:column;gap:6px;font-weight:600">Пройдено (км)<input class="diary-input" type="text" id="qKm" placeholder="0" style="max-width:100%;background:rgba(0,0,0,0.85);border-color:rgba(255,255,255,0.85);color:#f0ece2;font-size:15px"></label>
+                <label style="font-size:14px;color:#f0ece2;display:flex;flex-direction:column;gap:6px;font-weight:600">Вес (кг)<input class="diary-input" type="text" id="qWeight" placeholder="0" style="max-width:100%;background:rgba(0,0,0,0.85);border-color:rgba(255,255,255,0.85);color:#f0ece2;font-size:15px"></label>
+                <label style="font-size:14px;color:#f0ece2;display:flex;flex-direction:column;gap:6px;font-weight:600">Давление<input class="diary-input" type="text" id="qBp" placeholder="120/80" style="max-width:100%;background:rgba(0,0,0,0.85);border-color:rgba(255,255,255,0.85);color:#f0ece2;font-size:15px"></label>
+                <label style="font-size:14px;color:#f0ece2;display:flex;flex-direction:column;gap:6px;font-weight:600">Сон (>7 ч)<input class="diary-input" type="text" id="qSleep" placeholder="7+" style="max-width:100%;background:rgba(0,0,0,0.85);border-color:rgba(255,255,255,0.85);color:#f0ece2;font-size:15px"></label>
+            </div>
+            <button class="btn-save" style="font-size:15px;padding:10px 20px" onclick="quickSave()">Сохранить в таблицу</button>
+            <span id="quickMsg" style="font-size:14px;color:#e9c46a;margin-left:10px;display:none">Сохранено!</span>
+        </div>
+        <div class="diary-nav" id="diaryNav"></div>
+        <div class="diary-table-wrap">
+            <table class="diary-table" id="diaryTable">
+                <thead>
+                    <tr>
+                        <th>Неделя</th>
+                        <th>Пройдено (км)</th>
+                        <th>Вес (кг)</th>
+                        <th>Давление</th>
+                        <th>Сон (>7 ч)</th>
+                    </tr>
+                </thead>
+                <tbody id="diaryBody"></tbody>
+            </table>
+        </div>
+        <div class="diary-actions">
+            <button class="btn-save" onclick="saveDiary()">Сохранить</button>
+            <button class="btn-export" onclick="exportDiary()">Экспорт CSV</button>
+            <button class="btn-clear" onclick="clearDiary()">Очистить</button>
+        </div>
+        <div class="diary-msg" id="diaryMsg"></div>
+
+        <div class="diary-vessels">
+            <h3>Чек-лист сосудистых обследований</h3>
+            <p>Проверяйте вовремя сосудистые обследования. Регулярный контроль снижает риск повторного инсульта.</p>
+            <ul class="vessel-checklist" id="vesselChecklist"></ul>
+        </div>
+
+        <div class="diary-graphs">
+            <h3>Графики восстановления</h3>
+            <p>Визуализация динамики ключевых показателей за год. Накапливайте данные и отслеживайте прогресс.</p>
+            <div class="graph-grid">
+                <div class="graph-card">
+                    <h4>🏃 Пройдено (км) <span id="kmTrend"></span></h4>
+                    <p class="graph-trend" id="kmTrendText">Нет данных</p>
+                    <canvas id="graphKm" width="400" height="180"></canvas>
+                </div>
+                <div class="graph-card">
+                    <h4>⚖️ Вес (кг) <span id="weightTrend"></span></h4>
+                    <p class="graph-trend" id="weightTrendText">Нет данных</p>
+                    <canvas id="graphWeight" width="400" height="180"></canvas>
+                </div>
+                <div class="graph-card">
+                    <h4>🩸 Давление <span id="bpTrend"></span></h4>
+                    <p class="graph-trend" id="bpTrendText">Нет данных</p>
+                    <canvas id="graphBp" width="400" height="180"></canvas>
+                </div>
+                <div class="graph-card">
+                    <h4>😴 Сон (ч) <span id="sleepTrend"></span></h4>
+                    <p class="graph-trend" id="sleepTrendText">Нет данных</p>
+                    <canvas id="graphSleep" width="400" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">🔊 Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">⏩ Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var COLS = ['km','weight','bp','sleep'];
+var STORAGE_KEY = 'rv_diary_' + new Date().getFullYear();
+var CHECK_KEY = 'rv_vessel_checks';
+
+var VESSEL_CHECKS = [
+    {id:'ecg', name:'ЭКГ (электрокардиограмма)', freq:'1 раз в год'},
+    {id:'neck_us', name:'УЗИ шейных сосудов', freq:'1 раз в год'},
+    {id:'lipid', name:'Липидограмма (холестерин, ЛПНП, ЛПВП)', freq:'1 раз в год'},
+    {id:'glucose', name:'Глюкоза натощак / HbA1c', freq:'1 раз в год'},
+    {id:'bp_monitor', name:'Суточное мониторирование АД', freq:'По необходимости'},
+    {id:'mri_brain', name:'МРТ головного мозга', freq:'По показаниям'},
+    {id:'coag', name:'Коагулограмма (МНО, АЧТВ)', freq:'1 раз в год'},
+    {id:'creatinine', name:'Креатинин, СКФ (почечная функция)', freq:'1 раз в год'},
+    {id:'eye', name:'Осмотр глазного дна', freq:'1 раз в год'},
+    {id:'carotid_imt', name:'Каротидная интима-медиа (КИМ) сонных артерий', freq:'1 раз в 2 года'}
+];
+
+function loadDiary() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { return {}; }
+}
+function loadChecks() {
+    try { return JSON.parse(localStorage.getItem(CHECK_KEY)) || {}; } catch(e) { return {}; }
+}
+
+var currentMonth = new Date().getMonth();
+
+function buildNav() {
+    var nav = document.getElementById('diaryNav');
+    var data = loadDiary();
+    nav.innerHTML = '';
+    MONTHS.forEach(function(m, i) {
+        var btn = document.createElement('button');
+        btn.textContent = m.substring(0,3);
+        var hasData = false;
+        for (var w = 1; w <= 4; w++) {
+            var row = data[i + '_' + w];
+            if (row && COLS.some(function(c){ return row[c]; })) { hasData = true; break; }
+        }
+        if (hasData) btn.classList.add('active');
+        if (i === currentMonth) btn.classList.add('current-month');
+        btn.addEventListener('click', function() {
+            currentMonth = i;
+            buildTable();
+            buildNav();
+        });
+        nav.appendChild(btn);
+    });
+}
+
+function buildTable() {
+    var body = document.getElementById('diaryBody');
+    var data = loadDiary();
+    body.innerHTML = '';
+    var mi = currentMonth;
+    var mr = document.createElement('tr');
+    mr.className = 'month-row';
+    mr.innerHTML = '<td colspan="5">' + MONTHS[mi] + '</td>';
+    body.appendChild(mr);
+    for (var w = 1; w <= 4; w++) {
+        var key = mi + '_' + w;
+        var row = data[key] || {};
+        var tr = document.createElement('tr');
+        var weekCell = '<td>Неделя ' + w + '</td>';
+        var cells = COLS.map(function(c) {
+            var val = row[c] || '';
+            var cls = val ? ' has-value' : '';
+            var ph = c === 'km' ? '0' : c === 'weight' ? '0' : c === 'bp' ? '120/80' : c === 'sleep' ? '7+' : '';
+            return '<td><input class="diary-input' + cls + '" type="text" data-key="' + key + '" data-col="' + c + '" value="' + esc(val) + '" placeholder="' + ph + '"></td>';
+        }).join('');
+        tr.innerHTML = weekCell + cells;
+        body.appendChild(tr);
+    }
+    body.addEventListener('input', function(e) {
+        var inp = e.target;
+        if (!inp.classList.contains('diary-input')) return;
+        var d = loadDiary();
+        var k = inp.dataset.key;
+        if (!d[k]) d[k] = {};
+        d[k][inp.dataset.col] = inp.value.trim();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch(e) {}
+        inp.classList.toggle('has-value', !!inp.value.trim());
+        updateNav();
+        renderGraphs();
+    });
+}
+
+function buildChecklist() {
+    var ul = document.getElementById('vesselChecklist');
+    var checks = loadChecks();
+    ul.innerHTML = '';
+    VESSEL_CHECKS.forEach(function(item) {
+        var li = document.createElement('li');
+        var checked = checks[item.id] ? ' checked' : '';
+        li.innerHTML = '<div class="vessel-check' + checked + '" data-id="' + item.id + '">' + (checks[item.id] ? '?' : '') + '</div><span class="vessel-label">' + item.name + '</span><span class="vessel-freq">' + item.freq + '</span>';
+        ul.appendChild(li);
+    });
+    ul.addEventListener('click', function(e) {
+        var chk = e.target.closest('.vessel-check');
+        if (!chk) return;
+        var id = chk.dataset.id;
+        var c = loadChecks();
+        c[id] = !c[id];
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(c)); } catch(e) {}
+        chk.classList.toggle('checked', c[id]);
+        chk.textContent = c[id] ? '?' : '';
+    });
+}
+
+function updateNav() {
+    var btns = document.querySelectorAll('.diary-nav button');
+    var data = loadDiary();
+    btns.forEach(function(btn, i) {
+        var hasData = false;
+        for (var w = 1; w <= 4; w++) {
+            var row = data[i + '_' + w];
+            if (row && COLS.some(function(c){ return row[c]; })) { hasData = true; break; }
+        }
+        btn.classList.toggle('active', hasData);
+    });
+}
+
+function saveDiary() {
+    var msg = document.getElementById('diaryMsg');
+    msg.className = 'diary-msg show ok';
+    msg.textContent = 'Данные успешно сохранены. Показатели зафиксированы в дневнике восстановления.';
+    setTimeout(function(){ msg.classList.remove('show'); }, 3000);
+}
+
+function exportDiary() {
+    var data = loadDiary();
+    var lines = ['Неделя,Пройдено км,Вес кг,Давление,Сон'];
+    MONTHS.forEach(function(m, mi) {
+        for (var w = 1; w <= 4; w++) {
+            var row = data[mi + '_' + w] || {};
+            lines.push(m + ' нед ' + w + ',' + (row.km||'') + ',' + (row.weight||'') + ',' + (row.bp||'') + ',' + (row.sleep||''));
+        }
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'renovavia-diary-' + new Date().getFullYear() + '.csv';
+    a.click();
+}
+
+function clearDiary() {
+    if (!confirm('Очистить все записи?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(CHECK_KEY);
+    buildTable();
+    buildChecklist();
+    updateNav();
+}
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function quickSave() {
+    var now = new Date();
+    var mi = now.getMonth();
+    var wn = Math.min(4, Math.ceil(now.getDate() / 7));
+    var key = mi + '_' + wn;
+    var d = loadDiary();
+    if (!d[key]) d[key] = {};
+    var km = document.getElementById('qKm').value.trim();
+    var wt = document.getElementById('qWeight').value.trim();
+    var bp = document.getElementById('qBp').value.trim();
+    var sl = document.getElementById('qSleep').value.trim();
+    if (km) d[key].km = km;
+    if (wt) d[key].weight = wt;
+    if (bp) d[key].bp = bp;
+    if (sl) d[key].sleep = sl;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch(e) {}
+    updateNav();
+    var msg = document.getElementById('quickMsg');
+    msg.style.display = 'inline';
+    setTimeout(function(){ msg.style.display = 'none'; }, 2000);
+    var roadmapChecks1 = {};
+    try { roadmapChecks1 = JSON.parse(localStorage.getItem('rv_roadmap_1_checks')) || {}; } catch(e) {}
+    if (bp) roadmapChecks1.bp_control = true;
+    if (sl && parseInt(sl) >= 7) roadmapChecks1.sleep_7plus = true;
+    if (wt) roadmapChecks1.weight_logged = true;
+    try { localStorage.setItem('rv_roadmap_1_checks', JSON.stringify(roadmapChecks1)); } catch(e) {}
+    renderGraphs();
+}
+
+function drawGraph(canvasId, values, labels, color, unit, idealRange) {
+    var canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var pad = {top:20, right:15, bottom:35, left:45};
+    var gW = W - pad.left - pad.right;
+    var gH = H - pad.top - pad.bottom;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(0, 0, W, H);
+
+    if (values.length < 1) {
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.font = '14px PT Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText('Нет данных для графика', W/2, H/2);
+        return;
+    }
+
+    var minV = Math.min.apply(null, values.filter(function(v){return v!==null}));
+    var maxV = Math.max.apply(null, values.filter(function(v){return v!==null}));
+    if (idealRange) {
+        minV = Math.min(minV, idealRange[0]);
+        maxV = Math.max(maxV, idealRange[1]);
+    }
+    var range = maxV - minV || 1;
+    minV -= range * 0.1;
+    maxV += range * 0.1;
+    range = maxV - minV;
+
+    function yPos(v) { return pad.top + gH - ((v - minV) / range) * gH; }
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1;
+    for (var i = 0; i <= 4; i++) {
+        var y = pad.top + (gH / 4) * i;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+        var vLabel = (maxV - (range / 4) * i).toFixed(1);
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.font = '11px PT Sans';
+        ctx.textAlign = 'right';
+        ctx.fillText(vLabel, pad.left - 6, y + 4);
+    }
+
+    if (idealRange) {
+        var y1 = yPos(idealRange[1]);
+        var y2 = yPos(idealRange[0]);
+        ctx.fillStyle = 'rgba(27,153,139,0.1)';
+        ctx.fillRect(pad.left, y1, gW, y2 - y1);
+        ctx.strokeStyle = 'rgba(27,153,139,0.3)';
+        ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(pad.left, y1); ctx.lineTo(W - pad.right, y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.left, y2); ctx.lineTo(W - pad.right, y2); ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    var step = values.length > 1 ? gW / (values.length - 1) : gW / 2;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    var started = false;
+    for (var i = 0; i < values.length; i++) {
+        if (values[i] === null) continue;
+        var x = pad.left + (values.length > 1 ? step * i : gW / 2);
+        var y = yPos(values[i]);
+        if (!started) { ctx.moveTo(x, y); started = true; }
+        else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    for (var i = 0; i < values.length; i++) {
+        if (values[i] === null) continue;
+        var x = pad.left + (values.length > 1 ? step * i : gW / 2);
+        var y = yPos(values[i]);
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#f0ece2';
+        ctx.font = '11px PT Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText(values[i].toFixed(1), x, y - 8);
+    }
+
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.font = '10px PT Sans';
+    ctx.textAlign = 'center';
+    var maxLabels = Math.min(labels.length, 12);
+    var labelStep = Math.max(1, Math.floor(labels.length / maxLabels));
+    for (var i = 0; i < labels.length; i += labelStep) {
+        var x = pad.left + (labels.length > 1 ? step * i : gW / 2);
+        ctx.fillText(labels[i], x, H - 5);
+    }
+}
+
+function getGraphData() {
+    var data = loadDiary();
+    var points = [];
+    MONTHS.forEach(function(m, mi) {
+        for (var w = 1; w <= 4; w++) {
+            var row = data[mi + '_' + w] || {};
+            points.push({
+                label: m.substring(0,3) + ' н' + w,
+                km: row.km ? parseFloat(row.km) : null,
+                weight: row.weight ? parseFloat(row.weight) : null,
+                bpSys: row.bp ? parseInt(row.bp.split('/')[0]) : null,
+                bpDia: row.bp && row.bp.split('/')[1] ? parseInt(row.bp.split('/')[1]) : null,
+                sleep: row.sleep ? parseFloat(row.sleep) : null
+            });
+        }
+    });
+    return points;
+}
+
+function calcTrend(values) {
+    var filled = values.filter(function(v){return v!==null});
+    if (filled.length < 2) return {dir:0, text:'Недостаточно данных', emoji:''};
+    var last = filled[filled.length - 1];
+    var prev = filled[filled.length - 2];
+    var diff = last - prev;
+    var pct = prev !== 0 ? ((diff / prev) * 100).toFixed(0) : 0;
+    if (Math.abs(diff) < 0.01) return {dir:0, text:'Стабильно', emoji:'>'};
+    return diff > 0
+        ? {dir:1, text:'+' + pct + '%', emoji:'^'}
+        : {dir:-1, text:pct + '%', emoji:'v'};
+}
+
+function renderGraphs() {
+    var pts = getGraphData();
+    var labels = pts.map(function(p){return p.label});
+    var kmVals = pts.map(function(p){return p.km});
+    var wtVals = pts.map(function(p){return p.weight});
+    var bpSysVals = pts.map(function(p){return p.bpSys});
+    var sleepVals = pts.map(function(p){return p.sleep});
+
+    drawGraph('graphKm', kmVals, labels, '#2dd4bf', 'км', [3, 7]);
+    drawGraph('graphWeight', wtVals, labels, '#e9c46a', 'кг', null);
+    drawGraph('graphBp', bpSysVals, labels, '#e06060', 'мм рт.ст.', [90, 140]);
+    drawGraph('graphSleep', sleepVals, labels, '#7c6cf0', 'ч', [7, 9]);
+
+    var kmT = calcTrend(kmVals);
+    var wtT = calcTrend(wtVals);
+    var bpT = calcTrend(bpSysVals);
+    var slT = calcTrend(sleepVals);
+
+    function setTrend(id, textId, trend) {
+        var el = document.getElementById(id);
+        var txt = document.getElementById(textId);
+        if (!el || !txt) return;
+        el.textContent = trend.emoji;
+        el.style.color = trend.dir > 0 ? '#2dd4bf' : trend.dir < 0 ? '#e06060' : '#e9c46a';
+        txt.textContent = trend.text;
+    }
+    setTrend('kmTrend', 'kmTrendText', kmT);
+    setTrend('weightTrend', 'weightTrendText', wtT);
+    setTrend('bpTrend', 'bpTrendText', bpT);
+    setTrend('sleepTrend', 'sleepTrendText', slT);
+}
+
+renderGraphs();
+buildNav();
+buildTable();
+buildChecklist();
+
+function checkAccess(){
+    fetch('/auth.php?action=me',{credentials:'same-origin'})
+    .then(function(r){
+        if(r.status===401){showLock('Необходима авторизация');return null}
+        return r.json();
+    })
+    .then(function(data){
+        if(!data)return;
+        if(!data.ok){showLock('Ошибка авторизации');return}
+        var sub=data.subscription;
+        if(!sub||!sub.active){showLock('Нужна активная подписка');return}
+        var allowed=['support','support_family','yearly'];
+        if(allowed.indexOf(sub.service)===-1){showLock('Дневник доступен с тарифом Восстановление');return}
+        document.body.style.visibility='visible';
+    })
+    .catch(function(){showLock('Ошибка проверки доступа')});
+}
+
+function showLock(msg){
+    var wrap=document.querySelector('.diary-wrap');
+    if(!wrap)return;
+    var div=document.createElement('div');
+    div.className='lock-msg';
+    var h2=document.createElement('h2');
+    h2.textContent='🔒 '+msg;
+    var p=document.createElement('p');
+    var a=document.createElement('a');
+    a.href='me.php';
+    a.style.cssText='color:#2dd4bf;font-weight:700';
+    a.textContent='Перейти в личный кабинет';
+    p.appendChild(a);
+    div.appendChild(h2);
+    div.appendChild(p);
+    wrap.innerHTML='';
+    wrap.appendChild(div);
+    document.body.style.visibility='visible';
+}
+
+checkAccess();
+</script>
+</body>
+</html>

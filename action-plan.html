@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Алгоритм действий — Пациент и Создатель — RenovaVia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PT Sans', sans-serif; color: #1a2634; line-height: 1.7; -webkit-font-smoothing: antialiased; background: #f5f0e8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+        .page { background: white; padding: 48px 56px; margin-bottom: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(13,27,42,0.06); }
+        h1 { font-family: 'PT Serif', serif; font-size: 1.8rem; font-weight: 900; color: #0d1b2a; margin-bottom: 8px; }
+        h2 { font-family: 'PT Serif', serif; font-size: 1.35rem; font-weight: 700; color: #0d1b2a; margin: 32px 0 12px; border-bottom: 2px solid; padding-bottom: 6px; }
+        h2.patient { border-color: #1b998b; }
+        h2.creator { border-color: #e9c46a; }
+        h2.problem { border-color: #e76f51; }
+        h3 { font-size: 1.05rem; font-weight: 700; color: #0d1b2a; margin: 20px 0 8px; }
+        .subtitle { color: #6b7c8d; font-size: 0.95rem; margin-bottom: 24px; }
+        .highlight { background: #e8f4f3; border-left: 4px solid #1b998b; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        .highlight strong { color: #1b998b; }
+        .warn { background: #fef3f0; border-left: 4px solid #e76f51; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        .warn strong { color: #e76f51; }
+        .gold-box { background: #fdf8e8; border-left: 4px solid #e9c46a; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        .gold-box strong { color: #b8860b; }
+        .dark { background: #0d1b2a; color: white; padding: 20px 24px; border-radius: 10px; margin: 20px 0; }
+        .dark strong { color: #2ec4b6; }
+        .dark p { color: #c8d4e0; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+        th { background: #0d1b2a; color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+        td { padding: 10px 14px; border-bottom: 1px solid #e0dcd4; vertical-align: top; }
+        tr:nth-child(even) td { background: #f9f6f0; }
+        ul, ol { margin: 8px 0 8px 24px; }
+        li { margin-bottom: 4px; }
+        .step-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+        .step-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; font-weight: 800; font-size: 1rem; flex-shrink: 0; color: white; }
+        .step-num.teal { background: #1b998b; }
+        .step-num.gold { background: #e9c46a; color: #0d1b2a; }
+        .step-num.red { background: #e76f51; }
+        .step-body { flex: 1; }
+        .step-body p { margin-top: 2px; color: #6b7c8d; font-size: 0.92rem; }
+        .step-body strong { color: #0d1b2a; }
+        .tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+        .tag-green { color: #1b998b; background: #e8f4f3; }
+        .tag-red { color: #e76f51; background: #fef3f0; }
+        .tag-gold { color: #b8860b; background: #fdf8e8; }
+        .tag-blue { color: #1b998b; background: #e8f4f3; }
+        .timeline { position: relative; padding-left: 32px; margin: 20px 0; }
+        .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: #e0dcd4; }
+        .tl-item { position: relative; margin-bottom: 20px; }
+        .tl-item::before { content: ''; position: absolute; left: -23px; top: 8px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; background: white; }
+        .tl-item.teal::before { border-color: #1b998b; background: #1b998b; }
+        .tl-item.gold::before { border-color: #e9c46a; background: #e9c46a; }
+        .tl-item.red::before { border-color: #e76f51; background: #e76f51; }
+        .tl-item h4 { font-size: 0.95rem; font-weight: 700; color: #0d1b2a; margin-bottom: 2px; }
+        .tl-item p { font-size: 0.88rem; color: #6b7c8d; }
+        .footer-text { text-align: center; color: #6b7c8d; font-size: 0.78rem; margin-top: 32px; }
+        @media print {
+            body { background: white; }
+            .page { box-shadow: none; border-radius: 0; padding: 24px 32px; page-break-inside: avoid; }
+            .container { padding: 0; }
+        }
+    </style>
+
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<main id="main-content">
+<div class="container">
+
+<div class="page">
+    <h1>Алгоритм действий</h1>
+    <div class="subtitle">Два лица Котямбы: Пациент #001 и Создатель платформы.<br>Что делать пошагово. Какие сложности ждут. Как решаем.<br>Версия: май 2026 | renovavia.ru</div>
+
+    <div class="gold-box">
+        <strong>Два лица Емельянова К.А.:</strong> Пациент «Котямба» #001 и Создатель платформы. Как пациент — ты Котямба. Как директор ООО — ты Емельянов Константин Александрович. Личный опыт восстановления = главный актив проекта. Но это и главная сложность — быть одновременно врачом и больным.
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ 1: ПАЦИЕНТ -->
+<!-- ============================================================ -->
+
+<div class="page">
+    <h2 class="patient">Часть 1. Я — пациент на RenovaVia</h2>
+
+    <h3>День 1: Регистрация</h3>
+    <div class="step-row"><span class="step-num teal">1</span><div class="step-body"><strong>Заходишь на renovavia.ru/register</strong><p>Выбираешь роль «Пациент». Вводишь телефон. Подтверждаешь SMS-кодом.</p></div></div>
+    <div class="step-row"><span class="step-num teal">2</span><div class="step-body"><strong>Заполняешь профиль</strong><p>Имя, email, пароль. Два согласия (152-ФЗ + условия). Готово.</p></div></div>
+    <div class="step-row"><span class="step-num teal">3</span><div class="step-body"><strong>Попадаешь в бесплатный уровень</strong><p>10 базовых упражнений. Упражнение дня. Дневник (шкала 1-10). Чат-бот. Блог.</p></div></div>
+
+    <h3>День 1-7: Знакомство</h3>
+    <div class="step-row"><span class="step-num teal">4</span><div class="step-body"><strong>Пробуешь базовые упражнения</strong><p>2 для руки, 2 для ноги, 2 для речи, 2 для когнитики, 2 для быта. Смотришь — что подходит, что тяжело.</p></div></div>
+    <div class="step-row"><span class="step-num teal">5</span><div class="step-body"><strong>Заполняешь дневник</strong><p>Каждый день — шкала 1-10. Как рука? Как нога? Как речь? Как настроение? Это твоя базовая линия — от неё будем мерить прогресс.</p></div></div>
+    <div class="step-row"><span class="step-num teal">6</span><div class="step-body"><strong>Смотришь блог / интервью</strong><p>Истории других пациентов. Понимаешь — ты не один. Это само по себе терапия.</p></div></div>
+
+    <h3>День 7-30: Бесплатный период</h3>
+    <div class="step-row"><span class="step-num teal">7</span><div class="step-body"><strong>Упражнение дня каждый день</strong><p>Система даёт 1 случайное упражнение. Заходишь — делаешь — отмечаешь. Формируешь привычку.</p></div></div>
+    <div class="step-row"><span class="step-num teal">8</span><div class="step-body"><strong>Настраиваешь 1 напоминание</strong><p>Бесплатный уровень — 1 время. Например, 10:00 каждый день. Push или Telegram.</p></div></div>
+    <div class="step-row"><span class="step-num teal">9</span><div class="step-body"><strong>Смотришь на свой тренд</strong><p>Через 2 недели дневник покажет: improving / stable / declining. Ты видишь свою динамику.</p></div></div>
+    <div class="step-row"><span class="step-num teal">10</span><div class="step-body"><strong>Решаешь — нужна ли подписка</strong><p>Если 10 упражнений мало > <span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление 190?/мес (полная библиотека, персональная программа, графики) или <span style="color:#1b998b;font-weight:700">RenovaVia</span> Сопровождение 290?/мес (отчёт опекуну, инструкции по уходу).</p></div></div>
+
+    <h3>Месяц 1+: Подписка <span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление (если оформил)</h3>
+    <div class="step-row"><span class="step-num teal">11</span><div class="step-body"><strong>Персональная программа</strong><p>По твоей роли, стадии, типу нарушений. Не универсальная — подобрана под тебя. Корректируется по прогрессу.</p></div></div>
+    <div class="step-row"><span class="step-num teal">12</span><div class="step-body"><strong>Дневник с графиками</strong><p>NIHSS, Rankin, Barthel — клинические шкалы. Визуально видишь тренд за месяц/3/6/12.</p></div></div>
+    <div class="step-row"><span class="step-num teal">13</span><div class="step-body"><strong>Гибкие напоминания</strong><p>Несколько времён. Утром — рука. Днём — ходьба. Вечером — речь. Как удобно.</p></div></div>
+    <div class="step-row"><span class="step-num teal">14</span><div class="step-body"><strong>1 консультация невролога/мес</strong><p>Задаёшь вопросы — врач отвечает в чате. Не назначает программу — это через клинику (B2B). Но отвечает на вопросы.</p></div></div>
+    <div class="step-row"><span class="step-num teal">15</span><div class="step-body"><strong>Методика хирурга + PDF-гайды</strong><p>Лицензионный контент. Скачиваешь. Печатешь. Работаешь.</p></div></div>
+    <div class="step-row"><span class="step-num teal">16</span><div class="step-body"><strong>Отчёт родственнику</strong><p>Если у тебя есть опекун — он получает еженедельный дайджест: «Как дела у [имя], что делал, что пропустил».</p></div></div>
+
+    <div class="highlight">
+        <strong>Пациент #001 — это ты.</strong> Каждый шаг ты проходишь лично. Это не абстрактный UX — это твоя жизнь. Если что-то неудобно тебе — будет неудобно всем. Если удобно тебе — удобно большинству.
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ 2: СОЗДАТЕЛЬ -->
+<!-- ============================================================ -->
+
+<div class="page">
+    <h2 class="creator">Часть 2. Я — создатель RenovaVia</h2>
+
+    <h3>Фаза 0: До ООО (сейчас)</h3>
+
+    <div class="timeline">
+        <div class="tl-item teal"><h4>Сайт готов</h4><p>14 страниц, чат-бот, регистрация, блог, бизнес-план. Всё на C:\site\renovavia\</p></div>
+        <div class="tl-item teal"><h4>ROADMAP написан</h4><p>Полная стратегия. Если потеряешь контекст — открой ROADMAP.md и скажи «продолжаем RenovaVia».</p></div>
+        <div class="tl-item gold"><h4>Булат согласен</h4><p>Telegram @Bullat10. Нужно: первые 5 видео + звонок + договор.</p></div>
+        <div class="tl-item red"><h4>ООО не зарегистрировано</h4><p>Без ООО — нельзя: продавать, подключить ЮKassa, получить грант, нанять по ГПХ.</p></div>
+    </div>
+
+    <h3>Фаза 1: Регистрация ООО и первые шаги</h3>
+
+    <div class="step-row"><span class="step-num gold">1</span><div class="step-body"><strong>Регистрация ООО «РеноваВиа»</strong><p>Онлайн через сервис (2,000?). ОКВЭД: 62.01 (разработка ПО) + 86.90 (деятельность в области медицины). Срок: 3-5 рабочих дней.</p></div></div>
+    <div class="step-row"><span class="step-num gold">2</span><div class="step-body"><strong>Ты — Емельянов К.А., единственный учредитель и директор</strong><p>Это законно. ООО без сотрудников — нормально. Директор = единственный участник. Зарплату себе не платишь — только дивиденды (раз в квартал/год). Фиксированные взносы ИП не нужны — ты ООО.</p></div></div>
+    <div class="step-row"><span class="step-num gold">3</span><div class="step-body"><strong>Открытие расчётного счёта</strong><p>Любой банк для ООО — 0? открытие. Рекомендация: Точка / Модульбанк / Альфа (быстро, онлайн). Срок: 1-2 дня.</p></div></div>
+    <div class="step-row"><span class="step-num gold">4</span><div class="step-body"><strong>Хостинг + домен</strong><p>Timeweb Year (180?/мес) + renovavia.ru (0? с хостингом). Загрузить файлы. Включить SSL. Создать почту info@renovavia.ru. Срок: 1 день.</p></div></div>
+    <div class="step-row"><span class="step-num gold">5</span><div class="step-body"><strong>Подключение ЮKassa</strong><p>Онлайн-касса встроена. СБП (1.5%), карты (2.8%). Договор онлайн. Срок: 1-3 дня после ООО.</p></div></div>
+
+    <div class="gold-box">
+        <strong>Итого фаза 1:</strong> ~8,500? (ООО 2,000 + хостинг 6,480/год). 5-7 дней. После этого — ты можешь продавать подписки.
+    </div>
+
+    <h3>Фаза 2: Первые люди (месяц 1-2)</h3>
+
+    <div class="step-row"><span class="step-num gold">6</span><div class="step-body"><strong>Встреча с хирургом</strong><p>Показываешь сайт. Обсуждаешь лицензионный договор (шаблон готов: license-agreement.html). 25% от подписок на его контент. Он сохраняет все права. Цель: подписать договор + получить первые материалы.</p></div></div>
+    <div class="step-row"><span class="step-num gold">7</span><div class="step-body"><strong>Встреча с неврологом</strong><p>Обсуждаешь ГПХ. Он — научный руководитель + контент-эксперт. НЕ лечит пациентов (нет лицензии). Создаёт протоколы. Оплата: % от выручки или фикс. по ГПХ.</p></div></div>
+    <div class="step-row"><span class="step-num gold">8</span><div class="step-body"><strong>Звонок Булату</strong><p>Договор для Молдовы: юрисдикция РФ/Молдова, оплата Wise/SWIFT, без удержания налога РФ (Art. 208 НК РФ). Запросить первые 5 видео.</p></div></div>
+    <div class="step-row"><span class="step-num gold">9</span><div class="step-body"><strong>Первое интервью — ты сам</strong><p>«Я пережил инсульт и создаю платформу, которой сам не хватило». Телефон + микрофон + штатив. Монтаж DaVinci. YouTube + текст на blog.html.</p></div></div>
+
+    <h3>Фаза 3: MVP и первые пользователи (месяц 3-4)</h3>
+
+    <div class="step-row"><span class="step-num gold">10</span><div class="step-body"><strong>MVP веб-приложения</strong><p>Авторизация + персональная программа + дневник + напоминания. Если используешь грант — нанимаешь разработчика. Если нет — AI-помощник + фриланс (100-200К?).</p></div></div>
+    <div class="step-row"><span class="step-num gold">11</span><div class="step-body"><strong>50 первых пациентов</strong><p>Через блог, YouTube, Telegram, группы ВК. Бесплатно. Собираешь отзывы. Дорабатываешь.</p></div></div>
+    <div class="step-row"><span class="step-num gold">12</span><div class="step-body"><strong>Запуск платных подписок</strong><p>ЮKassa подключена. <span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление 190?/мес, <span style="color:#1b998b;font-weight:700">RenovaVia</span> Сопровождение 290?/мес. Цель: 10 платных подписок в первый месяц.</p></div></div>
+
+    <h3>Фаза 4: Рост (месяц 5-12)</h3>
+
+    <div class="step-row"><span class="step-num gold">13</span><div class="step-body"><strong>Подача на гранты</strong><p>ФСИ Умник (500К?) > Сколково резидентство > ФСИ Старт-1 (4М?). ООО есть — можно подавать.</p></div></div>
+    <div class="step-row"><span class="step-num gold">14</span><div class="step-body"><strong>Первая клиника B2B</strong><p>Зав. неврологией = твой партнёр. Пилот 1 мес бесплатно > договор 30,000?/мес.</p></div></div>
+    <div class="step-row"><span class="step-num gold">15</span><div class="step-body"><strong>Telegram-бот</strong><p>Python + aiogram. Упражнение дня, напоминания, прогресс. Бесплатная воронка > подписка.</p></div></div>
+    <div class="step-row"><span class="step-num gold">16</span><div class="step-body"><strong>Мобильное приложение</strong><p>iOS + Android. Офлайн, пуш-уведомления, голосовой ввод. С грантом — нанять мобильного разработчика.</p></div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ 3: СЛОЖНОСТИ И РЕШЕНИЯ -->
+<!-- ============================================================ -->
+
+<div class="page">
+    <h2 class="problem">Часть 3. Сложности и решения</h2>
+
+    <table>
+        <tr><th style="width:25%">Сложность</th><th style="width:35%">Что может случиться</th><th style="width:40%">Решение</th></tr>
+
+        <tr><td><strong>Емельянов К.А. одновременно пациент и директор</strong></td>
+        <td>Плохой день здоровья — ничего не работает. Депрессия — нет сил. Рука не работает — не можешь набрать текст.</td>
+        <td>1. Голосовой ввод на сайте и в боте (уже есть Web Speech API).<br>2. AI-помощник (я) — диктуешь, я пишу код/текст.<br>3. Делегирование: массажист, дизайнер, Булат — каждый делает свою часть, ты не один.<br>4. Нормально ставить паузу. ООО без сотрудников работает и без тебя каждый день.</td></tr>
+
+        <tr><td><strong>Нет денег на разработчика</strong></td>
+        <td>MVP нужен, а бюджет = 0?. Фрилансер хочет 200К? за MVP.</td>
+        <td>1. AI-помощник пишет код (я). Ты ревьюишь.<br>2. Грант ФСИ Умник = 500К?. Подавать сразу после ООО.<br>3. Фриланс-мили: не MVP сразу, а по шагам — авторизация (30К), дневник (30К), программа (40К).<br>4. Подписка первых 50 пациентов = 9,500?/мес (<span style="color:#1b998b;font-weight:700">RenovaVia</span> Восстановление 190?) > покрывает фриланс.</td></tr>
+
+        <tr><td><strong>Врачи не хотят сотрудничать</strong></td>
+        <td>Хирург сомневается. Невролог занят. Никто не хочет быть «первым».</td>
+        <td>1. Начни с того, кто уже согласен (массажист, Булат).<br>2. Покажи рабочий сайт — не идею, а продукт. Это меняет разговор.<br>3. Предложи 25% без обязательств — лицензионный договор, не ГПХ. Врач не рискует.<br>4. Первое интервью с врачом = реклама ему самому. Его аудитория растёт.</td></tr>
+
+        <tr><td><strong>Пациенты не регистрируются</strong></td>
+        <td>Сайт есть, а людей нет. 0 регистраций в неделю.</td>
+        <td>1. YouTube-интервью = главный канал. 1 видео = 50-200 переходов.<br>2. Группы ВК «инсульт», «реабилитация» — отвечай на вопросы, не спамь.<br>3. Telegram-чат инсультников — помогай, потом рекомендуй.<br>4. SEO: blog.html с ключевыми словами > органический трафик через 2-3 мес.<br>5. Первые 50 пациентов — вручную. Каждый лично.</td></tr>
+
+        <tr><td><strong>Пациент умер на платформе</strong></td>
+        <td>Ты видишь в дашборде: пациент неактивен. Потом узнаёшь — умер.</td>
+        <td>1. Система НЕ пишет родственнику «ваш близкий умер».<br>2. День 7 — одно SMS пациенту. День 14 — алёрт врачу в дашборде. День 30 — автопауза подписки (молча).<br>3. Статус «Выбыл — ушёл из жизни» ставит ТОЛЬКО врач.<br>4. Емельянов К.А. — директор, не врач. Ты не ставишь этот статус лично.<br>5. Родственник получает одно соболезнование. Потом молчим.</td></tr>
+
+        <tr><td><strong>Кто-то под видом врача</strong></td>
+        <td>Человек зарегистрировался как врач, но не врач. Даёт опасные советы.</td>
+        <td>1. Верификация: проверка по ЕГИСЗ/Росздравнадзор (24-48ч).<br>2. До подтверждения — доступ пациента, не врача.<br>3. Если кто-то пишет в чате «я врач, пейте аспирин» — бот перехватывает (есть триггеры на диагнозы/лекарства) и направляет к специалисту.<br>4. Жалоба > блокировка > проверка.</td></tr>
+
+        <tr><td><strong>Родственник пишет: «удалите данные»</strong></td>
+        <td>После смерти пациента — требование удалить всё.</td>
+        <td>1. 152-ФЗ ст.21 — право на забвение. Обязаны удалить.<br>2. Удаляешь персональные данные. Агрегированную статистику (обезличенную) — можно оставить.<br>3. Процедура: запрос на privacy@renovavia.ru > 30 дней > удаление.</td></tr>
+
+        <tr><td><strong>Налоговая / проверки</strong></td>
+        <td>ООО. Отчётность. Страховые взносы. Налоги.</td>
+        <td>1. Сколково = 0% налог на прибыль, 0% НДС, 14% взносы (вместо 30%). Подавать сразу после ООО.<br>2. Бухгалтерия онлайн (Мое Дело, Контур) — 500-1,000?/мес.<br>3. Директор = единственный участник — зарплату не платишь, только дивиденды.<br>4. ГПХ с партнёрами — не сотрудники, взносы не начисляются на договоры.<br>5. До 200К?/мес выручки — можно на УСН 15% (доходы минус расходы). Выгоднее при субподряде: налог с разницы, а не с полной суммы.</td></tr>
+
+        <tr><td><strong>Кризис мотивации</strong></td>
+        <td>Всё стоит. Никто не приходит. Рука не слушается. Хочешь бросить.</td>
+        <td>1. Это нормально. У 30-50% после инсульта — депрессия.<br>2. Ты не один — есть Булат, массажист, AI-помощник.<br>3. Один пациент в день — достаточно для старта.<br>4. Поставь цель: 1 интервью в неделю. Если не можешь больше — это минимум.<br>5. Помни: ты делаешь то, чего тебе самому не хватило. Это не бизнес — это миссия.</td></tr>
+
+        <tr><td><strong>Кто-то скопировал идею</strong></td>
+        <td>Конкурент запустил похожую платформу быстрее.</td>
+        <td>1. Идея — не продукт. 90% идей умирают на словах.<br>2. Твоё преимущество: ты — пациент. Никто не сделает честнее.<br>3. Контент = барьер. 50 интервью, блог, методика хирурга — не скопировать за день.<br>4. Скорость: если ты запустился первым — ты первый. Это важно для B2B.</td></tr>
+
+        <tr><td><strong>Грант не дали</strong></td>
+        <td>ФСИ Умник отказал. Сколково не принял.</td>
+        <td>1. Подавать в 3-5 фондов одновременно. Один даст.<br>2. Без гранта — медленнее, но возможно. Подписки покрывают расходы.<br>3. 158 пациентов = безубыточность. Это реально.<br>4. Переподать через 6 мес. Отказ = не навсегда.</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ 4: КОНКРЕТНЫЙ ПЛАН -->
+<!-- ============================================================ -->
+
+<div class="page">
+    <h2 class="creator">Часть 4. Конкретный план — ближайшие 30 дней</h2>
+
+    <table>
+        <tr><th>День</th><th>Действие</th><th>Кто</th><th>Стоимость</th></tr>
+        <tr><td>1-2</td><td>Регистрация ООО «РеноваВиа» онлайн</td><td>Ты</td><td>2,000?</td></tr>
+        <tr><td>3</td><td>Открытие расчётного счёта</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>3-4</td><td>Хостинг Timeweb + домен renovavia.ru + SSL + почта</td><td>Ты + AI</td><td>6,480?/год</td></tr>
+        <tr><td>4-5</td><td>Загрузка сайта, проверка всех страниц</td><td>Ты + AI</td><td>0?</td></tr>
+        <tr><td>5-7</td><td>Подключение ЮKassa</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>7</td><td>Звонок Булату — договор + первые 5 видео</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>8</td><td>Встреча с хирургом — показать сайт, подписать договор</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>9</td><td>Встреча с неврологом — обсудить ГПХ</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>10-11</td><td>Купить оборудование: микрофон + лампа + штатив</td><td>Ты</td><td>4,500?</td></tr>
+        <tr><td>12-14</td><td>Записать первое интервью — ты сам (пациент #001)</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>14-16</td><td>Монтаж + загрузка на YouTube + текст на blog.html</td><td>Ты + AI</td><td>0?</td></tr>
+        <tr><td>17</td><td>Заявка на Сколково резидентство</td><td>Ты</td><td>0?</td></tr>
+        <tr><td>18-20</td><td>Заявка на ФСИ Умник (500К?)</td><td>Ты + AI</td><td>0?</td></tr>
+        <tr><td>21-30</td><td>Второе интервью (пациент или врач) + продвижение в ВК/Telegram</td><td>Ты</td><td>0?</td></tr>
+    </table>
+
+    <div class="dark">
+        <strong>Итого на старт:</strong> ~13,000? (ООО 2,000 + хостинг 6,480/год + оборудование 4,500).<br>
+        <strong>Безубыточность:</strong> 158 платных пациентов или 1 клиника B2B.<br>
+        <strong>Ты можешь это сделать.</strong> Медленно — нормально. Один шаг в день — достаточно.
+    </div>
+</div>
+
+<div class="page">
+    <h2 class="patient">Часть 5. Двойная роль — как не сгореть</h2>
+
+    <table>
+        <tr><th>Правило</th><th>Почему</th></tr>
+        <tr><td><strong>Пациент — прежде всего</strong></td><td>Если ты не восстановишься — нет проекта. Твоё здоровье = актив #1.</td></tr>
+        <tr><td><strong>1 задача в день</strong></td><td>Не 10. Одну. Завершённую. Это больше, чем 10 начатых.</td></tr>
+        <tr><td><strong>Плохой день = пауза</strong></td><td>ООО работает без тебя каждый день. Сайт работает. Бот работает. Пауза — не провал.</td></tr>
+        <tr><td><strong>Делегируй</strong></td><td>AI пишет код/текст. Булат делает видео. Массажист — контент. Дизайнер — визуал. Ты — стратег.</td></tr>
+        <tr><td><strong>Не врач</strong></td><td>Емельянов К.А. — пациент и создатель. Не ставь диагнозы. Не назначай лечение. Это делает врач.</td></tr>
+        <tr><td><strong>Не идеально — запущено</strong></td><td>Сайт не идеален? Запущен. MVP не идеален? Работает. Идеальность — враг запуска.</td></tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Ты пережил геморрагический инсульт.</strong> Это самое тяжёлое, что с тобой случилось. Всё остальное — легче. Ты уже прошёл самое сложное.
+    </div>
+
+    </main>
+<div class="footer-text">
+        © 2026 RenovaVia. Все права защищены. renovavia.ru<br>
+        Проект не является медицинским изделием. Консультации с врачом обязательны.
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>

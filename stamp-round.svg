@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#000" stroke-width="3"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="48" fill="none" stroke="#000" stroke-width="1"/>
+
+  <defs>
+    <path id="topArc" d="M 30,100 A 70,70 0 0,1 170,100"/>
+    <path id="bottomArc" d="M 55,115 A 50,50 0 0,0 145,115"/>
+  </defs>
+
+  <text font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000" letter-spacing="2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ</textPath>
+  </text>
+
+  <text x="100" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">РЕНОВАВИА</text>
+
+  <text font-family="Arial, sans-serif" font-size="8" fill="#000" letter-spacing="1">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">ИНН 5029299978  ОГРН 1265000036905</textPath>
+  </text>
+
+  <text x="100" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#000">Московская обл., г. Мытищи</text>
+</svg>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Вход — RenovaVia">
+    <meta property="og:url" content="https://renovavia.ru/login.html">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://renovavia.ru/login.html">
+    <title>Вход — RenovaVia</title>
+    <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32"><link rel="icon" type="image/png" href="logo-192.png" sizes="192x192"><link rel="apple-touch-icon" href="logo-180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=58" as="style">
+    <link rel="stylesheet" href="style.css?v=58">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=58" defer></script>
+<script src="nav.js?v=2" defer></script></head>
+<body class="rv-login-page">
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img  src="logo-56.png" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация по страницам"><ol><li><a href="index.html">Главная</a></li><li><span>Вход</span></li></ol></nav>
+        <h1>Вход в систему</h1>
+    </div>
+</header>
+
+<section class="section rv-login-section">
+    <div class="container" style="max-width:440px">
+        <div class="rv-login-card card-dark" style="padding:32px">
+            <div id="loginMsg" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:8px;font-size:0.95rem"></div>
+
+            <!-- Вход по телефону + пароль -->
+            <form id="loginPhoneForm" class="no-auto-submit" onsubmit="return false;">
+                <input type="hidden" name="csrf" value="">
+                <div class="form-group">
+                    <label for="loginPhone" style="color:#e0e1dd;font-size:0.9rem;display:block;margin-bottom:6px">Номер телефона</label>
+                    <input type="tel" id="loginPhone" name="phone" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff;font-size:1rem;box-sizing:border-box" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+                </div>
+                <button type="button" id="loginSendSmsBtn" style="width:100%;padding:14px;border-radius:10px;background:var(--teal,#1b998b);color:#fff;border:none;font-size:1rem;cursor:pointer">Получить код</button>
+            </form>
+
+            <!-- SMS-код + пароль -->
+            <form id="loginSmsForm" class="no-auto-submit" onsubmit="return false;" style="display:none">
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" id="loginSmsPhone" value="">
+                <p style="color:#5eead4;margin:0 0 16px;font-size:0.9rem">Код отправлен на <span id="loginSmsSentTo"></span></p>
+                <div class="form-group">
+                    <label for="loginSmsCode" style="color:#e0e1dd;font-size:0.9rem;display:block;margin-bottom:6px">Код из SMS</label>
+                    <input type="text" id="loginSmsCode" name="code" style="width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff;font-size:1.4rem;letter-spacing:6px;text-align:center;box-sizing:border-box" placeholder="123456" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" style="color:#e0e1dd;font-size:0.9rem;display:block;margin-bottom:6px">Пароль</label>
+                    <input type="password" id="loginPassword" name="password" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff;font-size:1rem;box-sizing:border-box" placeholder="Ваш пароль" autocomplete="current-password" required>
+                </div>
+                <button type="button" id="loginSmsVerifyBtn" style="width:100%;padding:14px;border-radius:10px;background:var(--teal,#1b998b);color:#fff;border:none;font-size:1rem;cursor:pointer">Войти</button>
+                <p style="text-align:center;margin-top:8px"><a href="#" id="loginSmsBack" style="color:rgba(255,255,255,0.5);font-size:0.85rem">Назад</a></p>
+            </form>
+
+            <div class="login-divider" style="text-align:center;margin:16px 0;color:rgba(255,255,255,0.3);font-size:0.85rem">или</div>
+
+            <!-- Вход по email + OTP (существующий) -->
+            <form id="sendOtpForm" class="no-auto-submit" onsubmit="return false;">
+                <input type="hidden" name="csrf" value="">
+                <div class="form-group">
+                    <label for="loginEmail" style="color:#e0e1dd;font-size:0.9rem;display:block;margin-bottom:6px">Электронная почта</label>
+                    <input type="email" id="loginEmail" name="email" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff;font-size:1rem;box-sizing:border-box" placeholder="ivan@example.com" autocomplete="email">
+                </div>
+                <button type="button" id="sendOtpBtn" style="width:100%;padding:14px;border-radius:10px;background:transparent;color:var(--teal,#1b998b);border:1px solid var(--teal,#1b998b);font-size:0.95rem;cursor:pointer">Войти по email-коду</button>
+            </form>
+            <form id="verifyOtpForm" class="no-auto-submit" onsubmit="return false;" style="display:none">
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" name="redirect" value="https://renovavia.ru/me.php">
+                <input type="hidden" id="verifyEmail" name="email" value="">
+                <p id="emailSentTo" style="color:#5eead4;margin:0 0 16px;font-size:0.9rem"></p>
+                <div class="form-group">
+                    <label for="loginCode" style="color:#e0e1dd;font-size:0.9rem;display:block;margin-bottom:6px">Код подтверждения</label>
+                    <input type="text" id="loginCode" name="code" style="width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff;font-size:1.4rem;letter-spacing:6px;text-align:center;box-sizing:border-box" placeholder="123456" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+                </div>
+                <button type="button" id="verifyOtpBtn" style="width:100%;padding:14px;border-radius:10px;background:var(--teal,#1b998b);color:#fff;border:none;font-size:1rem;cursor:pointer">Войти</button>
+            </form>
+            <div style="text-align:center;font-size:14px;color:rgba(255,255,255,0.7);margin-top:16px">
+                <a href="reset.html" style="color:var(--teal,#1b998b)">Забыли пароль?</a>
+                &nbsp;&middot;&nbsp;
+                <a href="register.html" style="color:var(--teal,#1b998b)">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">🔊 Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">⏩ Авто</button>
+</div>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+  var CSRF='';
+  function getCsrf(){
+    return fetch('/auth.php?action=csrf-token',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+      if(d.ok&&d.csrf_token){CSRF=d.csrf_token;return CSRF;}
+      throw new Error('no token');
+    });
+  }
+  function showError(msg){
+    var el=document.getElementById('loginMsg');
+    if(el){el.textContent=msg;el.style.display='block';el.style.color='#ff6b6b';}
+  }
+  function showVerify(email){
+    var sf=document.getElementById('sendOtpForm');
+    var vf=document.getElementById('verifyOtpForm');
+    var ve=document.getElementById('verifyEmail');
+    var es=document.getElementById('emailSentTo');
+    if(sf)sf.style.display='none';
+    if(vf)vf.style.display='block';
+    if(ve)ve.value=email;
+    if(es)es.textContent='Код отправлен на '+email;
+    var lc=document.getElementById('loginCode');
+    if(lc)lc.focus();
+  }
+  function sendOtp(){
+    var emailEl=document.getElementById('loginEmail');
+    if(!emailEl)return;
+    var email=emailEl.value.trim();
+    if(!email){showError('Введите email');return;}
+    var btn=document.getElementById('sendOtpBtn');
+    if(btn){btn.disabled=true;btn.textContent='Отправка...';}
+    function doSend(){
+      fetch('/auth.php?action=send-otp',{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRF-Token':CSRF},
+        credentials:'same-origin',
+        body:'email='+encodeURIComponent(email)+'&csrf='+encodeURIComponent(CSRF)
+      }).then(function(r){return r.json();}).then(function(d){
+        if(btn){btn.disabled=false;btn.textContent='Отправить код';}
+        if(d.ok){showVerify(email);}
+        else{showError(d.error||'Ошибка отправки');}
+      }).catch(function(){
+        if(btn){btn.disabled=false;btn.textContent='Отправить код';}
+        showError('Ошибка соединения');
+      });
+    }
+    if(!CSRF){getCsrf().then(doSend).catch(function(){if(btn){btn.disabled=false;btn.textContent='Отправить код';}showError('Не удалось получить токен. Обновите страницу.');});}
+    else{doSend();}
+  }
+  function verifyOtp(){
+    var codeEl=document.getElementById('loginCode');
+    if(!codeEl)return;
+    var code=codeEl.value.trim();
+    if(code.length!==6){showError('Введите 6-значный код');return;}
+    var emailEl=document.getElementById('verifyEmail');
+    var email=emailEl?emailEl.value:'';
+    var btn=document.getElementById('verifyOtpBtn');
+    if(btn){btn.disabled=true;btn.textContent='Проверка...';}
+    function doVerify(){
+      fetch('/auth.php?action=verify-otp',{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRF-Token':CSRF},
+        credentials:'same-origin',
+        body:'email='+encodeURIComponent(email)+'&code='+encodeURIComponent(code)+'&csrf='+encodeURIComponent(CSRF)
+      }).then(function(r){return r.json();}).then(function(d){
+        if(btn){btn.disabled=false;btn.textContent='Войти';}
+        if(d.ok){window.location.href='/me.php';}
+        else if(d.error){showError(d.error);}
+        else{showError('Неверный код');}
+      }).catch(function(){
+        if(btn){btn.disabled=false;btn.textContent='Войти';}
+        showError('Ошибка соединения');
+      });
+    }
+    if(!CSRF){getCsrf().then(doVerify).catch(function(){if(btn){btn.disabled=false;btn.textContent='Войти';}showError('Не удалось получить токен. Обновите страницу.');});}
+    else{doVerify();}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.location.search.indexOf('error=')>=0||window.location.search.indexOf('otp=')>=0){
+      window.history.replaceState({},document.title,'/login.html');
+    }
+    getCsrf().catch(function(){});
+    var sb=document.getElementById('sendOtpBtn');
+    if(sb)sb.addEventListener('click',sendOtp);
+    var vb=document.getElementById('verifyOtpBtn');
+    if(vb)vb.addEventListener('click',verifyOtp);
+    var lc=document.getElementById('loginCode');
+    if(lc)lc.addEventListener('keydown',function(e){if(e.key==='Enter')verifyOtp();});
+    var le=document.getElementById('loginEmail');
+    if(le)le.addEventListener('keydown',function(e){if(e.key==='Enter')sendOtp();});
+  });
+})();
+</script>
+
+</body>
+</html>

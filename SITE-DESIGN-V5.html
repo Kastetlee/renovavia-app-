@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RenovaVia — Полный дизайн-код v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'PT Sans',sans-serif;background:#0a0f1a;color:#c8cad0;overflow-x:hidden}
+:root{--bg:#f7f5f2;--card:#ffffff;--text:#1a1a2e;--muted:#7c8290;--border:#e8e6e1;--accent:#1b998b;--accent-l:#2ED3A5;--gold:#c8a84e;--green:#22a55b;--sky:#0e8fcc;--rose:#d94466;--silver:#a8a8b8;--warm-soft:#f0ebe3}
+
+.slide{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;position:relative}
+.slide-num{position:absolute;top:16px;right:20px;font-size:9px;font-weight:700;color:rgba(255,255,255,.08);letter-spacing:2px}
+.slide-lbl{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:rgba(46,211,165,.6);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.slide-ttl{font-family:'PT Serif',serif;font-size:clamp(1.3rem,3.5vw,2rem);font-weight:700;color:#fff;line-height:1.15;text-align:center;margin-bottom:10px;max-width:700px}
+.slide-ttl em{font-style:normal;color:#2ED3A5}
+
+.f{border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.25);max-width:100%}
+.f-desktop{width:960px;border:2px solid rgba(255,255,255,.06);background:var(--bg)}
+.f-phone{width:375px;border:2px solid rgba(255,255,255,.08);background:var(--bg)}
+.f-header{height:52px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:16px}
+.f-logo{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.f-nav{display:flex;gap:12px;margin-left:auto}
+.f-nav-i{font-size:.68rem;font-weight:600;color:var(--muted);padding:5px 8px;border-radius:6px}
+.f-nav-i.on{color:var(--accent);background:rgba(27,153,139,.06)}
+.f-nav-btn{font-size:.68rem;font-weight:700;padding:6px 14px;border-radius:8px;background:var(--accent);color:#fff}
+.f-body{padding:0}
+.f-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.58rem;color:var(--muted);background:var(--card)}
+
+.b{padding:40px 32px}
+.b-hero{background:linear-gradient(135deg,rgba(27,153,139,.03) 0%,rgba(200,168,78,.02) 100%);display:flex;gap:40px;align-items:center}
+@media(max-width:700px){.b-hero{flex-direction:column;text-align:center;gap:20px}}
+.b-hero-left{flex-shrink:0}
+.b-hero-photo{width:160px;height:160px;border-radius:20px;background:linear-gradient(135deg,rgba(27,153,139,.1),rgba(200,168,78,.08));border:2px solid rgba(27,153,139,.12);display:flex;align-items:center;justify-content:center;font-size:60px}
+.b-hero-right{flex:1}
+.b-hero h1{font-family:'PT Serif',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--text);line-height:1.15;margin-bottom:10px}
+.b-hero h1 em{font-style:normal;color:var(--accent)}
+.b-hero-sub{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.b-hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-green{display:inline-flex;align-items:center;gap:6px;padding:12px 28px;border-radius:12px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:700;border:none;cursor:pointer;text-decoration:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:12px 28px;border-radius:12px;background:var(--card);color:var(--text);font-size:.88rem;font-weight:700;border:1px solid var(--border);cursor:pointer;text-decoration:none}
+.b-hero-note{font-size:.72rem;color:var(--muted);margin-top:10px;font-style:italic}
+.b-hero-tree{position:absolute;bottom:0;right:0;opacity:.04;font-size:300px;line-height:1;pointer-events:none}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:700px){.cards4{grid-template-columns:1fr 1fr}}
+.c4{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-align:center}
+.c4-icon{font-size:28px;margin-bottom:8px}
+.c4-who{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.c4-what{font-size:.68rem;color:var(--muted);font-style:italic}
+.c4-arrow{text-align:center;font-size:.78rem;color:var(--accent);font-weight:700;margin-top:10px}
+
+.path-h{display:flex;align-items:stretch;gap:0;margin-bottom:16px;overflow-x:auto;padding-bottom:8px}
+.path-step{flex:1;min-width:140px;padding:18px 12px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center;position:relative;transition:all .2s}
+.path-step:hover{border-color:var(--accent);transform:translateY(-2px)}
+.path-step.now{border-color:var(--accent);background:rgba(27,153,139,.02)}
+.path-step.done{border-color:rgba(34,165,91,.2);background:rgba(34,165,91,.02)}
+.path-arr{display:flex;align-items:center;color:var(--border);font-size:1.2rem;flex-shrink:0;padding:0 2px}
+.path-emoji{font-size:32px;margin-bottom:6px;display:block}
+.path-name{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.path-sub{font-size:.62rem;color:var(--muted);line-height:1.3}
+.path-badge{position:absolute;top:-6px;right:-6px;font-size:.52rem;font-weight:700;padding:2px 6px;border-radius:4px}
+.path-badge.done{background:rgba(34,165,91,.1);color:var(--green)}
+.path-badge.now{background:var(--accent);color:#fff}
+
+.tariffs3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.tariffs3{grid-template-columns:1fr}}
+.t3{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden}
+.t3.flag{border-color:var(--accent);box-shadow:0 0 30px rgba(27,153,139,.05)}
+.t3.flag::before{content:'РЕКОМЕНДУЕМ';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-l),var(--gold))}
+.t3-icon{font-size:28px;margin-bottom:8px}
+.t3-name{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.t3-desc{font-size:.72rem;color:var(--muted);margin-bottom:10px}
+.t3-price{font-size:1.6rem;font-weight:800;color:var(--accent);margin-bottom:2px}
+.t3-price span{font-size:.72rem;font-weight:400;color:var(--muted)}
+.t3-period{font-size:.62rem;color:var(--muted);margin-bottom:12px}
+.t3-list{list-style:none;margin-bottom:14px}
+.t3-list li{font-size:.72rem;color:var(--muted);padding-left:14px;position:relative;margin-bottom:4px;line-height:1.3}
+.t3-list li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700}
+.t3-cta{display:block;text-align:center;padding:10px;border-radius:10px;font-size:.82rem;font-weight:700;text-decoration:none}
+.t3-cta.fill{background:var(--accent);color:#fff}
+.t3-cta.outline{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.stories{grid-template-columns:1fr}}
+.st{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.st-name{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.st-day{font-size:.68rem;color:var(--accent);font-weight:600;margin-bottom:8px}
+.st-milestone{font-size:.78rem;color:var(--muted);line-height:1.5}
+.st-milestone strong{color:var(--text)}
+
+.p-logos{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.p-logo{padding:10px 20px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--muted)}
+
+.cab{display:flex;min-height:540px}
+.cab-left{width:200px;background:var(--card);border-right:1px solid var(--border);padding:14px 0;flex-shrink:0;display:flex;flex-direction:column}
+.cab-user{padding:12px 16px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.cab-user-name{font-size:.82rem;font-weight:700;color:var(--text)}
+.cab-user-sub{font-size:.62rem;color:var(--muted)}
+.cab-menu{display:flex;flex-direction:column;gap:1px;flex:1}
+.cab-menu-i{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.cab-menu-i:hover{background:rgba(27,153,139,.03);color:var(--text)}
+.cab-menu-i.on{background:rgba(27,153,139,.06);color:var(--accent);font-weight:700}
+.cab-menu-i .mi{font-size:18px;flex-shrink:0;width:24px;text-align:center}
+.cab-right{flex:1;background:var(--bg);padding:24px;overflow-y:auto}
+.cab-right-scroll{max-height:480px;overflow-y:auto}
+
+.idx{display:flex;align-items:center;gap:16px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--border);margin-bottom:14px}
+.idx-num{font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1}
+.idx-of{font-size:.88rem;color:var(--muted);font-weight:600}
+.idx-bar{flex:1;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.idx-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent-l))}
+.idx-trend{font-size:.78rem;color:var(--green);font-weight:700}
+.idx-disclaimer{font-size:.52rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.3}
+
+.risk{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(34,165,91,.03);border:1px solid rgba(34,165,91,.1);margin-bottom:12px;font-size:.82rem;color:var(--green);font-weight:700}
+.micro{padding:10px 14px;border-radius:10px;background:rgba(200,168,78,.03);border:1px solid rgba(200,168,78,.08);margin-bottom:12px;font-size:.78rem;color:var(--gold);line-height:1.4}
+.micro strong{color:var(--gold)}
+.nextstep{padding:10px 14px;border-radius:10px;background:rgba(14,143,204,.03);border:1px solid rgba(14,143,204,.08);margin-bottom:12px;font-size:.78rem;color:var(--sky);line-height:1.4}
+.nextstep strong{color:var(--sky)}
+
+.todo{margin-bottom:12px}
+.todo-t{font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.todo-i{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:8px;margin-bottom:5px;background:var(--card);border:1px solid var(--border)}
+.todo-i.done{border-color:rgba(34,165,91,.12);background:rgba(34,165,91,.02)}
+.todo-chk{width:20px;height:20px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;margin-top:1px}
+.todo-i.done .todo-chk{border-color:var(--green);background:rgba(34,165,91,.08);color:var(--green)}
+.todo-name{font-size:.78rem;color:var(--text);line-height:1.3}
+.todo-i.done .todo-name{text-decoration:line-through;color:var(--muted)}
+.todo-why{font-size:.65rem;color:var(--accent);font-style:italic;margin-top:1px}
+.todo-rem{font-size:.72rem;color:var(--accent);font-weight:700;margin-top:6px}
+
+.goals{margin-bottom:12px}
+.goal-i{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.goal-ic{font-size:.92rem;flex-shrink:0}
+.goal-nm{font-size:.75rem;color:var(--text);flex:1}
+.goal-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:2px}
+.goal-fill{height:100%;border-radius:2px;background:var(--accent)}
+.goal-pct{font-size:.68rem;color:var(--accent);font-weight:700;min-width:30px;text-align:right}
+
+.tree-vis{text-align:center;padding:20px 0}
+.tree-vis svg{width:200px;height:220px}
+.tree-stats{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tree-st{text-align:center;padding:6px 12px;border-radius:8px;background:var(--card);border:1px solid var(--border)}
+.tree-st-v{font-size:.88rem;font-weight:800}
+.tree-st-v.tl{color:var(--accent)}.tree-st-v.gl{color:var(--gold)}.tree-st-v.sl{color:var(--silver)}
+.tree-st-l{font-size:.52rem;color:var(--muted)}
+
+.story-i{display:flex;gap:10px;margin-bottom:10px;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--border)}
+.story-i:last-child{margin-bottom:0}
+.story-d{min-width:50px;text-align:center}
+.story-dn{font-size:.62rem;font-weight:700;color:var(--accent)}
+.story-di{font-size:20px}
+.story-t{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.story-s{font-size:.65rem;color:var(--muted);line-height:1.3}
+
+.lm-i{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border)}
+.lm-i.chk{border-color:rgba(27,153,139,.12);background:rgba(27,153,139,.02)}
+.lm-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:transparent}
+.lm-i.chk .lm-box{border-color:var(--accent);background:rgba(27,153,139,.06);color:var(--accent)}
+.lm-txt{font-size:.82rem;color:var(--text)}
+.lm-i.chk .lm-txt{color:var(--accent);font-weight:600}
+
+.capsule-q{font-size:.92rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:12px;line-height:1.4}
+.capsule-input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:.78rem;min-height:60px;resize:none;font-family:'PT Sans',sans-serif;margin-bottom:8px}
+.capsule-btn{width:100%;padding:10px;border-radius:10px;background:var(--sky);color:#fff;font-size:.82rem;font-weight:700;border:none}
+
+.passport{text-align:center}
+.pp-name{font-size:1.1rem;font-weight:800;color:var(--accent);margin-bottom:12px}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;text-align:left}
+.pp-st{padding:8px;border-radius:8px;background:var(--card);border:1px solid var(--border)}
+.pp-lbl{font-size:.55rem;color:var(--muted)}
+.pp-val{font-size:.72rem;font-weight:700;color:var(--text)}
+.pp-val.ac{color:var(--accent)}.pp-val.gl{color:var(--gold)}
+.pp-sec{margin-bottom:10px;text-align:left}
+.pp-sec-t{font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.pp-ms{font-size:.68rem;color:var(--muted);margin-bottom:2px}
+.pp-ms.dn{color:var(--green)}
+
+.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.fam-ind{padding:14px;border-radius:12px;text-align:center;background:var(--card);border:1px solid var(--border)}
+.fam-ind.gn{border-color:rgba(34,165,91,.12)}
+.fam-ind-ic{font-size:24px;margin-bottom:4px}
+.fam-ind-lb{font-size:.62rem;color:var(--muted)}
+.fam-ind-vl{font-size:.88rem;font-weight:700;color:var(--green)}
+.fam-idx{padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--border);margin-bottom:14px;text-align:center}
+.fam-idx-num{font-size:2rem;font-weight:800;color:var(--gold)}
+.fam-idx-lb{font-size:.68rem;color:var(--muted)}
+.fam-idx-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px}
+.fam-idx-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--green));width:84%}
+.fam-burn{padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--border);margin-bottom:14px}
+.fam-burn-t{font-size:.68rem;font-weight:700;color:var(--sky);margin-bottom:4px}
+.fam-burn-v{font-size:1.2rem;font-weight:800;color:var(--sky)}
+.fam-burn-h{font-size:.68rem;color:var(--muted);line-height:1.4}
+.fam-help{padding:10px;border-radius:8px;background:rgba(200,168,78,.03);border:1px solid rgba(200,168,78,.06);font-size:.75rem;color:var(--text);margin-bottom:6px}
+
+.par-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.par-st{padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center}
+.par-st-v{font-size:1.8rem;font-weight:800;color:var(--accent)}
+.par-st-l{font-size:.68rem;color:var(--muted)}
+.par-chart{padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--border);margin-bottom:14px}
+.par-chart-t{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:12px}
+.par-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.par-bar-lb{font-size:.68rem;color:var(--muted);min-width:100px}
+.par-bar-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.par-bar-fill{height:100%;border-radius:3px;background:var(--accent)}
+.par-bar-vl{font-size:.68rem;font-weight:700;color:var(--accent);min-width:30px;text-align:right}
+</style>
+<meta name="yandex-verification" content="c3dfcc688122c8bf">
+</head>
+<body>
+
+<!-- ====== PUBLIC SITE ====== -->
+
+<!-- SLIDE 1: HERO — FOUNDER STORY -->
+<section class="slide">
+<div class="slide-num">01</div>
+<div class="slide-lbl">Главная · Блок 1</div>
+<h2 class="slide-ttl">История основателя — <em>первый экран</em></h2>
+<div class="f f-desktop">
+<div class="f-header">
+<div class="f-logo">🌿 RenovaVia</div>
+<div class="f-nav"><div class="f-nav-i on">Главная</div><div class="f-nav-i">Методология</div><div class="f-nav-i">Тарифы</div><div class="f-nav-i">Партнёрам</div><div class="f-nav-btn">Начать путь</div></div>
+</div>
+<div class="b b-hero" style="position:relative;overflow:hidden">
+<div style="position:absolute;bottom:-60px;right:-20px;opacity:.03;font-size:340px;line-height:1;pointer-events:none">🌲</div>
+<div class="b-hero-left">
+<div class="b-hero-photo">🧑</div>
+</div>
+<div class="b-hero-right">
+<h1>После инсульта жизнь <em>не заканчивается</em></h1>
+<div class="b-hero-sub">RenovaVia — цифровой маршрут восстановления для пациента и семьи. Не лечение. Не обещание чуда. А навигатор, где каждый день — шаг вперёд.</div>
+<div class="b-hero-btns">
+<a class="btn-green">🟢 Начать путь</a>
+<a class="btn-ghost">⚪ Узнать мою историю</a>
+</div>
+<div class="b-hero-note">Проект создан человеком, который сам проходит этот путь.</div>
+</div>
+</div>
+<div class="f-footer"><span>RenovaVia не заменяет консультацию врача</span><span>ИНН 5029299978</span></div>
+</div>
+</section>
+
+<!-- SLIDE 2: HOW IT WORKS -->
+<section class="slide">
+<div class="slide-num">02</div>
+<div class="slide-lbl">Главная · Блок 2</div>
+<h2 class="slide-ttl">Как работает <em>RenovaVia</em></h2>
+<div class="f f-desktop">
+<div class="f-header"><div class="f-logo">🌿 RenovaVia</div><div class="f-nav"><div class="f-nav-i on">Главная</div><div class="f-nav-i">Методология</div><div class="f-nav-i">Тарифы</div><div class="f-nav-i">Партнёрам</div><div class="f-nav-btn">Начать путь</div></div></div>
+<div class="b">
+<div style="font-family:'PT Serif',serif;font-size:1.3rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:20px">Как работает RenovaVia</div>
+<div class="cards4">
+<div class="c4"><div class="c4-icon">👤</div><div class="c4-who">Пациент</div><div class="c4-what">видит путь</div></div>
+<div class="c4"><div class="c4-icon">👨‍👩‍👧</div><div class="c4-who">Семья</div><div class="c4-what">видит контроль</div></div>
+<div class="c4"><div class="c4-icon">👨‍⚕️</div><div class="c4-who">Специалист</div><div class="c4-what">видит динамику</div></div>
+<div class="c4"><div class="c4-icon">🧠</div><div class="c4-who">Система</div><div class="c4-what">видит риски</div></div>
+</div>
+<div class="c4-arrow">Все работают по одной карте восстановления →</div>
+</div>
+<div class="f-footer"><span>RenovaVia не заменяет консультацию врача</span><span>renovavia.ru</span></div>
+</div>
+</section>
+
+<!-- SLIDE 3: RECOVERY PATH -->
+<section class="slide">
+<div class="slide-num">03</div>
+<div class="slide-lbl">Главная · Блок 3</div>
+<h2 class="slide-ttl">Путь восстановления — <em>горизонтальная карта</em></h2>
+<div class="f f-desktop">
+<div class="f-header"><div class="f-logo">🌿 RenovaVia</div><div class="f-nav"><div class="f-nav-i on">Главная</div><div class="f-nav-i">Методология</div><div class="f-nav-i">Тарифы</div><div class="f-nav-i">Партнёрам</div><div class="f-nav-btn">Начать путь</div></div></div>
+<div class="b">
+<div style="font-family:'PT Serif',serif;font-size:1.3rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:20px">Ваш путь восстановления</div>
+<div class="path-h">
+<div class="path-step done"><span class="path-badge done">✓</span><span class="path-emoji">🌱</span><div class="path-name">Первые шаги</div><div class="path-sub">Привыкнуть к новой реальности. Давление, дневник, 5 миссий</div></div>
+<div class="path-arr">→</div>
+<div class="path-step now"><span class="path-badge now">Вы</span><span class="path-emoji">🌿</span><div class="path-name">Стабильность</div><div class="path-sub">Полезные действия → привычка. Графики, цели, план недели</div></div>
+<div class="path-arr">→</div>
+<div class="path-step"><span class="path-emoji">🌳</span><div class="path-name">Возвращение активности</div><div class="path-sub">Конкретные навыки по вашему маршруту</div></div>
+<div class="path-arr">→</div>
+<div class="path-step"><span class="path-emoji">🌳</span><div class="path-name">Независимость</div><div class="path-sub">Максимальная самостоятельность</div></div>
+<div class="path-arr">→</div>
+<div class="path-step"><span class="path-emoji">🌲</span><div class="path-name">Новый маршрут</div><div class="path-sub">Не восстановление — новая жизнь</div></div>
+</div>
+<div style="text-align:center;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:8px">Уровень открывается, когда вы готовы. Не понижается никогда. Достижения не отбираются.</div>
+</div>
+<div class="f-footer"><span>RenovaVia не заменяет консультацию врача</span><span>renovavia.ru</span></div>
+</div>
+</section>
+
+<!-- SLIDE 4: TARIFFS -->
+<section class="slide">
+<div class="slide-num">04</div>
+<div class="slide-lbl">Главная · Блок 4</div>
+<h2 class="slide-ttl">Три тарифа — <em>карточки</em></h2>
+<div class="f f-desktop">
+<div class="f-header"><div class="f-logo">🌿 RenovaVia</div><div class="f-nav"><div class="f-nav-i on">Главная</div><div class="f-nav-i">Методология</div><div class="f-nav-i">Тарифы</div><div class="f-nav-i">Партнёрам</div><div class="f-nav-btn">Начать путь</div></div></div>
+<div class="b">
+<div style="font-family:'PT Serif',serif;font-size:1.3rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:20px">Что входит</div>
+<div class="tariffs3">
+<div class="t3">
+<div class="t3-icon">🛡</div>
+<div class="t3-name">RenovaVia Защита</div>
+<div class="t3-desc">Профилактика инсульта</div>
+<div class="t3-price">290₽<span>/мес</span></div>
+<div class="t3-period">Первый шаг после инсульта</div>
+<ul class="t3-list"><li>Уровень 1 «Первые шаги»</li><li>Дневник давления + самочувствия</li><li>5 миссий + «Зачем»</li><li>Индекс восстановления</li><li>Карта жизни + Мои цели</li><li>План на неделю</li><li>Семейный доступ</li></ul>
+<a class="t3-cta outline">Начать путь</a>
+</div>
+<div class="t3 flag">
+<div class="t3-icon">🌿</div>
+<div class="t3-name">RenovaVia Восстановление</div>
+<div class="t3-desc">Самостоятельный маршрут</div>
+<div class="t3-price">490₽<span>/мес</span></div>
+<div class="t3-period">Полный маршрут. 5 уровней.</div>
+<ul class="t3-list"><li>Все 5 уровней + 5 маршрутов</li><li>Индекс + Колесо восстановления</li><li>Микропобеды + Вехи жизни</li><li>Капсула времени + Паспорт</li><li>Индекс семьи + Выгорание</li><li>Дерево + Красные флаги</li><li>Все дневники + графики</li></ul>
+<a class="t3-cta fill">Пройти полный путь</a>
+</div>
+<div class="t3">
+<div class="t3-icon">⭐</div>
+<div class="t3-name">RenovaVia Сопровождение</div>
+<div class="t3-desc">Персональное сопровождение</div>
+<div class="t3-price">990₽<span>/мес</span></div>
+<div class="t3-period">Семья + пациент + наставник</div>
+<ul class="t3-list"><li>Всё из «Восстановление»</li><li>Наставник восстановления</li><li>Полная панель семьи</li><li>Комментарии специалиста</li><li>Приоритетная поддержка</li><li>Клуб RenovaVia</li><li>Анонимизированная аналитика</li></ul>
+<a class="t3-cta outline">Скоро</a>
+</div>
+</div>
+</div>
+<div class="f-footer"><span>RenovaVia не заменяет консультацию врача</span><span>renovavia.ru</span></div>
+</div>
+</section>
+
+<!-- SLIDE 5: STORIES + PARTNERS + FOOTER -->
+<section class="slide">
+<div class="slide-num">05</div>
+<div class="slide-lbl">Главная · Блоки 5-7</div>
+<h2 class="slide-ttl">Истории + Партнёры + <em>Подвал</em></h2>
+<div class="f f-desktop">
+<div class="f-header"><div class="f-logo">🌿 RenovaVia</div><div class="f-nav"><div class="f-nav-i on">Главная</div><div class="f-nav-i">Методология</div><div class="f-nav-i">Тарифы</div><div class="f-nav-i">Партнёрам</div><div class="f-nav-btn">Начать путь</div></div></div>
+<div class="b">
+<div style="font-family:'PT Serif',serif;font-size:1.2rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:16px">Истории людей</div>
+<div class="stories">
+<div class="st"><div class="st-name">Константин</div><div class="st-day">127 день пути · Маршрут Б</div><div class="st-milestone">Первый <strong>самостоятельный выход на улицу</strong>. Затем — прогулка 15 минут. Затем — поход в магазин. Сейчас — готовит завтрак сам.</div></div>
+<div class="st"><div class="st-name">Мария</div><div class="st-day">203 день пути · Маршрут Г</div><div class="st-milestone">Вернулась к <strong>любимому хобби — вязанию</strong>. Сначала 10 минут, теперь час. Память восстанавливается.</div></div>
+</div>
+<div style="margin-top:24px;text-align:center">
+<div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:8px">Партнёры</div>
+<div class="p-logos">
+<div class="p-logo">🏥 Клиники</div>
+<div class="p-logo">🧲 МРТ-центры</div>
+<div class="p-logo">🦽 Реабилитация</div>
+<div class="p-logo">💊 Аптеки</div>
+</div>
+</div>
+</div>
+<div class="f-footer">
+<div style="display:flex;gap:16px"><span>Политика конфиденциальности</span><span>Оферта</span><span>Контакты</span></div>
+<div>ООО «РеноваВиа» · ИНН 5029299978 · Мытищи, ул. Благовещенская, д 15, кв 86</div>
+</div>
+</div>
+</section>
+
+<!-- ====== PERSONAL CABINET ====== -->
+
+<!-- SLIDE 6: CABINET — MAIN SCREEN -->
+<section class="slide">
+<div class="slide-num">06</div>
+<div class="slide-lbl">Кабинет пациента</div>
+<h2 class="slide-ttl">Главный экран — <em>одно число</em></h2>
+<div class="f f-desktop">
+<div class="cab">
+<div class="cab-left">
+<div class="cab-user"><div class="cab-user-name">Константин</div><div class="cab-user-sub">День №42 · Маршрут Б</div></div>
+<div class="cab-menu">
+<div class="cab-menu-i on"><span class="mi">✅</span>Сегодня</div>
+<div class="cab-menu-i"><span class="mi">🛤</span>Мой путь</div>
+<div class="cab-menu-i"><span class="mi">🎯</span>Мои цели</div>
+<div class="cab-menu-i"><span class="mi">📖</span>Моя история</div>
+<div class="cab-menu-i"><span class="mi">🌳</span>Дерево</div>
+<div class="cab-menu-i"><span class="mi">👨‍👩‍👧</span>Семья</div>
+<div class="cab-menu-i"><span class="mi">⚙</span>Настройки</div>
+</div>
+</div>
+<div class="cab-right">
+<div style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px">Добро пожаловать, <span style="color:var(--accent)">Константин</span></div>
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:14px">День пути №42 · Маршрут Б Двигательное 🦵</div>
+<div class="idx"><div><div class="idx-num">72</div><div class="idx-of">/100</div></div><div class="idx-bar"><div class="idx-fill" style="width:72%"></div></div><div class="idx-trend">▲ +4</div></div>
+<div class="risk">✅ Риск повторного инсульта: под контролем</div>
+<div class="micro">☀ <strong>Давление лучше, чем неделю назад.</strong> Вы контролируете ситуацию.</div>
+<div class="nextstep"><strong>Следующий шаг:</strong> До уровня «Возвращение активности» осталось 4 задания</div>
+<div class="todo"><div class="todo-t">Что делать сегодня</div>
+<div class="todo-i done"><div class="todo-chk">✓</div><div><div class="todo-name">Измерить давление</div><div class="todo-why">Зачем: контроль давления — ключевой фактор профилактики</div></div></div>
+<div class="todo-i done"><div class="todo-chk">✓</div><div><div class="todo-name">Отметить самочувствие</div><div class="todo-why">Зачем: вы и врач увидите реальный прогресс</div></div></div>
+<div class="todo-i"><div class="todo-chk"></div><div><div class="todo-name">Упражнения 15 мин</div><div class="todo-why">Зачем: активность связана с улучшением кровообращения</div></div></div>
+<div class="todo-i"><div class="todo-chk"></div><div><div class="todo-name">Прогулка 10 мин</div><div class="todo-why">Зачем: даже 10 мин связаны с улучшением кровообращения</div></div></div>
+<div class="todo-rem">Осталось 2 действия</div>
+</div>
+<div class="idx-disclaimer">RenovaVia не заменяет консультацию врача и не оказывает медицинские услуги</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: MY PATH -->
+<section class="slide">
+<div class="slide-num">07</div>
+<div class="slide-lbl">Мой путь</div>
+<h2 class="slide-ttl">Карта восстановления — <em>где вы сейчас</em></h2>
+<div class="f f-desktop">
+<div class="cab">
+<div class="cab-left">
+<div class="cab-user"><div class="cab-user-name">Константин</div><div class="cab-user-sub">День №42</div></div>
+<div class="cab-menu">
+<div class="cab-menu-i"><span class="mi">✅</span>Сегодня</div>
+<div class="cab-menu-i on"><span class="mi">🛤</span>Мой путь</div>
+<div class="cab-menu-i"><span class="mi">🎯</span>Мои цели</div>
+<div class="cab-menu-i"><span class="mi">📖</span>Моя история</div>
+<div class="cab-menu-i"><span class="mi">🌳</span>Дерево</div>
+<div class="cab-menu-i"><span class="mi">👨‍👩‍👧</span>Семья</div>
+<div class="cab-menu-i"><span class="mi">⚙</span>Настройки</div>
+</div>
+</div>
+<div class="cab-right">
+<div style="font-family:'PT Serif',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:16px">Мой путь · Маршрут Б Двигательное 🦵</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:rgba(34,165,91,.03);border:1px solid rgba(34,165,91,.1)"><span style="font-size:28px">🌱</span><div><div style="font-size:.88rem;font-weight:700;color:var(--green)">1. Первые шаги</div><div style="font-size:.68rem;color:var(--muted)">✅ Достигнут · День 14</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:rgba(27,153,139,.03);border:1px solid rgba(27,153,139,.12)"><span style="font-size:28px">🌿</span><div><div style="font-size:.88rem;font-weight:700;color:var(--accent)">2. Стабильность</div><div style="font-size:.68rem;color:var(--accent)">← Вы здесь</div><div style="font-size:.62rem;color:var(--sky);margin-top:2px">До уровня 3: 4 задания</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--border);opacity:.5"><span style="font-size:28px">🌳</span><div><div style="font-size:.88rem;font-weight:700;color:var(--text)">3. Возвращение активности</div><div style="font-size:.68rem;color:var(--muted)">🔒 Закрыт</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--border);opacity:.4"><span style="font-size:28px">🌳</span><div><div style="font-size:.88rem;font-weight:700;color:var(--text)">4. Независимость</div><div style="font-size:.68rem;color:var(--muted)">🔒 Закрыт</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--border);opacity:.35"><span style="font-size:28px">🌲</span><div><div style="font-size:.88rem;font-weight:700;color:var(--text)">5. Новый маршрут</div><div style="font-size:.68rem;color:var(--muted)">🔒 Закрыт</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: MY GOALS -->
+<section class="slide">
+<div class="slide-num">08</div>
+<div class="slide-lbl">Мои цели</div>
+<h2 class="slide-ttl">Не медицинские — <em>жизненные</em></h2>
+<div class="f f-desktop">
+<div class="cab">
+<div class="cab-left">
+<div class="cab-user"><div class="cab-user-name">Константин</div><div class="cab-user-sub">День №42</div></div>
+<div class="cab-menu">
+<div class="cab-menu-i"><span class="mi">✅</span>Сегодня</div>
+<div class="cab-menu-i"><span class="mi">🛤</span>Мой путь</div>
+<div class="cab-menu-i on"><span class="mi">🎯</span>Мои цели</div>
+<div class="cab-menu-i"><span class="mi">📖</span>Моя история</div>
+<div class="cab-menu-i"><span class="mi">🌳</span>Дерево</div>
+<div class="cab-menu-i"><span class="mi">👨‍👩‍👧</span>Семья</div>
+<div class="cab-menu-i"><span class="mi">⚙</span>Настройки</div>
+</div>
+</div>
+<div class="cab-right">
+<div style="font-family:'PT Serif',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:4px">Мои цели</div>
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:16px;font-style:italic">Не давление ради. Жизнь ради.</div>
+<div class="lm-i chk"><div class="lm-box">✓</div><div class="lm-txt">Гулять 30 минут</div></div>
+<div class="lm-i"><div class="lm-box"></div><div class="lm-txt">Самостоятельно ездить на дачу</div></div>
+<div class="lm-i"><div class="lm-box"></div><div class="lm-txt">Вернуться к рыбалке</div></div>
+<div class="lm-i"><div class="lm-box"></div><div class="lm-txt">Снова работать</div></div>
+<div class="lm-i"><div class="lm-box"></div><div class="lm-txt">Путешествовать</div></div>
+<div style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px dashed var(--border);text-align:center;font-size:.78rem;font-weight:600;color:var(--accent);cursor:pointer">+ Добавить свою цель</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: MY STORY -->
+<section class="slide">
+<div class="slide-num">09</div>
+<div class="slide-lbl">Моя история</div>
+<h2 class="slide-ttl">Социальная сеть <em>самого себя</em></h2>
+<div class="f f-desktop">
+<div class="cab">
+<div class="cab-left">
+<div class="cab-user"><div class="cab-user-name">Константин</div><div class="cab-user-sub">День №42</div></div>
+<div class="cab-menu">
+<div class="cab-menu-i"><span class="mi">✅</span>Сегодня</div>
+<div class="cab-menu-i"><span class="mi">🛤</span>Мой путь</div>
+<div class="cab-menu-i"><span class="mi">🎯</span>Мои цели</div>
+<div class="cab-menu-i on"><span class="mi">📖</span>Моя история</div>
+<div class="cab-menu-i"><span class="mi">🌳</span>Дерево</div>
+<div class="cab-menu-i"><span class="mi">👨‍👩‍👧</span>Семья</div>
+<div class="cab-menu-i"><span class="mi">⚙</span>Настройки</div>
+</div>
+</div>
+<div class="cab-right">
+<div style="font-family:'PT Serif',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:16px">Моя история</div>
+<div class="story-i"><div class="story-d"><div class="story-dn">1 мая</div><div class="story-di">🏪</div></div><div><div class="story-t">Первый визит в магазин</div><div class="story-s">Самостоятельно · Маршрут Б</div></div></div>
+<div class="story-i"><div class="story-d"><div class="story-dn">18 апр</div><div class="story-di">🚶</div></div><div><div class="story-t">Прошёл 500 метров</div><div class="story-s">Без сопровождения · Уровень 2</div></div></div>
+<div class="story-i"><div class="story-d"><div class="story-dn">5 апр</div><div class="story-di">🍳</div></div><div><div class="story-t">Самостоятельно приготовил завтрак</div><div class="story-s">Веха жизни · Карта жизни ☑</div></div></div>
+<div class="story-i"><div class="story-d"><div class="story-dn">12 мар</div><div class="story-di">🚪</div></div><div><div class="story-t">Первый выход из дома</div><div class="story-s">Веха жизни ⭐ · Серебристый лист</div></div></div>
+<div style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px dashed var(--border)">
+<div style="font-size:.68rem;font-weight:700;color:var(--muted);margin-bottom:4px">Сегодня я впервые...</div>
+<div style="display:flex;gap:6px"><input type="text" style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-size:.72rem;font-family:'PT Sans',sans-serif;background:var(--bg)"><button style="padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;border:none">Записать</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: TREE -->
+<section class="slide">
+<div class="slide-num">10</div>
+<div class="slide-lbl">Дерево восстановления</div>
+<h2 class="slide-ttl">Фирменная фишка <em>RenovaVia</em></h2>
+<div class="f f-desktop">
+<div class="cab">
+<div class="cab-left">
+<div class="cab-user"><div class="cab-user-name">Константин</div><div class="cab-user-sub">День №42</div></div>
+<div class="cab-menu">
+<div class="cab-menu-i"><span class="mi">✅</span>Сегодня</div>
+<div class="cab-menu-i"><span class="mi">🛤</span>Мой путь</div>
+<div class="cab-menu-i"><span class="mi">🎯</span>Мои цели</div>
+<div class="cab-menu-i"><span class="mi">📖</span>Моя история</div>
+<div class="cab-menu-i on"><span class="mi">🌳</span>Дерево</div>
+<div class="cab-menu-i"><span class="mi">👨‍👩‍👧</span>Семья</div>
+<div class="cab-menu-i"><span class="mi">⚙</span>Настройки</div>
+</div>
+</div>
+<div class="cab-right">
+<div style="font-family:'PT Serif',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:10px">Дерево восстановления</div>
+<div class="tree-vis">
+<svg viewBox="0 0 200 220" fill="none">
+<ellipse cx="100" cy="210" rx="70" ry="7" fill="rgba(27,153,139,.06)"/>
+<path d="M97 208 C94 180 92 150 95 120 C97 95 99 75 100 55" stroke="#2ED3A5" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<path d="M103 208 C106 180 108 150 105 120 C103 95 101 75 100 55" stroke="#1b998b" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<path d="M98 130 C85 118 70 112 55 108" stroke="#2ED3A5" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+<path d="M102 115 C115 103 130 97 145 94" stroke="#1b998b" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+<path d="M99 85 C88 75 78 70 65 66" stroke="#2ED3A5" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+<path d="M101 75 C112 65 125 60 135 58" stroke="#1b998b" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+<circle cx="55" cy="105" r="10" fill="rgba(46,211,165,.1)" stroke="rgba(46,211,165,.15)" stroke-width="1"/>
+<circle cx="145" cy="91" r="10" fill="rgba(27,153,139,.1)" stroke="rgba(27,153,139,.15)" stroke-width="1"/>
+<circle cx="100" cy="52" r="16" fill="rgba(46,211,165,.08)" stroke="rgba(46,211,165,.12)" stroke-width="1"/>
+<circle cx="50" cy="100" r="3" fill="rgba(200,168,78,.25)" stroke="rgba(200,168,78,.35)" stroke-width="1"/>
+<circle cx="140" cy="86" r="3" fill="rgba(200,168,78,.2)" stroke="rgba(200,168,78,.3)" stroke-width="1"/>
+<circle cx="72" cy="74" r="4" fill="rgba(168,168,184,.15)" stroke="rgba(168,168,184,.3)" stroke-width="1"/>
+<circle cx="125" cy="62" r="3" fill="rgba(168,168,184,.12)" stroke="rgba(168,168,184,.25)" stroke-width="1"/>
+</svg>
+</div>
+<div class="tree-stats">
+<div class="tree-st"><div class="tree-st-v tl">28</div><div class="tree-st-l">🌿 Листья</div></div>
+<div class="tree-st"><div class="tree-st-v gl">2</div><div class="tree-st-l">🍎 Плоды</div></div>
+<div class="tree-st"><div class="tree-st-v sl">2</div><div class="tree-st-l">⭐ Серебристые</div></div>
+<div class="tree-st"><div class="tree-st-v tl">4</div><div class="tree-st-l">🌿 Ветки</div></div>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<div style="display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--accent)"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent-l)"></span>Листья — ежедневные действия</div>
+<div style="display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--gold)"><span style="width:8px;height:8px;border-radius:50%;background:var(--gold)"></span>Плоды — достижения</div>
+<div style="display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--silver)"><span style="width:8px;height:8px;border-radius:50%;background:var(--silver)"></span>Серебристые — вехи жизни</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: FAMILY CABINET -->
+<section class="slide">
+<div class="slide-num">11</div>
+<div class="slide-lbl">Кабинет семьи</div>
+<h2 class="slide-ttl">Отдельный вход — <em>спокойствие и контроль</em></h2>
+<div class="f f-desktop">
+<div class="f-header"><div class="f-logo">👨‍👩‍👧 RenovaVia · Семья</div><div class="f-nav"><div class="f-nav-i on">Константин</div><div class="f-nav-i">Настройки</div><div class="f-nav-i">Выход</div></div></div>
+<div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="fam-idx">
+<div style="font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Индекс семьи</div>
+<div class="fam-idx-num">84</div>
+<div class="fam-idx-lb">из 100</div>
+<div class="fam-idx-bar"><div class="fam-idx-fill"></div></div>
+</div>
+<div class="fam-burn">
+<div class="fam-burn-t">Ваше самочувствие</div>
+<div class="fam-burn-v">14/20</div>
+<div class="fam-burn-h">⚠ Сон хуже на этой неделе.<br>Не забывайте о себе, Елена.</div>
+</div>
+<div style="grid-column:1/-1"><div style="font-size:.72rem;font-weight:700;color:var(--text);margin-bottom:8px">Состояние Константина</div>
+<div class="fam-grid">
+<div class="fam-ind gn"><div class="fam-ind-ic">💚</div><div class="fam-ind-lb">Давление</div><div class="fam-ind-vl">НОРМА ✅</div></div>
+<div class="fam-ind gn"><div class="fam-ind-ic">💚</div><div class="fam-ind-lb">Активность</div><div class="fam-ind-vl">80%</div></div>
+<div class="fam-ind gn"><div class="fam-ind-ic">💚</div><div class="fam-ind-lb">Настроение</div><div class="fam-ind-vl">ХОРОШЕЕ ✅</div></div>
+<div class="fam-ind gn"><div class="fam-ind-ic">💚</div><div class="fam-ind-lb">Дневник</div><div class="fam-ind-vl">0 пропусков</div></div>
+</div></div>
+<div style="grid-column:1/-1"><div style="font-size:.72rem;font-weight:700;color:var(--gold);margin-bottom:8px">Сегодня нужна помощь</div>
+<div class="fam-help">☑ Проверить вечерний замер давления</div>
+<div class="fam-help">□ Помочь с прогулкой (10 мин)</div>
+<div class="fam-help">□ Поговорить 10 минут</div>
+</div>
+<div style="grid-column:1/-1"><div style="font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:6px">Колесо восстановления</div>
+<div style="font-size:.72rem;color:var(--muted);line-height:1.7">🏃 Движение 70% · 🗣 Речь 60% ⚠ · 🧠 Память 80% · 😊 Настроение 75% · 🏠 Самостоятельность 65%</div>
+</div>
+</div>
+<div class="f-footer"><span>RenovaVia не заменяет консультацию врача</span><span>renovavia.ru/family</span></div>
+</div>
+</section>
+
+<!-- SLIDE 12: PARTNER CABINET -->
+<section class="slide">
+<div class="slide-num">12</div>
+<div class="slide-lbl">Кабинет партнёра</div>
+<h2 class="slide-ttl">Статистика — <em>обезличенные данные</em></h2>
+<div class="f f-desktop">
+<div class="f-header"><div class="f-logo">🏥 RenovaVia · Партнёр</div><div class="f-nav"><div class="f-nav-i on">Статистика</div><div class="f-nav-i">Маршруты</div><div class="f-nav-i">Настройки</div></div></div>
+<div style="padding:24px">
+<div style="font-family:'PT Serif',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:16px">Аналитика платформы</div>
+<div class="par-stat">
+<div class="par-st"><div class="par-st-v">1 247</div><div class="par-st-l">Пользователей</div></div>
+<div class="par-st"><div class="par-st-v">892</div><div class="par-st-l">Активных маршрутов</div></div>
+<div class="par-st"><div class="par-st-v">78%</div><div class="par-st-l">Средний индекс</div></div>
+</div>
+<div class="par-chart">
+<div class="par-chart-t">Среднее достижение вех (обезличено)</div>
+<div class="par-bar"><div class="par-bar-lb">Первый выход из дома</div><div class="par-bar-track"><div class="par-bar-fill" style="width:68%"></div></div><div class="par-bar-vl">День 34</div></div>
+<div class="par-bar"><div class="par-bar-lb">Самостоятельная прогулка</div><div class="par-bar-track"><div class="par-bar-fill" style="width:58%"></div></div><div class="par-bar-vl">День 58</div></div>
+<div class="par-bar"><div class="par-bar-lb">Поход в магазин</div><div class="par-bar-track"><div class="par-bar-fill" style="width:45%"></div></div><div class="par-bar-vl">День 89</div></div>
+<div class="par-bar"><div class="par-bar-lb">Возвращение к хобби</div><div class="par-bar-track"><div class="par-bar-fill" style="width:30%"></div></div><div class="par-bar-vl">День 142</div></div>
+</div>
+<div class="par-chart">
+<div class="par-chart-t">Распределение по маршрутам</div>
+<div class="par-bar"><div class="par-bar-lb">А Лёгкое</div><div class="par-bar-track"><div class="par-bar-fill" style="width:15%"></div></div><div class="par-bar-vl">15%</div></div>
+<div class="par-bar"><div class="par-bar-lb">Б Двигательное</div><div class="par-bar-track"><div class="par-bar-fill" style="width:35%"></div></div><div class="par-bar-vl">35%</div></div>
+<div class="par-bar"><div class="par-bar-lb">В Речевое</div><div class="par-bar-track"><div class="par-bar-fill" style="width:20%"></div></div><div class="par-bar-vl">20%</div></div>
+<div class="par-bar"><div class="par-bar-lb">Г Когнитивное</div><div class="par-bar-track"><div class="par-bar-fill" style="width:12%"></div></div><div class="par-bar-vl">12%</div></div>
+<div class="par-bar"><div class="par-bar-lb">Д Комплексное</div><div class="par-bar-track"><div class="par-bar-fill" style="width:18%"></div></div><div class="par-bar-vl">18%</div></div>
+</div>
+</div>
+<div class="f-footer"><span>Все данные обезличены · 152-ФЗ</span><span>renovavia.ru/partner</span></div>
+</div>
+</section>
+
+<!-- SLIDE 13: MOBILE VIEW -->
+<section class="slide">
+<div class="slide-num">13</div>
+<div class="slide-lbl">Мобильный вид</div>
+<h2 class="slide-ttl">Тот же кабинет — <em>на телефоне</em></h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+<div class="f f-phone">
+<div style="height:44px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--muted)">RenovaVia</div>
+<div style="padding:14px 16px;min-height:480px;background:var(--bg)">
+<div style="font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:3px">Здравствуйте, <span style="color:var(--accent)">Константин</span></div>
+<div style="font-size:.65rem;color:var(--muted);margin-bottom:12px">День №42 · Маршрут Б</div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--border);margin-bottom:10px"><div style="font-size:1.8rem;font-weight:800;color:var(--accent)">72</div><div style="font-size:.72rem;color:var(--muted)">/100</div><div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;width:72%;background:linear-gradient(90deg,var(--accent),var(--accent-l));border-radius:3px"></div></div><div style="font-size:.68rem;color:var(--green);font-weight:700">▲ +4</div></div>
+<div style="padding:8px 10px;border-radius:8px;background:rgba(34,165,91,.03);border:1px solid rgba(34,165,91,.08);font-size:.72rem;color:var(--green);font-weight:600;margin-bottom:8px">✅ Риск: под контролем</div>
+<div style="padding:8px 10px;border-radius:8px;background:rgba(14,143,204,.03);border:1px solid rgba(14,143,204,.06);font-size:.68rem;color:var(--sky);margin-bottom:8px"><strong>Следующий шаг:</strong> До уровня 3: 4 задания</div>
+<div style="font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Сегодня</div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);margin-bottom:4px"><div style="width:16px;height:16px;border-radius:4px;border:2px solid var(--green);background:rgba(34,165,91,.06);display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--green)">✓</div><div style="font-size:.68rem;color:var(--muted);text-decoration:line-through">Давление</div></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);margin-bottom:4px"><div style="width:16px;height:16px;border-radius:4px;border:2px solid var(--green);background:rgba(34,165,91,.06);display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--green)">✓</div><div style="font-size:.68rem;color:var(--muted);text-decoration:line-through">Самочувствие</div></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);margin-bottom:4px"><div style="width:16px;height:16px;border-radius:4px;border:2px solid var(--border)"></div><div style="font-size:.68rem;color:var(--text)">Упражнения 15 мин</div></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);margin-bottom:4px"><div style="width:16px;height:16px;border-radius:4px;border:2px solid var(--border)"></div><div style="font-size:.68rem;color:var(--text)">Прогулка 10 мин</div></div>
+<div style="font-size:.62rem;color:var(--accent);font-weight:600;margin-top:4px">Осталось 2 действия</div>
+</div>
+<div style="position:absolute;bottom:0;left:0;right:0;height:56px;background:var(--card);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around">
+<div style="text-align:center;padding:4px 6px"><div style="font-size:18px">✅</div><div style="font-size:.52rem;font-weight:700;color:var(--accent)">Сегодня</div></div>
+<div style="text-align:center;padding:4px 6px"><div style="font-size:18px">🛤</div><div style="font-size:.52rem;font-weight:600;color:var(--muted)">Путь</div></div>
+<div style="text-align:center;padding:4px 6px"><div style="font-size:18px">🎯</div><div style="font-size:.52rem;font-weight:600;color:var(--muted)">Цели</div></div>
+<div style="text-align:center;padding:4px 6px"><div style="font-size:18px">🌳</div><div style="font-size:.52rem;font-weight:600;color:var(--muted)">Дерево</div></div>
+<div style="text-align:center;padding:4px 6px"><div style="font-size:18px">☰</div><div style="font-size:.52rem;font-weight:600;color:var(--muted)">Ещё</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: ADVANTAGE -->
+<section class="slide">
+<div class="slide-num">14</div>
+<div class="slide-lbl">Преимущество</div>
+<h2 class="slide-ttl">Конкуренты показывают <em>упражнения</em>.<br>Вы показываете <em>путь</em>.</h2>
+<div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:900px;width:100%">
+<div style="flex:1;min-width:280px;padding:24px;border-radius:16px;border:1px solid rgba(244,63,94,.1);background:rgba(244,63,94,.03)">
+<div style="font-size:1rem;font-weight:700;color:#f44;margin-bottom:12px">😴 Конкуренты</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:.85rem;color:rgba(255,255,255,.4);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#f44">✕</span> Упражнения</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.4);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#f44">✕</span> Статьи</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.4);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#f44">✕</span> Услуги</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.4);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#f44">✕</span> PDF-методички</div>
+</div>
+</div>
+<div style="flex:1;min-width:280px;padding:24px;border-radius:16px;border:1px solid rgba(27,153,139,.15);background:rgba(27,153,139,.03)">
+<div style="font-size:1rem;font-weight:700;color:#2ED3A5;margin-bottom:12px">🚀 RenovaVia</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:.85rem;color:rgba(255,255,255,.6);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#2ED3A5">✓</span> <strong style="color:#fff">Путь</strong> — 5 маршрутов, 5 уровней</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.6);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#2ED3A5">✓</span> <strong style="color:#fff">Прогресс</strong> — Индекс + Колесо + Дерево</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.6);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#2ED3A5">✓</span> <strong style="color:#fff">Жизнь</strong> — Карта жизни + Вехи</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.6);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#2ED3A5">✓</span> <strong style="color:#fff">Семья</strong> — Индекс семьи + Выгорание</div>
+<div style="font-size:.85rem;color:rgba(255,255,255,.6);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#2ED3A5">✓</span> <strong style="color:#fff">История</strong> — Цифровая биография</div>
+</div>
+</div>
+</div>
+<div style="margin-top:28px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.35);font-style:italic;max-width:600px">Duolingo + Notion + Apple Health + дневник жизни.<br>Но в спокойном стиле RenovaVia. Не клиника — дом.</div>
+</section>
+
+</body>
+</html>

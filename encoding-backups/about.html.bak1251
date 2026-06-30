@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="О проекте">
+    <meta property="og:description" content="RenovaVia — площадка для поиска услуг, центров реабилитации и методик врачей после инсульта.">
+    <meta property="og:url" content="https://renovavia.ru/about.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="О проекте">
+    <meta name="twitter:description" content="RenovaVia — площадка для поиска услуг, центров реабилитации и методик врачей после инсульта.">
+    <link rel="canonical" href="https://renovavia.ru/about.html">
+    <title>О проекте — RenovaVia</title>
+    <meta name="description" content="О проекте RenovaVia: миссия, команда, благотворительность. Основатель — пациент после инсульта.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "О проекте — RenovaVia",
+          "url": "https://renovavia.ru/about.html",
+          "description": "RenovaVia — площадка для поиска услуг, центров реабилитации и методик врачей после инсульта.",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "О проекте", "item": "https://renovavia.ru/about.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ti-seeding" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 10a6 6 0 0 0-6-6h-2v2a6 6 0 0 0 6 6h2"/><path d="M12 10a6 6 0 0 1 6-6h2v2a6 6 0 0 1-6 6h-2"/><path d="M12 14v4"/></symbol>
+  <symbol id="ti-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 20h18"/><path d="M6 16v4"/><path d="M10 12v8"/><path d="M14 8v12"/><path d="M18 4v16"/></symbol>
+  <symbol id="ti-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M17 4v5a5 5 0 0 1-10 0v-5"/><path d="M7 4h10"/></symbol>
+  <symbol id="ti-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 17l6-6l4 4l8-8"/><path d="M15 7h5v5"/></symbol>
+  <symbol id="ti-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></symbol>
+  <symbol id="ti-needle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21l1-1"/><path d="M18 2l4 4"/><path d="M7.5 16.5l-4 4"/><path d="M15 3l6 6"/><path d="M10 8l6 6"/></symbol>
+  <symbol id="ti-mood-sad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M9 10l.01 0"/><path d="M15 10l.01 0"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0"/></symbol>
+  <symbol id="ti-books" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 4h6v16h-6z"/><path d="M11 4h6v16h-6z"/><path d="M5 8h6"/><path d="M11 8h6"/></symbol>
+  <symbol id="ti-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 4h-1a2 2 0 0 0-2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 1 0 12 0v-3"/><path d="M11 3v2"/><path d="M6 3v2"/><path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></symbol>
+  <symbol id="ti-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+  <symbol id="ti-wheelchair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 16m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path d="M19 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M19 17a3 3 0 0 0-3-3h-3.4"/><path d="M3 3h1a2 2 0 0 1 2 2v6"/><path d="M6 8h11"/><path d="M15 8v6"/></symbol>
+  <symbol id="ti-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4.5 12.5l8-8a4.95 4.95 0 0 1 7 7l-8 8a4.95 4.95 0 0 1-7-7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="ti-hand-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 13v-4"/><path d="M12 13v-7"/><path d="M16 13v-4"/><path d="M6 18a6 6 0 0 0 12 0v-5a1 1 0 0 0-2 0v5"/><path d="M6 13v-5a1 1 0 0 1 2 0"/><path d="M10 6a1 1 0 0 1 2 0"/><path d="M14 6a1 1 0 0 1 2 0"/></symbol>
+  <symbol id="ti-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></symbol>
+  <symbol id="ti-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11.46 20.846a12 12 0 0 1-7.96-14.846a12 12 0 0 0 8.5-3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06"/><path d="M15 19l2 2l4-4"/></symbol>
+  <symbol id="ti-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 9l5-5l4 2l4-2l5 5"/><path d="M2 9l5 5l4-2l4 2l5-5"/><path d="M7 14l2 4"/><path d="M15 14l-2 4"/></symbol>
+  <symbol id="ti-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 4m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M10 14h4"/><path d="M12 14v4"/></symbol>
+  <symbol id="ti-heart-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 0 1 7.5 6.572"/></symbol>
+  <symbol id="ti-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2-2l9-7l9 7l-2 2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol>
+</svg>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>О проекте</span></li></ol></nav>
+        <h1>О проекте RenovaVia</h1>
+        <p>Мы создаём информационную площадку, где пациенты и их семьи находят услуги, центры и методики врачей после инсульта — безопасно и честно.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Миссия</div>
+        <h2 class="section-title">Сделать реабилитацию доступной, измеримой и эффективной</h2>
+
+        <div class="quote-block">
+            <p>Ежегодно в мире происходит более 12 миллионов новых случаев инсульта. Реабилитация — критический фактор восстановления, но она часто недоступна: мало специалистов, далеко ехать, дорого. RenovaVia меняет это — поиск услуг, карта центров, авторские методики врачей и поддержка — на одном ресурсе, 24/7. А часть прибыли идёт детям-инвалидам — потому что мы будем не мы, если не поддержим наших детей и наше будущее.</p>
+            <div class="author">— Команда RenovaVia</div>
+        </div>
+
+        <div class="cards-grid" style="margin-top:40px">
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-seeding"/></svg></div>
+                <h3>Доступность</h3>
+                <p>Реабилитация в любое время, из дома — не нужно ехать в клинику каждый день. Для пациентов из удалённых регионов особенно ценно.</p>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-chart-bar"/></svg></div>
+                <h3>Измеримость</h3>
+                <p>Дневник прогресса, графики восстановления, стандартизированные шкалы. Пациент и врач видят объективную динамику.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-trophy"/></svg></div>
+                <h3>Эффективность</h3>
+                <p>Только методы с доказанной эффективностью — протоколы ВОЗ, AHA/ASA, систематические обзоры Cochrane. Никакой лженауки.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-label">Проблема</div>
+        <h2 class="section-title">Почему это важно</h2>
+
+        <div class="cards-grid">
+            <div class="card red-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-trending-up"/></svg></div>
+                <h3>93.8 млн случаев</h3>
+                <p>По данным ВОЗ (2021), инсульт — третья ведущая причина смерти и инвалидности в мире. Риск вырос на 50% за последние 20 лет.</p>
+            </div>
+            <div class="card red-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-users"/></svg></div>
+                <h3>1 из 4</h3>
+                <p>Каждый четвёртый взрослый в мире рискует перенести инсульт. Это не редкость — это реальность, к которой нужно быть готовым.</p>
+            </div>
+            <div class="card red-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-needle"/></svg></div>
+                <h3>Нехватка реабилитологов</h3>
+                <p>В России и мире острый дефицит специалистов по реабилитации. Очереди на госпитализацию — месяцы. В это время мозг теряет окно нейропластичности.</p>
+            </div>
+            <div class="card red-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-mood-sad"/></svg></div>
+                <h3>Изоляция и депрессия</h3>
+                <p>До 50% пациентов после инсульта испытывают депрессию. Без поддержки и регулярной активности восстановление замедляется.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Подход</div>
+        <h2 class="section-title">Наши принципы</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-books"/></svg></div>
+                <h3>Evidence-based</h3>
+                <p>Каждое упражнение и рекомендация основаны на опубликованных клинических исследованиях. Мы не добавляем методы без доказательной базы.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-stethoscope"/></svg></div>
+                <h3>С врачами, не вместо</h3>
+                <p>RenovaVia — инструмент для врача и пациента, не замена медицинского наблюдения. Врач назначает, пациент выполняет, система помогает обоим.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-lock"/></svg></div>
+                <h3>Безопасность данных</h3>
+                <p>Медицинские данные хранятся в соответствии с 152-ФЗ и GDPR. Шифрование, аудит доступа, минимум необходимых данных.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-wheelchair"/></svg></div>
+                <h3>Доступность интерфейса</h3>
+                <p>Крупные кнопки, высокая контрастность, упрощённая навигация, поддержка экранного диктора. Интерфейс для людей с нарушениями моторики и зрения.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-label">Команда</div>
+        <h2 class="section-title">Кто создаёт RenovaVia</h2>
+        <div class="section-subtitle">Проект объединяет медицинских специалистов и технологов.</div>
+
+        <div class="cards-grid">
+            <div class="card gold-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-stethoscope"/></svg></div>
+                <h3>Зав. неврологией</h3>
+                <p><strong>Научный руководитель.</strong> Стаж 20+ лет. Валидирует все протоколы, обеспечивает доступ к клинике для B2B-пилота. Договор: ГПХ.</p>
+                <p style="font-size:0.8rem;color:var(--muted);margin-top:8px">ФИО и фото — после подписания договора</p>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-pill"/></svg></div>
+                <h3>Нейрохирург-автор</h3>
+                <p><strong>Автор книги по инсульту:</strong> как не допустить, какие анализы проходить, как восстанавливаться. 1,000+ операций — знает инсульт от профилактики до реабилитации. Готовый контент = экономия 100,000?+. Договор: лицензионный, 25% от методики.</p>
+                <p style="font-size:0.8rem;color:var(--muted);margin-top:8px">ФИО и фото — после подписания договора</p>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-hand-stop"/></svg></div>
+                <h3>Массажист-реабилитолог</h3>
+                <p><strong>Эксперт по физиотерапии.</strong> Раздел на платформе: техники массажа при спастичности, видео-инструкции, протоколы самомассажа. Договор: ГПХ, % от раздела.</p>
+                <p style="font-size:0.8rem;color:var(--muted);margin-top:8px">ФИО и фото — после подписания договора</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-code"/></svg></div>
+                <h3>Разработчик-основатель</h3>
+                <p><strong>Емельянов К.А.</strong> Сам пациент после инсульта. Создал то, чего не хватило ему и его маме. Полный цикл: код, контент, дизайн, бизнес.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-shield-check"/></svg></div>
+                <h3>Страховой партнёр</h3>
+                <p>Специальные условия ДМС для пользователей RenovaVia: расширенное покрытие реабилитации, телемедицина, доставка лекарств. Без очередей и лимитов ОМС.</p>
+                <p style="font-size:0.8rem;color:var(--muted);margin-top:8px">Название компании — скоро</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-handshake"/></svg></div>
+                <h3>Волонтёр-соцработник</h3>
+                <p>Доставка лекарств, уход, телемедицина, координация — для одиноких пациентов. Бесплатно. <a href="volunteer.html">Подробнее ></a></p>
+            </div>
+        </div>
+
+        <div class="info-box" style="margin-top:32px">
+            <h4>Присоединиться к команде</h4>
+            <p>Мы открыты для сотрудничества с врачами-неврологами, реабилитологами, исследователями и разработчиками. Если вы хотите участвовать — <a href="contacts.html">свяжитесь с нами</a>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="founder-story">
+    <div class="container" style="max-width:780px">
+        <div style="font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px">История основателя</div>
+
+        <div class="founder-grid" style="margin-bottom:40px">
+            <div class="text-center">
+                <div style="width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy-deep));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 8px 32px rgba(27,153,139,0.2)">
+                    <img src="founder.jpg" alt="Емельянов К.А." loading="lazy" style="width:100%;height:100%;object-fit:cover">
+                </div>
+                <h3 style="margin:0;font-size:1.1rem">Емельянов К.А.</h3>
+                <p style="color:var(--teal);font-size:0.9rem;margin:4px 0">Основатель RenovaVia</p>
+                <p style="color:var(--muted);font-size:0.85rem;font-style:italic">Мытищи, Московская область</p>
+            </div>
+            <div>
+                <h1 style="font-family:'PT Serif',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:8px">Я пережил инсульт.<br>И создал то, чего мне <em style="color:var(--teal)">не хватило.</em></h1>
+            </div>
+        </div>
+
+        <div class="legal-text" style="font-size:1.02rem">
+            <p class="dropcap" style="font-size:1.05rem;line-height:1.9;margin-bottom:28px"><span style="font-family:'PT Serif',serif;font-size:4.2rem;font-weight:700;float:left;line-height:0.8;margin:6px 12px 0 0;color:var(--teal)">Н</span>оябрь 2024. Мытищи, Московская область. Геморрагический инсульт. Левая сторона тела перестала работать полностью. Я стал лежачим — и оставался им до февраля 2025. Три месяца, которые изменили всё.</p>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Но это был не первый удар в нашей семье. В 2022 году от инсульта ушла из жизни моя дорогая и любимая мама. Тогда я не знал, что делать, куда везти, к кому обращаться. Система не объяснила. Время ушло. Мамы не стало.</p>
+
+            <div style="border-left:3px solid var(--teal-light);padding:20px 28px;margin:40px 0;background:var(--white);border-radius:0 var(--radius) var(--radius) 0;box-shadow:var(--shadow)">
+                <p style="font-family:'PT Serif',serif;font-size:1.35rem;font-style:italic;color:var(--navy);line-height:1.6;margin:0">«Если бы тогда была такая площадка — я бы знал, что делать. Знал бы, куда её отвезти, чтобы спасти. И проверил бы всю семью на наследственность. Тогда, может быть, и со мной такого бы не случилось.»</p>
+                <cite style="display:block;margin-top:10px;font-size:0.8rem;color:var(--muted);font-style:normal;letter-spacing:0.5px">— Емельянов К.А., основатель RenovaVia</cite>
+            </div>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Первое время после моего инсульта было невыносимо — прежде всего психологически. Физически я ничего не чувствовал: как будто половина тела просто исчезла. Две недели в больнице, и потом — долгие месяцы, когда каждый день был борьбой с самим собой.</p>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Меня поддерживала супруга. И я сам заставлял себя — мысленно и физически напрягал то, что не отвечало. Говорил себе снова и снова: <strong>«Двигайся. Даже если не чувствуешь — двигайся».</strong></p>
+
+            <div style="height:1px;background:linear-gradient(to right,transparent,rgba(46,196,182,0.3),transparent);margin:48px 0"></div>
+
+            <h2 style="font-family:'PT Serif',serif;font-size:1.7rem;font-weight:700;color:var(--navy);margin:0 0 18px;line-height:1.2">То, что я увидел в системе</h2>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Я побывал в трёх реабилитационных центрах. Обошёл многих врачей. И понял главное: <strong>в нашей стране нет единой системы помощи обычному человеку в реабилитации.</strong></p>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">У нас есть блестящие врачи. Неврологи, реабилитологи, логопеды, нейропсихологи — люди с огромным опытом и искренним желанием помочь. Россия всегда была богата медицинскими умами. Но знание само по себе не помогает, если до него невозможно добраться.</p>
+
+            <div style="border-left:3px solid var(--teal-light);padding:20px 28px;margin:40px 0;background:var(--white);border-radius:0 var(--radius) var(--radius) 0;box-shadow:var(--shadow)">
+                <p style="font-family:'PT Serif',serif;font-size:1.35rem;font-style:italic;color:var(--navy);line-height:1.6;margin:0">«Каждый врач — свой подход. В центрах — устаревшее оборудование. Единого протокола нет. Оборудование для реабилитации я заказывал из Китая — потому что в России его просто не было в открытом доступе.»</p>
+                <cite style="display:block;margin-top:10px;font-size:0.8rem;color:var(--muted);font-style:normal;letter-spacing:0.5px">— личный опыт основателя</cite>
+            </div>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Доступность, осведомлённость, единый понятный маршрут — вот чего не хватает. Пациент выходит из больницы и оказывается один на один с вопросами, на которые никто не даёт ответа. Что делать дальше? Какие упражнения? Где взять оборудование? К кому обратиться? Как не стать обузой для семьи?</p>
+
+            <div style="height:1px;background:linear-gradient(to right,transparent,rgba(46,196,182,0.3),transparent);margin:48px 0"></div>
+
+            <h2 style="font-family:'PT Serif',serif;font-size:1.7rem;font-weight:700;color:var(--navy);margin:0 0 18px;line-height:1.2">Почему появился RenovaVia</h2>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Вот тогда и пришла идея. Не как бизнес-план — как ответ на личную боль. Я понял, что нужно создать то, чего мне самому не хватило. И того, чего не хватило моей маме.</p>
+
+            <ul class="founder-list" style="margin-bottom:28px">
+                <li>Платформу, которая объединяет людей — потому что вместе легче, вместе есть поддержка и мотивация продолжать.</li>
+                <li>Реальный доступ к лекарствам, оборудованию, коляскам и всему, что нужно каждому пациенту — без лишних барьеров и переплат.</li>
+                <li>Мост между грамотными врачами и обычными людьми, которые о них просто не знают. Мы постараемся сделать это знание доступным каждому гражданину нашей страны.</li>
+                <li>Улучшение качества оборудования для детей-инвалидов — насколько это будет в наших силах.</li>
+                <li>Внимание государства — чтобы таких случаев становилось меньше, а система помощи становилась лучше.</li>
+            </ul>
+
+            <p style="font-size:1.02rem;line-height:1.9;margin-bottom:28px">Так появился <strong>RenovaVia</strong>. Реабилитация. Восстановление. Жизнь.</p>
+
+            <div style="height:1px;background:linear-gradient(to right,transparent,rgba(46,196,182,0.3),transparent);margin:48px 0"></div>
+
+            <div style="background:var(--navy);border-radius:20px;padding:48px 44px;position:relative;overflow:hidden;margin-top:56px">
+                <div style="position:absolute;bottom:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(46,196,182,0.18) 0%,transparent 65%)"></div>
+                <p style="font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.9;margin-bottom:20px;position:relative">Я не врач. Я пациент. И именно поэтому я знаю, что нужно на самом деле — не в теории, а в жизни. Каждый день, когда работаешь над этим проектом, понимаешь: это не просто сайт и не просто стартап. <strong style="color:var(--white)">Это обещание.</strong></p>
+                <p style="font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.9;margin-bottom:20px;position:relative">В России огромное количество высококлассных специалистов — неврологов, реабилитологов, логопедов, нейропсихологов. Люди с мировым уровнем знаний. Но доступность к ним и осведомлённость нашего населения, к сожалению, оставляют желать лучшего. Мы постараемся сделать всё возможное, чтобы изменить это — и сделать качественную помощь доступной каждому.</p>
+                <p style="font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.9;margin-bottom:20px;position:relative">И ещё. Я сам продолжаю восстановление. Каждый день. Я не останавливаюсь — и не собираюсь. <em style="font-family:'PT Serif',serif;font-size:1.2rem;font-style:italic;color:var(--teal-light)">Я буду проходить реабилитацию, восстанавливаться и жить полной жизнью — вместе с вами.</em></p>
+                <p style="font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.9;margin-bottom:20px;position:relative">Если всё заработает так, как задумано — мы откроем благотворительный фонд для детей-инвалидов и реабилитационных центров на периферии. Потому что мы будем не мы, если не поддержим наших детей и наше будущее.</p>
+                <p style="font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.9;margin-bottom:0;position:relative"><strong style="color:var(--white)">Спасибо, что вы здесь. Спасибо, что доверяете. Вместе — мы справимся.</strong></p>
+
+                <div style="margin-top:40px;display:flex;flex-direction:column;gap:4px">
+                    <div style="font-family:'PT Serif',serif;font-size:1.3rem;font-weight:700;color:var(--white)">Емельянов К.А.</div>
+                    <div style="font-size:0.75rem;color:var(--teal-light);letter-spacing:2px;text-transform:uppercase;font-weight:600">Основатель RenovaVia</div>
+                    <div style="font-size:0.85rem;color:rgba(255,255,255,0.35);margin-top:2px">Мытищи, Московская область · 2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-label">Дорожная карта</div>
+        <h2 class="section-title">Этапы развития проекта</h2>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">1</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-tag">Текущий этап</div>
+                    <h3>Веб-площадка услуг</h3>
+                    <p>Поиск услуг, карта центров, каталог оборудования, блог, чат-бот, волонтёры. Пациенты находят помощь рядом.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num teal">2</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-tag">Месяц 2-3</div>
+                    <h3>Методики врачей</h3>
+                    <p>Врачи размещают авторские программы реабилитации. Пациенты получают доступ по подписке. Пилот с зав. отделением неврологии.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num">3</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-tag">Месяц 6+</div>
+                    <h3>AI и мобильная адаптация</h3>
+                    <p>AI-ассистент для подбора услуг. Мобильная адаптация сайта. Мобильное приложение — когда появится команда.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-left">
+                    <div class="step-num gold">4</div>
+                </div>
+                <div class="step-content">
+                    <div class="step-tag">Год 2+</div>
+                    <h3>Международная платформа</h3>
+                    <p>Мультиязычность, интеграция с HIS-системами клиник, AI-рекомендации, клинические исследования на базе данных платформы.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="charity">
+    <div class="container">
+        <div class="section-label">Благотворительность</div>
+        <h2 class="section-title">Фонд «RenovaVia — Детям»</h2>
+        <div class="section-subtitle">Мы будем не мы, если не поддержим наших детей и наше будущее.</div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-baby"/></svg></div>
+                <h3>Детские дома для детей-инвалидов</h3>
+                <p>50% фонда — закупка реабилитационного оборудования, тренажёров, средств адаптации. Туда, где нужнее всего.</p>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-heart-handshake"/></svg></div>
+                <h3>Круг заботы</h3>
+                <p>5% от каждой подписки и 3% от каждой покупки идут в фонд. Пользователь видит: «Ваша подписка помогла 3 детям в этом месяце».</p>
+            </div>
+            <div class="card red-border">
+                <div class="card-icon"><svg width="40" height="40"><use href="#ti-home"/></svg></div>
+                <h3>Центры на периферии</h3>
+                <p>30% фонда — оборудование в реабилитационные центры, где дефицит острее всего. Периферия ждёт помощи.</p>
+            </div>
+        </div>
+
+        <div class="quote-block mt-24">
+            <p>За 5 лет: 15.4 млн? в фонд. 30 детских домов с оборудованием. 5,000 детей, получивших помощь. Каждая подписка — реальный вклад в будущее наших детей.</p>
+            <div class="author">Фонд «RenovaVia — Детям»</div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Хотите участвовать в проекте?</h2>
+        <p>Мы ищем врачей, исследователей и разработчиков. Присоединяйтесь к команде RenovaVia.</p>
+        <a href="contacts.html" class="btn btn-primary">Связаться с нами</a>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p data-i18n="footer.brand_desc">Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.platform">Платформа</h4>
+                <ul>
+                    <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+                    <li><a href="volunteer.html" data-i18n="nav.volunteer">Волонтёр</a></li>
+                    <li><a href="doctors.html" data-i18n="nav.doctors">Специалистам</a></li>
+                    <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+                    <li><a href="equipment.html" data-i18n="nav.equipment">Оборудование</a></li>
+                    <li><a href="services.html" data-i18n="nav.services">Услуги</a></li>
+                    <li><a href="blog.html" data-i18n="nav.blog">Блог</a></li>
+                    <li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">Проект</a></li>
+                    <li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.resources">Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who" data-i18n="footer.research_who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha" data-i18n="footer.research_aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane" data-i18n="footer.research_cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq" data-i18n="footer.faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer.contacts_label">Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html" data-i18n="footer.contact_us">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html" data-i18n="nav.terms">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer.copyright">&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span data-i18n="footer.disclaimer">Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

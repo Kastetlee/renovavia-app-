@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#152838"/>
+    </linearGradient>
+    <linearGradient id="st1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b998b"/>
+      <stop offset="100%" stop-color="#2ec4b6"/>
+    </linearGradient>
+    <linearGradient id="st2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ec4b6"/>
+      <stop offset="100%" stop-color="#e9c46a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <path d="M10,50 L10,44 Q10,42 12,42 L20,42 Q22,42 22,44 L22,50 Q22,52 20,52 L12,52 Q10,52 10,50 Z" fill="url(#st1)" opacity="0.7"/>
+  <path d="M22,40 L22,32 Q22,30 24,30 L34,30 Q36,30 36,32 L36,40 Q36,42 34,42 L24,42 Q22,42 22,40 Z" fill="url(#st1)" opacity="0.85"/>
+  <path d="M36,28 L36,18 Q36,16 38,16 L50,16 Q52,16 52,18 L52,28 Q52,30 50,30 L38,30 Q36,30 36,28 Z" fill="url(#st2)"/>
+  <polygon points="50,10 51.5,5.5 53,10 57.5,11.5 53,13 51.5,17.5 50,13 45.5,11.5" fill="#e9c46a" opacity="0.9"/>
+  <polygon points="36,20 37,17 38,20 41,21 38,22 37,25 36,22 33,21" fill="#2ec4b6" opacity="0.5"/>
+  <text x="10" y="16" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="white" opacity="0.15">RV</text>
+</svg>

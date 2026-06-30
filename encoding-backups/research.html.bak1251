@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:site_name" content="RenovaVia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Исследования">
+    <meta property="og:description" content="Научная база реабилитации после инсульта: протоколы ВОЗ, руководства AHA/ASA, систематические обзоры Cochrane, мировые исследования.">
+    <meta property="og:url" content="https://renovavia.ru/research.html">
+    <meta property="og:image" content="https://renovavia.ru/og-banner.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Исследования">
+    <meta name="twitter:description" content="Научная база реабилитации после инсульта: протоколы ВОЗ, руководства AHA/ASA, систематические обзоры Cochrane, мировые исследования.">
+    <link rel="canonical" href="https://renovavia.ru/research.html">
+    <title>Исследования — RenovaVia</title>
+    <meta name="description" content="Исследования реабилитации: обзоры Cochrane, протоколы AHA/ASA, рекомендации ВОЗ для врачей.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+    <link rel="preload" href="style.css?v=51" as="style">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script src="translations.js?v=19" defer></script>
+    <script src="main.js?v=55" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "name": "Исследования — RenovaVia",
+          "url": "https://renovavia.ru/research.html",
+          "description": "Научная база реабилитации после инсульта: протоколы ВОЗ, руководства AHA/ASA, систематические обзоры Cochrane, мировые исследования.",
+          "about": {"@type": "MedicalCondition", "name": "Инсульт"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://renovavia.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Исследования", "item": "https://renovavia.ru/research.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="RenovaVia" class="logo-icon-img">
+            RenovaVia
+        </a>
+                <ul class="nav-links" id="navLinks">
+            <li><a href="patients.html" data-i18n="nav.patients">Пациентам</a></li>
+            <li><a href="doctors.html" class="nav-doctors-link" data-i18n="nav.doctors">Специалистам</a></li>
+            <li><a href="rehab-centers.html" data-i18n="nav.rehab">Центры</a></li>
+            <li class="nav-more"><button class="nav-more-btn" aria-expanded="false">Ещё ?</button>
+                <ul class="nav-dropdown">
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="catalog.html">Каталог и цены</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="video-consult.html" class="nav-protected">Видеосвязь</a></li>
+                    <li><a href="research.html">Исследования</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="about.html#charity">Благотворительность</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </li>
+            <li><a href="pricing.html" class="btn btn-outline nav-pricing" style="margin-right:4px;font-weight:600">Тарифы</a></li><li><a href="login.html" class="btn btn-outline nav-login nav-guest-only" style="margin-right:4px">Войти</a></li><li><a href="register.html" class="btn btn-primary nav-register nav-guest-only" data-i18n="nav.register">Регистрация</a></li>
+            <li class="nav-lang"><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="theme-icon-light">&#9788;</span><span class="theme-icon-dark">&#9790;</span></button><div class="lang-switch"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+        </ul>
+        
+        <div class="nav-burger" role="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+
+<header class="page-header">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li><span>Исследования</span></li></ol></nav>
+        <h1>Научная база реабилитации</h1>
+        <p>Протоколы ВОЗ, руководства AHA/ASA, систематические обзоры Cochrane и ключевые мировые исследования — основа платформы RenovaVia.</p>
+    </div>
+</header>
+
+<section class="section" id="who">
+    <div class="container">
+        <div class="section-label">Всемирная организация здравоохранения</div>
+        <h2 class="section-title">ВОЗ: инсульт и реабилитация</h2>
+
+        <div class="research-card">
+            <h3>Инсульт — ведущая причина смерти и инвалидности</h3>
+            <div class="meta">WHO Fact Sheet: Stroke · Обновлено 10.05.2025</div>
+            <p>В 2021 году зафиксировано 93.8 миллиона случаев инсульта, из них 11.9 миллиона — новые. Риск инсульта за жизнь вырос на 50% за последние 20 лет: каждый четвёртый взрослый рискует перенести инсульт. 10 модифицируемых факторов (гипертензия, курение, холестерин, диабет и др.) ответственны за большинство бремени инсульта.</p>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/stroke" target="_blank" rel="noopener" class="source-link">who.int > Stroke Fact Sheet</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Реабилитация — критический компонент помощи при инсульте</h3>
+            <div class="meta">WHO Fact Sheet: Rehabilitation · 2024</div>
+            <p>Реабилитация должна начинаться как можно скорее после стабилизации — в идеале в первые дни. Мультидисциплинарный подход: физиотерапия (подвижность, сила, баланс), эрготерапия (бытовые навыки), логопедия (речь и глотание), нейропсихология (когнитивные функции), психологическая поддержка (депрессия, тревога).</p>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/rehabilitation" target="_blank" rel="noopener" class="source-link">who.int > Rehabilitation Fact Sheet</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Пакет интервенций реабилитации: модуль 3 — неврологические состояния</h3>
+            <div class="meta">WHO Package of Interventions for Rehabilitation · 2024</div>
+            <p>Структурированный пакет рекомендаций по реабилитации при неврологических заболеваниях, включая инсульт. Конкретные интервенции, ресурсы и показатели качества — основа для стандартизации реабилитации на глобальном уровне.</p>
+            <a href="https://www.who.int/publications/i/item/9789240091359" target="_blank" rel="noopener" class="source-link">who.int > Package of Interventions (ISBN 9789240091359)</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Глобальный план действий по неврологическим расстройствам (2022-2031)</h3>
+            <div class="meta">WHO Intersectoral Global Action Plan · WHA75.11 · 2022</div>
+            <p>План направлен на улучшение доступа к помощи при неврологических расстройствах, включая инсульт. Реабилитация при инсульте — приоритетная область. План призывает страны интегрировать реабилитацию в системы здравоохранения.</p>
+            <a href="https://www.who.int/publications/i/item/9789240055965" target="_blank" rel="noopener" class="source-link">who.int > IGAP 2022-2031 (ISBN 9789240055965)</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="aha">
+    <div class="container">
+        <div class="section-label">American Heart Association / American Stroke Association</div>
+        <h2 class="section-title">Руководства AHA/ASA по реабилитации</h2>
+
+        <div class="research-card">
+            <h3>Руководство по реабилитации и восстановлению после инсульта у взрослых</h3>
+            <div class="meta">AHA/ASA Guidelines · Winstein CJ et al. · 2016</div>
+            <p>Ключевые рекомендации: реабилитация в стационаре при первой возможности; не менее 3 часов активной реабилитации в день, 5 дней в неделю; мультидисциплинарная команда обязательна; ранняя мобилизация при стабильном состоянии; интенсивные повторяющиеся упражнения для нейропластичности; оценка дисфагии перед приёмом пищи; скрининг депрессии на всех этапах.</p>
+            <a href="https://www.ahajournals.org/doi/10.1161/STR.0000000000000098" target="_blank" rel="noopener" class="source-link">ahajournals.org > Winstein et al. 2016 (Stroke, 47(6):e98-e169)</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Интенсивность реабилитации и исходы</h3>
+            <div class="meta">AHA Scientific Statement · Lohse KR et al. · 2020</div>
+            <p>Мета-анализ: более высокая интенсивность и доза реабилитации ассоциированы с лучшим функциональным исходом. Каждый дополнительный час терапии в день увеличивает вероятность благоприятного исхода. Рекомендация: максимизировать дозу в рамках переносимости пациента.</p>
+            <a href="https://www.ahajournals.org/doi/10.1161/STR.0000000000000301" target="_blank" rel="noopener" class="source-link">ahajournals.org > Lohse et al. 2020 (Stroke, 51(11):e258-e276)</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Нейропластичность и реабилитация</h3>
+            <div class="meta">Dobkin BS · Neurorehabilitation and Neural Repair · 2004</div>
+            <p>Фундаментальная работа: мозг способен к реорганизации и формированию новых нейронных связей после повреждения. Ключевые факторы нейропластичности — повторение, интенсивность, специфичность задачи и мотивация пациента. Эти принципы — основа всех упражнений RenovaVia.</p>
+            <a href="https://journals.sagepub.com/doi/10.1177/1545968304268403" target="_blank" rel="noopener" class="source-link">sagepub.com > Dobkin 2004 (Neurorehabil Neural Repair, 18(4):265-276)</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="cochrane">
+    <div class="container">
+        <div class="section-label">Cochrane</div>
+        <h2 class="section-title">Систематические обзоры Cochrane</h2>
+
+        <div class="research-card">
+            <h3>Организация реабилитации после инсульта</h3>
+            <div class="meta">Cochrane Systematic Review · Langhorne P et al. · CD000197 · 2024</div>
+            <p>Мультидисциплинарная реабилитация снижает смертность и зависимость от посторонней помощи. Раннее начало в специализированном инсультном отделении улучшает исходы. Домашняя реабилитация с координацией специалиста не уступает госпитальной по функциональным исходам.</p>
+            <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000197.pub4/full" target="_blank" rel="noopener" class="source-link">cochranelibrary.com > Langhorne et al. CD000197</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Физиотерапия для восстановления походки после инсульта</h3>
+            <div class="meta">Cochrane Systematic Review · Pollock A et al. · CD003446 · 2023</div>
+            <p>Различные подходы к физиотерапии улучшают походку и мобильность. Тренировка на беговой дорожке, роботизированная терапия, тренировка равновесия, упражнения с обратной биологической связью — все показали эффективность. Наиболее эффективны комбинированные программы.</p>
+            <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003446.pub5/full" target="_blank" rel="noopener" class="source-link">cochranelibrary.com > Pollock et al. CD003446</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Логопедическая терапия при афазии после инсульта</h3>
+            <div class="meta">Cochrane Systematic Review · Brady MC et al. · CD000425 · 2023</div>
+            <p>Логопедическая терапия при афазии эффективна для улучшения коммуникативных функций. Интенсивная терапия (более 2 часов в неделю) более эффективна, чем краткая. Комбинирование традиционных методов с технологическими решениями усиливает эффект.</p>
+            <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000425.pub4/full" target="_blank" rel="noopener" class="source-link">cochranelibrary.com > Brady et al. CD000425</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Когнитивная реабилитация при нарушениях внимания и памяти</h3>
+            <div class="meta">Cochrane Systematic Review · Loetscher T et al. · CD008392 · 2022</div>
+            <p>Когнитивные интервенции показывают клинически значимое улучшение внимания и памяти после инсульта. Наиболее эффективны структурированные, повторяющиеся упражнения с прогрессией сложности — именно такой подход использует RenovaVia.</p>
+            <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008392.pub3/full" target="_blank" rel="noopener" class="source-link">cochranelibrary.com > Loetscher et al. CD008392</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="russian">
+    <div class="container">
+        <div class="section-label">Российские исследования</div>
+        <h2 class="section-title">Клинические рекомендации и исследования в РФ</h2>
+
+        <div class="research-card">
+            <h3>Клинические рекомендации «Инсульт»</h3>
+            <div class="meta">Министерство здравоохранения РФ · 2022 (обновления 2024)</div>
+            <p>Реабилитация — обязательный этап ведения пациента после инсульта; начало в первые 24-48 часов при стабильном состоянии; мультидисциплинарная бригада; продолжение на амбулаторном этапе; стандартизированные шкалы (NIHSS, Rankin, Barthel) для оценки.</p>
+            <a href="https://cr.minzdrav.gov.ru/schema/651" target="_blank" rel="noopener" class="source-link">cr.minzdrav.gov.ru > Клинические рекомендации «Инсульт»</a>
+        </div>
+
+        <div class="research-card">
+            <h3>Национальный регистр инсульта</h3>
+            <div class="meta">Национальная ассоциация по борьбе с инсультом (НАИ) · 2023</div>
+            <p>Раннее начало реабилитации снижает уровень инвалидности на 15-20%. Однако доступ к ранней реабилитации имеют менее 30% пациентов в регионах. Это подтверждает необходимость цифровых решений для расширения доступа.</p>
+            <a href="https://stroke-net.ru/" target="_blank" rel="noopener" class="source-link">stroke-net.ru > НАИ</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-label">Ключевые принципы</div>
+        <h2 class="section-title">Что говорит наука — в одном месте</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">&#9200;</div>
+                <h3>Раннее начало</h3>
+                <p>Реабилитация начинается в первые дни после стабилизации. Чем раньше — тем лучше исход (ВОЗ, AHA, Минздрав РФ).</p>
+            </div>
+            <div class="card gold-border">
+                <div class="card-icon">&#127919;</div>
+                <h3>Интенсивность</h3>
+                <p>Минимум 3 часа в день, 5 дней в неделю (AHA/ASA). Каждый дополнительный час увеличивает вероятность восстановления.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128101;</div>
+                <h3>Мультидисциплинарность</h3>
+                <p>Физиотерапия + логопедия + эрготерапия + нейропсихология + психологическая поддержка (ВОЗ, Cochrane).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128260;</div>
+                <h3>Повторение</h3>
+                <p>Нейропластичность активируется через повторяющиеся упражнения. Сотни повторений — не десятки (Dobkin, 2004).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128150;</div>
+                <h3>Мотивация и поддержка</h3>
+                <p>Депрессия замедляет восстановление. Поддержка семьи и сообщества — критический фактор (ВОЗ, AHA).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128200;</div>
+                <h3>Измеримость</h3>
+                <p>Стандартизированные шкалы (NIHSS, Rankin, Barthel) для объективной оценки. Без измерения — нет управления.</p>
+            </div>
+        </div>
+
+        <div class="info-box warning" style="margin-top:32px">
+            <h4>Дисклеймер</h4>
+            <p>Информация на этой странице носит образовательный характер и не заменяет медицинскую консультацию. Все ссылки на исследования актуальны на момент публикации. Проконсультируйтесь с врачом перед началом любой программы реабилитации.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">
+                    <div class="logo-icon">RV</div>
+                    RenovaVia
+                </a>
+                <p>Площадка для поиска услуг, центров реабилитации и методик врачей после инсульта. Безопасность и честность — наш приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <ul>
+                    <li><a href="patients.html">Пациентам</a></li>
+                    <li><a href="volunteer.html">Волонтёр</a></li>
+                    <li><a href="doctors.html">Специалистам</a></li><li><a href="rehab-centers.html">Центры</a></li>
+                    <li><a href="equipment.html">Оборудование</a></li><li><a href="services.html">Услуги</a></li><li><a href="blog.html">Блог</a></li><li><a href="research.html" data-i18n="nav.research">Исследования</a></li>
+                    <li><a href="about.html">Проект</a></li><li><a href="about.html#charity" data-i18n="nav.charity">Благотворительность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="research.html#who">Протоколы ВОЗ</a></li>
+                    <li><a href="research.html#aha">Руководства AHA</a></li>
+                    <li><a href="research.html#cochrane">Обзоры Cochrane</a></li>
+                    <li><a href="patients.html#faq">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="mailto:info@renovavia.ru">info@renovavia.ru</a></li>
+                    <li><a href="tel:+79774793673">+7 (977) 479-36-73</a></li>
+                    <li><a href="https://t.me/RenovaVia" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="https://vk.com/renovavia" target="_blank" rel="noopener">ВКонтакте</a></li>
+                    <li><a href="https://dzen.ru/renovavia" target="_blank" rel="noopener">Дзен</a></li>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="terms.html">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RenovaVia. Все права защищены.</span>
+            <span>Проект не является медицинским изделием. Консультации с врачом обязательны.</span>
+        </div>
+    </div>
+</footer>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="Настройки доступности" aria-expanded="false" title="Размер шрифта, чтение вслух, горячие клавиши (?)">?<span class="a11y-badge">?</span></button>
+<div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Настройки доступности">
+    <span class="a11y-label">Шрифт:</span>
+    <button class="a11y-btn a11y-font-btn" data-size="">A</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-sm">A+</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-lg">A++</button>
+    <button class="a11y-btn a11y-font-btn" data-size="font-xl">A+++</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-speak" id="a11ySpeak">?? Вслух</button>
+    <div class="a11y-divider"></div>
+    <button class="a11y-btn a11y-btn-autoscroll" id="a11yAutoscroll" title="Автоскролл — нажать ещё раз чтобы остановить">? Авто</button>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на использование файлов cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">Мы используем файлы cookie для работы сайта и улучшения сервиса. Необходимые cookie обеспечивают работоспособность платформы. Аналитические cookie помогают понять, как вы используете сайт. Вы можете принять все, отклонить или настроить. <a href="privacy.html#cookies">Подробнее в Политике конфиденциальности</a>.</div>
+        <div class="cookie-banner-actions">
+            <button class="cookie-btn cookie-btn-accept">Принять все</button>
+            <button class="cookie-btn cookie-btn-reject">Только необходимые</button>
+            <button class="cookie-btn cookie-btn-settings">Настроить</button>
+        </div>
+        <div class="cookie-settings">
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Необходимые</h4>
+                    <p>Для работы сайта: сессия, авторизация, безопасность. Не могут быть отключены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieNecessary" checked disabled><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Аналитические</h4>
+                    <p>Яндекс.Метрика: посещаемость, поведение, улучшение платформы. Данные обезличены.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieAnalytics"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-setting-row">
+                <div class="cookie-setting-info">
+                    <h4>Функциональные</h4>
+                    <p>Предпочтения: язык, чат, тема. Улучшают удобство использования.</p>
+                </div>
+                <label class="cookie-toggle"><input type="checkbox" id="cookieFunctional"><span class="cookie-toggle-track"></span></label>
+            </div>
+            <div class="cookie-banner-actions" style="margin-top:14px">
+                <button class="cookie-btn cookie-btn-accept cookie-btn-save">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
